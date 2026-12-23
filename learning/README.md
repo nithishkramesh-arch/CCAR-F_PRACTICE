@@ -56,7 +56,19 @@ Folder: [domain-3](domain-3/)
 
 ## Domain 4: Prompt Engineering & Structured Output (20%)
 
-Coming before Jan 18.
+Folder: [domain-4](domain-4/)
+
+| Day | Date | Lessons | Questions | Answers |
+| --- | --- | --- | --- | --- |
+| 20 | Mon Jan 18 | [L22: Explicit criteria, fewer false alarms](domain-4/day20-lessons.md) | [Questions](domain-4/day20-questions.md) | [Answers](domain-4/day20-answers.md) |
+| 21 | Tue Jan 19 | [L23: Few-shot examples](domain-4/day21-lessons.md) | [Questions](domain-4/day21-questions.md) | [Answers](domain-4/day21-answers.md) |
+| 22 | Wed Jan 20 | [L24: Structured output with tool_use and JSON schemas](domain-4/day22-lessons.md) | [Questions](domain-4/day22-questions.md) | [Answers](domain-4/day22-answers.md) |
+| 23 | Thu Jan 21 | [L25: Validate, retry with feedback, and know when retrying is pointless](domain-4/day23-lessons.md) | [Questions](domain-4/day23-questions.md) | [Answers](domain-4/day23-answers.md) |
+| 24 | Fri Jan 22 | [L26: The Message Batches API<br>L27: Independent reviewers and multi-pass review](domain-4/day24-lessons.md) | [Questions](domain-4/day24-questions.md) | [Answers](domain-4/day24-answers.md) |
+| 25 | Mon Jan 25 | [Exercise 3: structured data extraction pipeline](domain-4/exercise-3.md) | | |
+| | | Domain 4 quiz | [Quiz](domain-4/quiz-questions.md) | [Answers](domain-4/quiz-answers.md) |
+
+**Revision:** [Domain 4 revision notes](domain-4/revision-notes.md).
 
 ## Domain 5: Context Management & Reliability (15%)
 
