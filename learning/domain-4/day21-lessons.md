@@ -82,7 +82,8 @@ Example C: a report with no author anywhere -> authors: null   (don't invent one
 - Use 2–4 **targeted** examples for the ambiguous cases, showing the reasoning and why alternatives were rejected.
 - Examples let Claude generalise judgment to new patterns, not just match the listed cases.
 - Show acceptable patterns next to genuine issues to reduce false positives.
-- In extraction, examples of varied document structures reduce hallucination and fix empty or null required fields.
+- In extraction, examples of varied document structures reduce hallucination and fix empty or null required fields. The guide's examples: inline citations vs bibliographies, methodology sections vs details embedded in the text, and informal measurements (like "a cup" or "a handful").
+- Other ambiguous cases the guide names for few-shot: tool selection for ambiguous requests, and branch-level test coverage gaps (a function is tested, but one of its `if` branches never is).
 - But the first fix for **tool selection** is still better descriptions (Lesson 11). Few-shot comes after.
 
 ### Next
