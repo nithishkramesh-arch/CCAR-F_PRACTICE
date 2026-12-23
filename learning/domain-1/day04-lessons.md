@@ -44,7 +44,7 @@ The gate never crashes the agent. It **redirects** it.
 
 ### 5. Tiny code
 
-A gate added to the tool-running part of your Lesson 3 loop. Save as `exercise1-support-agent/lesson6.py`.
+A gate added to the tool-running part of your Lesson 3 loop. Save as `exercise-1-support-agent/lesson6.py`.
 
 ```python
 class SupportSession:
@@ -143,7 +143,7 @@ When one message holds several problems, split them, investigate each, and answe
 
 ### 5. Tiny code
 
-The neat trick: make the **tool’s schema** demand the summary. Claude can’t call `escalate_to_human` without filling in every required field. Add this tool to your Lesson 6 tools list. Save as `exercise1-support-agent/lesson7.py`.
+The neat trick: make the **tool’s schema** demand the summary. Claude can’t call `escalate_to_human` without filling in every required field. Add this tool to your Lesson 6 tools list. Save as `exercise-1-support-agent/lesson7.py`.
 
 ```python
 escalate_tool = {

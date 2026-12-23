@@ -76,7 +76,7 @@ ask("Who are you? Answer in 3 sentences.", max_tokens=300)  # enough room
 
 **What you should see:** the first call prints `max_tokens` and a sentence cut in half. The second prints `end_turn` and a complete answer. Same question, different `stop_reason`, and only one answer is safe to show a user.
 
-**Try it:** save this as `exercise1-support-agent/lesson1.py` and run it.
+**Try it:** save this as `exercise-1-support-agent/lesson1.py` and run it.
 
 ### 6. Exam tips
 
@@ -127,7 +127,7 @@ One round trip, step by step:
 
 ### 5. Tiny code
 
-One round trip with one tool. Save as `exercise1-support-agent/lesson2.py`.
+One round trip with one tool. Save as `exercise-1-support-agent/lesson2.py`.
 
 ```python
 import json
@@ -250,7 +250,7 @@ The loop from Lesson 1, now in code terms:
 
 ### 5. Tiny code
 
-The Lesson 2 code, turned into a loop with two tools. Save as `exercise1-support-agent/lesson3.py`.
+The Lesson 2 code, turned into a loop with two tools. Save as `exercise-1-support-agent/lesson3.py`.
 
 ```python
 import json

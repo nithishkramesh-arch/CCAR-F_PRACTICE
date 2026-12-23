@@ -47,7 +47,7 @@ This shape is called **hub and spoke**: the coordinator is the hub, and every re
 
 ### 5. Tiny code
 
-This shows **isolated context** with the plain API you already know. Each helper is a brand-new conversation, so it sees only what the coordinator passes in. Save as `exercise4-research/lesson4.py`.
+This shows **isolated context** with the plain API you already know. Each helper is a brand-new conversation, so it sees only what the coordinator passes in. Save as `exercise-4-research/lesson4.py`.
 
 ```python
 import anthropic

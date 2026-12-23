@@ -48,7 +48,7 @@ One tool call, with both hooks:
 
 ### 5. Tiny code
 
-**PreToolUse in the Agent SDK:** block refunds over $500 and redirect. Save as `exercise1-support-agent/lesson8_hooks.py`.
+**PreToolUse in the Agent SDK:** block refunds over $500 and redirect. Save as `exercise-1-support-agent/lesson8_hooks.py`.
 
 ```python
 from claude_agent_sdk import ClaudeAgentOptions, HookMatcher

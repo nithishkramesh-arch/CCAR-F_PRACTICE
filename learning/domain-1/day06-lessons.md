@@ -49,7 +49,7 @@ Use the checklist for predictable work, and the detective for open-ended investi
 
 ### 5. Tiny code
 
-A fixed chain for code review: one focused pass per file, then one integration pass. Save as `exercise2-claude-code/lesson9.py`.
+A fixed chain for code review: one focused pass per file, then one integration pass. Save as `exercise-2-claude-code/lesson9.py`.
 
 ````python
 import anthropic

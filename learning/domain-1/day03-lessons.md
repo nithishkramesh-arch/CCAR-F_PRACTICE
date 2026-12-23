@@ -38,7 +38,7 @@ Hiring a contractor through an agency. The agency’s **catalogue** lists each t
 
 ### 5. Tiny code
 
-The Agent SDK version of Lesson 4. Now **Claude is the coordinator** and decides the split itself. Save as `exercise4-research/lesson5.py`.
+The Agent SDK version of Lesson 4. Now **Claude is the coordinator** and decides the split itself. Save as `exercise-4-research/lesson5.py`.
 
 ```python
 import asyncio
@@ -105,6 +105,7 @@ The exam guide calls the spawning tool `Task`, so use that name in the exam. New
 - **Parallel** = several Task calls in **one** reply. Spread across several turns, they run one after another.
 - Brief with **goals and quality criteria**, not procedures, so helpers can adapt to what they find.
 - Give each helper only the tools its job needs.
+- **Fork-based sessions** let you explore two different approaches from one shared analysis, without either affecting the other. Lesson 10 covers this in full.
 
 ### Next
 
