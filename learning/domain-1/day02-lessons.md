@@ -15,6 +15,13 @@ Questions for today: [Day 2 questions](day02-questions.md)
 
 In a multi-agent system, one **coordinator** agent splits the job, hands each piece to a specialist **helper** (subagent), collects their results and checks for gaps; the helpers never talk to each other.
 
+**The coordinator's four jobs:**
+
+1. **Split** the task into subtasks (decomposition).
+2. **Route** each subtask to the right helper, with all the context it needs in the prompt.
+3. **Collect** the helpers' results.
+4. **Check for gaps** and send helpers back with targeted follow-ups until coverage is enough.
+
 ### 2. The analogy
 
 A project lead and four specialists, each working in a **separate room with no phone**. The lead splits the project, writes each specialist a briefing, collects their reports, notices what’s missing, and sends someone back out if needed. A specialist only knows what’s written in their briefing. They can’t see the other rooms.
@@ -23,7 +30,7 @@ A project lead and four specialists, each working in a **separate room with no p
 
 ```mermaid
 flowchart TB
-    U["User question"] <--> C["Coordinator<br/>splits, routes, checks for gaps"]
+    U["User question"] <--> C["Coordinator<br/>splits, routes, collects, checks for gaps"]
     C <--> S1["Web search<br/>finds sources"]
     C <--> S2["Document analysis<br/>reads papers"]
     C <--> S3["Synthesis<br/>combines findings"]
