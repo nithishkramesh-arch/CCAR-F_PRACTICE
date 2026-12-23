@@ -40,7 +40,19 @@ Folder: [domain-2](domain-2/)
 
 ## Domain 3: Claude Code Configuration & Workflows (20%)
 
-Coming before Jan 8.
+Folder: [domain-3](domain-3/)
+
+| Day | Date | Lessons | Questions | Answers |
+| --- | --- | --- | --- | --- |
+| 14 | Fri Jan 8 | [L16: CLAUDE.md: who gets which instructions](domain-3/day14-lessons.md) | [Questions](domain-3/day14-questions.md) | [Answers](domain-3/day14-answers.md) |
+| 15 | Mon Jan 11 | [L17: Slash commands and skills](domain-3/day15-lessons.md) | [Questions](domain-3/day15-questions.md) | [Answers](domain-3/day15-answers.md) |
+| 16 | Tue Jan 12 | [L18: Rules that load only for matching files<br>L19: Plan mode vs direct execution](domain-3/day16-lessons.md) | [Questions](domain-3/day16-questions.md) | [Answers](domain-3/day16-answers.md) |
+| 17 | Wed Jan 13 | [L20: Getting better results step by step](domain-3/day17-lessons.md) | [Questions](domain-3/day17-questions.md) | [Answers](domain-3/day17-answers.md) |
+| 18 | Thu Jan 14 | [L21: Claude Code in CI/CD pipelines](domain-3/day18-lessons.md) | [Questions](domain-3/day18-questions.md) | [Answers](domain-3/day18-answers.md) |
+| 19 | Fri Jan 15 | [Exercise 2: Claude Code set up for a team](domain-3/exercise-2.md) | | |
+| | | Domain 3 quiz | [Quiz](domain-3/quiz-questions.md) | [Answers](domain-3/quiz-answers.md) |
+
+**Revision:** [Domain 3 revision notes](domain-3/revision-notes.md).
 
 ## Domain 4: Prompt Engineering & Structured Output (20%)
 
