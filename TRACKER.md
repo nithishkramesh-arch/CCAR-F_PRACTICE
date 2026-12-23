@@ -1,0 +1,94 @@
+# CCAR-F and CCAR-P study tracker
+
+Goal: pass **Architect – Foundations (CCAR-F) on Tue Feb 9, 2027** and **Architect – Professional (CCAR-P) on Wed Mar 31, 2027**, studying 3 hours each weekday. Tick each box when it's done. A box past its date and still empty means you're behind.
+
+Study guide contents: [learning/README.md](learning/README.md)
+
+## Rules for staying on track
+
+- A lesson counts as done only when you can answer its "Check yourself" questions without looking, and explain why each wrong practice option is wrong.
+- Readiness target: 80–85% on mock exams. The real pass mark is 720 of 1,000.
+- Behind by 1–2 days: catch up at the weekend. Behind by a week, or a mock below 80%: move the exam 1–2 weeks. Online (OnVUE) exams can be rescheduled free up to 1 hour before.
+- Daily: 15 minutes revising an earlier lesson (checklist at the end). Friday: check API spend and push your code.
+
+## Phase 1: Architect Foundations
+
+### Week 1: Domain 1, agent basics
+- [x] Tue Dec 22 · Setup: codespace, API key, Claude Code
+- [x] Tue Dec 22 · Day 1: Lessons 1–3, the agent loop (1.1) · [lessons](learning/day01-lessons.md) · [questions](learning/day01-questions.md) · [answers](learning/day01-answers.md)
+- [ ] Wed Dec 23 · Lesson 3 practice Q2 and the 5-question check
+- [ ] Wed Dec 23 · Day 2: Lesson 4, coordinator and helper agents (1.2) · [lessons](learning/day02-lessons.md) · [questions](learning/day02-questions.md) · [answers](learning/day02-answers.md)
+- [ ] Thu Dec 24 · Day 3: Lesson 5, briefing helper agents (1.3) · [lessons](learning/day03-lessons.md) · [questions](learning/day03-questions.md) · [answers](learning/day03-answers.md)
+- [ ] Fri Dec 25 · Day 4: Lessons 6–7, gates in code, multi-issue requests, hand-offs (1.4) · [lessons](learning/day04-lessons.md) · [questions](learning/day04-questions.md) · [answers](learning/day04-answers.md)
+
+### Week 2: finish Domain 1 (27%)
+- [ ] Mon Dec 28 · Day 5: Lesson 8, hooks (1.5) · [lessons](learning/day05-lessons.md) · [questions](learning/day05-questions.md) · [answers](learning/day05-answers.md)
+- [ ] Tue Dec 29 · Day 6: Lessons 9–10, fixed vs adaptive steps; sessions (1.6, 1.7) · [lessons](learning/day06-lessons.md) · [questions](learning/day06-questions.md) · [answers](learning/day06-answers.md)
+- [ ] Wed Dec 30 · Exercise 1 finished: support agent with escalation
+- [ ] Thu Dec 31 · Domain 1 quiz (12 questions), target 80%
+- [ ] Fri Jan 1 · Lesson 11: tool descriptions and boundaries (2.1)
+
+### Week 3: Domain 2, tools and MCP (18%)
+- [ ] Mon Jan 4 · Lesson 12: structured error responses (2.2)
+- [ ] Tue Jan 5 · Lesson 13: which agent gets which tools; tool_choice (2.3)
+- [ ] Wed Jan 6 · Lesson 14: MCP servers in Claude Code, .mcp.json, resources (2.4)
+- [ ] Thu Jan 7 · Lesson 15: built-in tools (2.5) + Domain 2 quiz
+- [ ] Fri Jan 8 · Lesson 16: CLAUDE.md hierarchy and rules (3.1)
+
+### Week 4: Domain 3, Claude Code (20%)
+- [ ] Mon Jan 11 · Lesson 17: slash commands and skills (3.2)
+- [ ] Tue Jan 12 · Lessons 18–19: path-specific rules; plan mode vs direct execution (3.3, 3.4)
+- [ ] Wed Jan 13 · Lesson 20: iterative refinement (3.5)
+- [ ] Thu Jan 14 · Lesson 21: Claude Code in CI/CD (3.6)
+- [ ] Fri Jan 15 · Exercise 2: Claude Code set up for a team + Domain 3 quiz
+
+### Week 5: Domain 4, prompts and structured output (20%)
+- [ ] Mon Jan 18 · Lesson 22: explicit criteria, fewer false positives (4.1)
+- [ ] Tue Jan 19 · Lesson 23: few-shot examples (4.2)
+- [ ] Wed Jan 20 · Lesson 24: structured output with tool_use and JSON schemas (4.3)
+- [ ] Thu Jan 21 · Lesson 25: validation, retry and feedback loops (4.4)
+- [ ] Fri Jan 22 · Lessons 26–27: Message Batches API; multi-pass review (4.5, 4.6)
+
+### Week 6: Domain 5, context and reliability (15%)
+- [ ] Mon Jan 25 · Exercise 3: extraction pipeline + Domain 4 quiz
+- [ ] Tue Jan 26 · Lesson 28: keeping key facts in long conversations (5.1)
+- [ ] Wed Jan 27 · Lesson 29: escalation and ambiguity (5.2)
+- [ ] Thu Jan 28 · Lessons 30–31: error propagation; large codebase context (5.3, 5.4)
+- [ ] Fri Jan 29 · Lessons 32–33: human review and confidence; source provenance (5.5, 5.6)
+
+### Week 7: exam readiness
+- [ ] Mon Feb 1 · Exercise 4: multi-agent research pipeline + Domain 5 quiz
+- [ ] Tue Feb 2 · Mock exam 1: 60 questions, 120 minutes, all 6 scenarios
+- [ ] Wed Feb 3 · Fix weak areas from mock 1
+- [ ] Thu Feb 4 · Fix weak areas, revise
+- [ ] Fri Feb 5 · Mock exam 2 with new scenarios. Decision: 80%+ keeps Feb 9, below that reschedule
+- [ ] Mon Feb 8 · Light revision only; check ID and exam setup
+- [ ] Tue Feb 9 · **CCAR-F exam**
+
+## Phase 2: Architect Professional
+- [ ] Wed Feb 10 · Download the CCAR-P exam guide and share it
+- [ ] Fri Feb 12 · Agree the Phase 2 lesson plan from the guide
+- [ ] Feb 15 – Mar 12 · Phase 2 lessons, about 4 weeks
+- [ ] Feb 15 – Mar 12 · A design record for each major decision in your exercises
+- [ ] Mon Mar 15 · Professional scenario quiz, target 80%
+- [ ] Mon Mar 22 · Mock exam. Decision: 80%+ keeps Mar 31, below that move to mid-April
+- [ ] Mar 23 – Mar 30 · Fix weak areas, light revision
+- [ ] Wed Mar 31 · **CCAR-P exam**
+
+## Daily revision checklist (Domain 1)
+Tick a line only when you can say it out loud without looking.
+- [ ] The loop continues on `tool_use`, stops on `end_turn`, and never stops on text, phrases or a cap alone.
+- [ ] Tool results go back in one user message, each linked by `tool_use_id`.
+- [ ] Hub and spoke: all subagent traffic goes through the coordinator.
+- [ ] Narrow decomposition is a coordinator fault, not a subagent fault.
+- [ ] Subagents inherit nothing; findings go into their prompt as structured data.
+- [ ] `"Task"` must be in the coordinator's `allowedTools`.
+- [ ] Parallel subagents = several `Task` calls in one response.
+- [ ] Brief subagents with goals and a quality bar, not step-by-step procedures.
+- [ ] Money, identity or compliance → code (gate or hook), never prompt alone.
+- [ ] `PreToolUse` blocks and redirects; `PostToolUse` normalises results.
+- [ ] A hand-off to a human carries customer ID, root cause, amounts, actions taken and a recommendation.
+- [ ] Multi-issue messages: split, investigate each, answer once.
+- [ ] Predictable work → prompt chaining; open-ended work → dynamic decomposition.
+- [ ] Big reviews: per-file passes plus one integration pass.
+- [ ] Resume if context is valid; name the changed files; start fresh with a summary if stale; fork to compare approaches.
