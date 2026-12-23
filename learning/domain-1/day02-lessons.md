@@ -32,6 +32,8 @@ flowchart TB
 
 No lines between helpers: each one starts with an empty memory and reports back only to the coordinator.
 
+This shape is called **hub and spoke**: the coordinator is the hub, and every result flows back through it.
+
 ### 4. New words
 
 | Word | Plain meaning |

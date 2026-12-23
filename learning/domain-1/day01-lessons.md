@@ -37,6 +37,8 @@ flowchart LR
     E -- loop again --> A
 ```
 
+Every reply from Claude comes with a label, `stop_reason`, that tells your code which way to go: run a tool and loop, or show the answer.
+
 ### 4. New words
 
 | Word | Plain meaning |

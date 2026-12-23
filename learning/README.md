@@ -18,6 +18,10 @@ Folder: [domain-1](domain-1/)
 | 4 | Fri Dec 25 | [L6: Rules that must never break<br>L7: Several problems at once, and handing over to a human](domain-1/day04-lessons.md) | [Questions](domain-1/day04-questions.md) | [Answers](domain-1/day04-answers.md) |
 | 5 | Mon Dec 28 | [L8: Hooks, checking every tool call](domain-1/day05-lessons.md) | [Questions](domain-1/day05-questions.md) | [Answers](domain-1/day05-answers.md) |
 | 6 | Tue Dec 29 | [L9: Fixed steps vs adaptive steps<br>L10: Pausing, resuming and forking sessions](domain-1/day06-lessons.md) | [Questions](domain-1/day06-questions.md) | [Answers](domain-1/day06-answers.md) |
+| 7 | Wed Dec 30 | [Exercise 1: support agent with escalation](domain-1/exercise-1.md) | | |
+| 8 | Thu Dec 31 | Domain 1 quiz (12 questions) | [Quiz](domain-1/quiz-questions.md) | [Answers](domain-1/quiz-answers.md) |
+
+**Revision:** [Domain 1 revision notes](domain-1/revision-notes.md), a dense summary of Lessons 1–10 for daily revision.
 
 ## Domain 2: Tool Design & MCP Integration (18%)
 
