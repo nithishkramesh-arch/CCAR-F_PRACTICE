@@ -32,7 +32,7 @@ Study guide contents: [learning/README.md](learning/README.md)
 - [ ] Mon Jan 4 · Day 10: Lesson 12: structured error responses (2.2) · [lessons](learning/domain-2/day10-lessons.md) · [questions](learning/domain-2/day10-questions.md) · [answers](learning/domain-2/day10-answers.md)
 - [ ] Tue Jan 5 · Day 11: Lesson 13: which agent gets which tools; tool_choice (2.3) · [lessons](learning/domain-2/day11-lessons.md) · [questions](learning/domain-2/day11-questions.md) · [answers](learning/domain-2/day11-answers.md)
 - [ ] Wed Jan 6 · Day 12: Lesson 14: MCP servers in Claude Code, .mcp.json, resources (2.4) · [lessons](learning/domain-2/day12-lessons.md) · [questions](learning/domain-2/day12-questions.md) · [answers](learning/domain-2/day12-answers.md)
-- [ ] Thu Jan 7 · Day 13: Lesson 15: built-in tools (2.5) + Domain 2 quiz · [lessons](learning/domain-2/day13-lessons.md) · [questions](learning/domain-2/day13-questions.md) · [answers](learning/domain-2/day13-answers.md) · [quiz](learning/domain-2/quiz-questions.md) · [quiz answers](learning/domain-2/quiz-answers.md)
+- [ ] Thu Jan 7 · Day 13: Lesson 15: built-in tools (2.5) + Domain 2 quiz · [lessons](learning/domain-2/day13-lessons.md) · [questions](learning/domain-2/day13-questions.md) · [answers](learning/domain-2/day13-answers.md) · [quiz](learning/domain-2/quiz-questions.md) · [quiz answers](learning/domain-2/quiz-answers.md) · [tool lab](learning/domain-2/exercise-2b-tools.md)
 - [ ] Fri Jan 8 · Day 14: Lesson 16: CLAUDE.md hierarchy and rules (3.1) · [lessons](learning/domain-3/day14-lessons.md) · [questions](learning/domain-3/day14-questions.md) · [answers](learning/domain-3/day14-answers.md)
 
 ### Week 4: Domain 3, Claude Code (20%)
@@ -58,10 +58,10 @@ Study guide contents: [learning/README.md](learning/README.md)
 
 ### Week 7: exam readiness
 - [ ] Mon Feb 1 · Day 30: Exercise 4: multi-agent research pipeline + Domain 5 quiz · [exercise](learning/domain-5/exercise-4.md) · [quiz](learning/domain-5/quiz-questions.md) · [quiz answers](learning/domain-5/quiz-answers.md)
-- [ ] Tue Feb 2 · Mock exam 1: 60 questions, 120 minutes, all 6 scenarios
+- [ ] Tue Feb 2 · Mock exam 1: 60 questions, 120 minutes · [mock 1](learning/mock-exams/mock-1-questions.md) (don't open early)
 - [ ] Wed Feb 3 · Fix weak areas from mock 1
 - [ ] Thu Feb 4 · Fix weak areas, revise
-- [ ] Fri Feb 5 · Mock exam 2 with new scenarios. Decision: 80%+ keeps Feb 9, below that reschedule
+- [ ] Fri Feb 5 · Mock exam 2 with new scenarios · [mock 2](learning/mock-exams/mock-2-questions.md) (don't open early). Decision: 80%+ keeps Feb 9, below that reschedule
 - [ ] Mon Feb 8 · Light revision only; check ID and exam setup
 - [ ] Tue Feb 9 · **CCAR-F exam**
 

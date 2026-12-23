@@ -28,7 +28,7 @@ You're building a support agent with the Claude Agent SDK for an online electron
 
 - **A.** The agent should split the message into separate issues, investigate each, and resolve them together in one reply.
 - **B.** The agent should escalate any message that contains more than one issue to a human agent, since multi-issue cases are too complex to handle reliably.
-- **C.** The agent should ask the customer to send each issue in its own separate conversation.
+- **C.** The agent should ask the customer to send each issue in its own separate conversation, so that each issue gets the agent's full attention.
 - **D.** The agent should raise `max_tokens` so its reply has room to mention every issue.
 
 **Q4.** Company policy now requires manager approval for any refund above $200. Compliance says this must hold in 100% of cases. Where should you enforce it?
@@ -54,7 +54,7 @@ You're building a support agent with the Claude Agent SDK for an online electron
 
 **Q7.** When the payment gateway times out, `process_refund` returns `{"error": "failed"}`, and the agent tells customers their refund "cannot be processed". Most of these refunds would succeed a minute later. What should the tool return?
 
-- **A.** An empty success result, so the conversation can continue smoothly for the customer.
+- **A.** An empty success result, so the conversation can continue smoothly for the customer while the payment is retried in the background.
 - **B.** A structured error marked as transient and retryable, with a readable message.
 - **C.** A permission error, so the agent stops and asks a human to process the refund.
 - **D.** The full stack trace of the timeout, so the agent can work out what went wrong.
@@ -97,7 +97,7 @@ You're building a support agent with the Claude Agent SDK for an online electron
 **Q13.** `get_customer` returns two accounts for the phone number a customer gave. What should the agent do?
 
 - **A.** Ask the customer for another identifier, such as their email or an order number.
-- **B.** Choose the account with the most recent order, as it is most likely to be correct.
+- **B.** Choose the account with the most recent order, as it is most likely to be the account the customer is currently using.
 - **C.** Escalate to a human, because ambiguous identity is too risky for the agent.
 - **D.** Merge the two accounts so that future lookups return a single result.
 
@@ -125,7 +125,7 @@ You're building a research system with the Claude Agent SDK. A coordinator deleg
 
 - **A.** Cache the answers to all previously asked questions in a shared store, so that repeated simple questions can be answered instantly without running any subagents.
 - **B.** Remove the report-writing subagent from the pipeline entirely.
-- **C.** Give every subagent a faster model to cut the total running time.
+- **C.** Give every subagent a faster model to cut the total running time, keeping the full pipeline for every question so quality stays consistent.
 - **D.** Have the coordinator assess each query and invoke only the subagents it needs.
 
 **Q17.** The synthesis subagent's reports never include figures found by the document-analysis subagent. The coordinator briefs synthesis with: "Combine the results from the previous steps." What's the cause?
@@ -154,13 +154,13 @@ You're building a research system with the Claude Agent SDK. A coordinator deleg
 - **A.** Have the coordinator check the synthesis for gaps, send subagents targeted follow-up queries, and re-run synthesis until coverage is sufficient.
 - **B.** Have each search subagent return twice as many results on every query it runs.
 - **C.** Add a final instruction to the report writer asking it to cover all areas of the topic evenly, and to write extra detail wherever the findings it received look thin.
-- **D.** Run the whole pipeline twice for each topic and merge the two resulting reports.
+- **D.** Run the whole pipeline twice for each topic and merge the two reports, keeping the better-covered version of each section.
 
 **Q21.** Logs show the coordinator starts one search subagent, waits for its result, then starts the next, although the searches are independent. How do you make them run in parallel?
 
 - **A.** Switch the subagents to the Message Batches API, so that all of the searches are submitted together and processed at the same time in a single batch job.
 - **B.** Merge the subagents into one subagent that runs all the searches itself.
-- **C.** Give the coordinator a larger model so that it plans the searches faster.
+- **C.** Give the coordinator a larger model so that it plans faster and recognises that the searches don't depend on each other.
 - **D.** Have the coordinator emit all the independent `Task` calls in a single response.
 
 **Q22.** Subagent prompts contain a fixed 12-step research procedure. When a source has an unusual structure, subagents follow the steps rigidly and miss key information. What's the better way to brief them?
@@ -306,7 +306,7 @@ Your team uses Claude Code daily for code generation, refactoring, debugging and
 
 - **A.** Explain the rounding rule a fourth time, in more detail and with emphasis.
 - **B.** Switch to plan mode and ask Claude to think carefully about the rounding rule, listing every case it can think of before it touches the pricing module again.
-- **C.** Accept the broken rounding and fix it manually after every refactor.
+- **C.** Accept the broken rounding for now, and fix it manually after every refactor until the module is stable enough to automate.
 - **D.** Write tests that capture the rounding behaviour first, then iterate by sharing the failing tests.
 
 **Q42.** You need Claude Code to convert messy address strings into a strict format, but your written description keeps being interpreted differently. What should you provide?
@@ -346,7 +346,7 @@ You're building a system that extracts data from unstructured supplier documents
 **Q46.** The prototype asks Claude to "respond only with JSON", and about 4% of responses fail to parse. What's the most reliable fix?
 
 - **A.** Keep the prompt as it is, and add a retry that resends any response that fails to parse, repeating until the output parses successfully as valid JSON.
-- **B.** Lower the temperature so Claude's output is more predictable.
+- **B.** Lower the temperature so that Claude's output is more predictable and follows the JSON format more consistently on every request.
 - **C.** Define an extraction tool with the schema as its input, and read the data from the tool_use block.
 - **D.** Add "ONLY valid JSON" in capital letters to the start of the prompt.
 
@@ -368,7 +368,7 @@ You're building a system that extracts data from unstructured supplier documents
 
 - **A.** Replace the enum with a free-text field so any category can be entered.
 - **B.** Add `"other"` to the enum, with a separate detail field describing it.
-- **C.** Add every expense type you can imagine to the enum in advance.
+- **C.** Add every expense type you can imagine to the enum in advance, including likely future ones, so nothing is ever forced into the wrong category.
 - **D.** Make the category field optional, so uncertain cases can be skipped.
 
 **Q50.** Extractions fail Pydantic validation when dates come out as "3rd March 2026". What's the best retry design?
@@ -411,7 +411,7 @@ You're building a system that extracts data from unstructured supplier documents
 - **A.** The Message Batches API, after refining the prompt on a sample.
 - **B.** Synchronous calls in parallel, as fast as possible each night.
 - **C.** Synchronous calls one at a time through the night.
-- **D.** The Message Batches API immediately, with the current untested prompt.
+- **D.** The Message Batches API immediately, with the current untested prompt, since any failures can be resubmitted after the first run finishes.
 
 **Q56.** Your SLA requires results within 36 hours of a document arriving, and a batch can take up to 24 hours to process. What's the longest gap you can leave between batch submissions?
 
@@ -425,7 +425,7 @@ You're building a system that extracts data from unstructured supplier documents
 - **A.** Resubmit the whole batch of 8,000 with the same settings.
 - **B.** Resubmit only the 120 failures, identified by `custom_id`, split into chunks.
 - **C.** Collect the 120 failed documents and resubmit them unchanged in a new, smaller batch, since a second attempt often succeeds where the first one failed.
-- **D.** Process all 8,000 documents again using synchronous calls.
+- **D.** Process all 8,000 documents again using synchronous calls, which avoid batch limits and return every result within minutes.
 
 **Q58.** Every document must have its metadata (supplier, date, type) extracted before any enrichment tools run. How do you guarantee this ordering?
 
@@ -445,5 +445,5 @@ You're building a system that extracts data from unstructured supplier documents
 
 - **A.** Keep both tools as they are, and add few-shot examples to the system prompt showing exactly which of the two tools to use for each kind of document.
 - **B.** Rename and rewrite them so each has one distinct purpose, such as `extract_invoice_fields` and `extract_contract_terms`.
-- **C.** Add a router in code that picks the tool based on file extension.
+- **C.** Add a router in code that picks the tool based on the file extension, so that Claude never has to choose between the two tools itself.
 - **D.** Keep both, since Claude will learn the difference over time.

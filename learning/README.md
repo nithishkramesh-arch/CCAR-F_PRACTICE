@@ -34,6 +34,7 @@ Folder: [domain-2](domain-2/)
 | 11 | Tue Jan 5 | [L13: Which agent gets which tools, and tool_choice](domain-2/day11-lessons.md) | [Questions](domain-2/day11-questions.md) | [Answers](domain-2/day11-answers.md) |
 | 12 | Wed Jan 6 | [L14: Connecting MCP servers to Claude Code and agents](domain-2/day12-lessons.md) | [Questions](domain-2/day12-questions.md) | [Answers](domain-2/day12-answers.md) |
 | 13 | Thu Jan 7 | [L15: The built-in tools: Read, Write, Edit, Bash, Grep, Glob](domain-2/day13-lessons.md) | [Questions](domain-2/day13-questions.md) | [Answers](domain-2/day13-answers.md) |
+| 13 | Thu Jan 7 | [Exercise 2b: tool design lab](domain-2/exercise-2b-tools.md) | | |
 | | | Domain 2 quiz | [Quiz](domain-2/quiz-questions.md) | [Answers](domain-2/quiz-answers.md) |
 
 **Revision:** [Domain 2 revision notes](domain-2/revision-notes.md).
@@ -84,3 +85,7 @@ Folder: [domain-5](domain-5/)
 | | | Domain 5 quiz | [Quiz](domain-5/quiz-questions.md) | [Answers](domain-5/quiz-answers.md) |
 
 **Revision:** [Domain 5 revision notes](domain-5/revision-notes.md).
+
+## Mock exams
+
+Two full 60-question, 120-minute mocks for Feb 2 and Feb 5, covering all 6 exam scenarios. **Don't open them before their dates.** See [mock-exams](mock-exams/README.md).
