@@ -35,6 +35,14 @@ Fixes, from cheapest to biggest:
 2. **Rename** a tool so its name matches its real job.
 3. **Split** a do-everything tool into focused tools with clear inputs and outputs.
 
+**The five things a strong tool description contains:**
+
+1. **Purpose:** what the tool does, in one sentence.
+2. **Input format:** what to pass in, and in what shape.
+3. **Example:** a sample input, such as `priya@example.com`.
+4. **Output:** what comes back, such as customer_id, name and verified status.
+5. **Boundary:** when *not* to use it, or which tool to use instead.
+
 ### 4. New words
 
 | Word | Plain meaning |

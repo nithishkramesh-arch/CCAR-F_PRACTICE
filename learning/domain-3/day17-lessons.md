@@ -52,7 +52,12 @@ Convert phone numbers to this exact format. Examples:
 Empty or null        -> null (don't guess)
 ```
 
-**Test-driven iteration:** write the tests before asking for the code.
+**Test-driven iteration, in four steps:**
+
+1. **Write the tests first**, covering normal behaviour, edge cases and performance.
+2. **Ask Claude for the code** and run the tests.
+3. **Share the failing tests** with Claude, exactly as they failed.
+4. **Repeat** until every test passes.
 
 ```python
 # tests/test_phone.py: write this FIRST
