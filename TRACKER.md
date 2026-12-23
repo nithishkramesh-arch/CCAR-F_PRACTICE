@@ -15,15 +15,15 @@ Study guide contents: [learning/README.md](learning/README.md)
 
 ### Week 1: Domain 1, agent basics
 - [x] Tue Dec 22 · Setup: codespace, API key, Claude Code
-- [x] Tue Dec 22 · Day 1: Lessons 1–3, the agent loop (1.1) · [lessons](learning/day01-lessons.md) · [questions](learning/day01-questions.md) · [answers](learning/day01-answers.md)
+- [x] Tue Dec 22 · Day 1: Lessons 1–3, the agent loop (1.1) · [lessons](learning/domain-1/day01-lessons.md) · [questions](learning/domain-1/day01-questions.md) · [answers](learning/domain-1/day01-answers.md)
 - [ ] Wed Dec 23 · Lesson 3 practice Q2 and the 5-question check
-- [ ] Wed Dec 23 · Day 2: Lesson 4, coordinator and helper agents (1.2) · [lessons](learning/day02-lessons.md) · [questions](learning/day02-questions.md) · [answers](learning/day02-answers.md)
-- [ ] Thu Dec 24 · Day 3: Lesson 5, briefing helper agents (1.3) · [lessons](learning/day03-lessons.md) · [questions](learning/day03-questions.md) · [answers](learning/day03-answers.md)
-- [ ] Fri Dec 25 · Day 4: Lessons 6–7, gates in code, multi-issue requests, hand-offs (1.4) · [lessons](learning/day04-lessons.md) · [questions](learning/day04-questions.md) · [answers](learning/day04-answers.md)
+- [ ] Wed Dec 23 · Day 2: Lesson 4, coordinator and helper agents (1.2) · [lessons](learning/domain-1/day02-lessons.md) · [questions](learning/domain-1/day02-questions.md) · [answers](learning/domain-1/day02-answers.md)
+- [ ] Thu Dec 24 · Day 3: Lesson 5, briefing helper agents (1.3) · [lessons](learning/domain-1/day03-lessons.md) · [questions](learning/domain-1/day03-questions.md) · [answers](learning/domain-1/day03-answers.md)
+- [ ] Fri Dec 25 · Day 4: Lessons 6–7, gates in code, multi-issue requests, hand-offs (1.4) · [lessons](learning/domain-1/day04-lessons.md) · [questions](learning/domain-1/day04-questions.md) · [answers](learning/domain-1/day04-answers.md)
 
 ### Week 2: finish Domain 1 (27%)
-- [ ] Mon Dec 28 · Day 5: Lesson 8, hooks (1.5) · [lessons](learning/day05-lessons.md) · [questions](learning/day05-questions.md) · [answers](learning/day05-answers.md)
-- [ ] Tue Dec 29 · Day 6: Lessons 9–10, fixed vs adaptive steps; sessions (1.6, 1.7) · [lessons](learning/day06-lessons.md) · [questions](learning/day06-questions.md) · [answers](learning/day06-answers.md)
+- [ ] Mon Dec 28 · Day 5: Lesson 8, hooks (1.5) · [lessons](learning/domain-1/day05-lessons.md) · [questions](learning/domain-1/day05-questions.md) · [answers](learning/domain-1/day05-answers.md)
+- [ ] Tue Dec 29 · Day 6: Lessons 9–10, fixed vs adaptive steps; sessions (1.6, 1.7) · [lessons](learning/domain-1/day06-lessons.md) · [questions](learning/domain-1/day06-questions.md) · [answers](learning/domain-1/day06-answers.md)
 - [ ] Wed Dec 30 · Exercise 1 finished: support agent with escalation
 - [ ] Thu Dec 31 · Domain 1 quiz (12 questions), target 80%
 - [ ] Fri Jan 1 · Lesson 11: tool descriptions and boundaries (2.1)

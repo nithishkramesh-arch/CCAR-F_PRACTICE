@@ -8,13 +8,29 @@ Every lesson follows the same steps: the idea, an analogy, a picture, new words,
 
 ## Domain 1: Agentic Architecture & Orchestration (27%)
 
+Folder: [domain-1](domain-1/)
+
 | Day | Date | Lessons | Questions | Answers |
 | --- | --- | --- | --- | --- |
-| 1 | Tue Dec 22 | [L1: What an agent loop is<br>L2: How Claude asks for a tool<br>L3: The full loop](day01-lessons.md) | [Questions](day01-questions.md) | [Answers](day01-answers.md) |
-| 2 | Wed Dec 23 | [L4: One coordinator, many helper agents](day02-lessons.md) | [Questions](day02-questions.md) | [Answers](day02-answers.md) |
-| 3 | Thu Dec 24 | [L5: Briefing helper agents](day03-lessons.md) | [Questions](day03-questions.md) | [Answers](day03-answers.md) |
-| 4 | Fri Dec 25 | [L6: Rules that must never break<br>L7: Several problems at once, and handing over to a human](day04-lessons.md) | [Questions](day04-questions.md) | [Answers](day04-answers.md) |
-| 5 | Mon Dec 28 | [L8: Hooks, checking every tool call](day05-lessons.md) | [Questions](day05-questions.md) | [Answers](day05-answers.md) |
-| 6 | Tue Dec 29 | [L9: Fixed steps vs adaptive steps<br>L10: Pausing, resuming and forking sessions](day06-lessons.md) | [Questions](day06-questions.md) | [Answers](day06-answers.md) |
+| 1 | Tue Dec 22 | [L1: What an agent loop is<br>L2: How Claude asks for a tool<br>L3: The full loop](domain-1/day01-lessons.md) | [Questions](domain-1/day01-questions.md) | [Answers](domain-1/day01-answers.md) |
+| 2 | Wed Dec 23 | [L4: One coordinator, many helper agents](domain-1/day02-lessons.md) | [Questions](domain-1/day02-questions.md) | [Answers](domain-1/day02-answers.md) |
+| 3 | Thu Dec 24 | [L5: Briefing helper agents](domain-1/day03-lessons.md) | [Questions](domain-1/day03-questions.md) | [Answers](domain-1/day03-answers.md) |
+| 4 | Fri Dec 25 | [L6: Rules that must never break<br>L7: Several problems at once, and handing over to a human](domain-1/day04-lessons.md) | [Questions](domain-1/day04-questions.md) | [Answers](domain-1/day04-answers.md) |
+| 5 | Mon Dec 28 | [L8: Hooks, checking every tool call](domain-1/day05-lessons.md) | [Questions](domain-1/day05-questions.md) | [Answers](domain-1/day05-answers.md) |
+| 6 | Tue Dec 29 | [L9: Fixed steps vs adaptive steps<br>L10: Pausing, resuming and forking sessions](domain-1/day06-lessons.md) | [Questions](domain-1/day06-questions.md) | [Answers](domain-1/day06-answers.md) |
 
-Later domains are added here a few days before you reach them.
+## Domain 2: Tool Design & MCP Integration (18%)
+
+Coming before Jan 1.
+
+## Domain 3: Claude Code Configuration & Workflows (20%)
+
+Coming before Jan 8.
+
+## Domain 4: Prompt Engineering & Structured Output (20%)
+
+Coming before Jan 18.
+
+## Domain 5: Context Management & Reliability (15%)
+
+Coming before Jan 26.
