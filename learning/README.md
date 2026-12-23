@@ -72,4 +72,15 @@ Folder: [domain-4](domain-4/)
 
 ## Domain 5: Context Management & Reliability (15%)
 
-Coming before Jan 26.
+Folder: [domain-5](domain-5/)
+
+| Day | Date | Lessons | Questions | Answers |
+| --- | --- | --- | --- | --- |
+| 26 | Tue Jan 26 | [L28: Keeping key facts safe in long conversations](domain-5/day26-lessons.md) | [Questions](domain-5/day26-questions.md) | [Answers](domain-5/day26-answers.md) |
+| 27 | Wed Jan 27 | [L29: When to escalate, and what to do when it's unclear](domain-5/day27-lessons.md) | [Questions](domain-5/day27-questions.md) | [Answers](domain-5/day27-answers.md) |
+| 28 | Thu Jan 28 | [L30: Passing errors up through a multi-agent system<br>L31: Context in big codebases and long sessions](domain-5/day28-lessons.md) | [Questions](domain-5/day28-questions.md) | [Answers](domain-5/day28-answers.md) |
+| 29 | Fri Jan 29 | [L32: Human review and trustworthy confidence<br>L33: Keeping track of where every fact came from](domain-5/day29-lessons.md) | [Questions](domain-5/day29-questions.md) | [Answers](domain-5/day29-answers.md) |
+| 30 | Mon Feb 1 | [Exercise 4: multi-agent research pipeline](domain-5/exercise-4.md) | | |
+| | | Domain 5 quiz | [Quiz](domain-5/quiz-questions.md) | [Answers](domain-5/quiz-answers.md) |
+
+**Revision:** [Domain 5 revision notes](domain-5/revision-notes.md).
