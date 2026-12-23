@@ -25,7 +25,18 @@ Folder: [domain-1](domain-1/)
 
 ## Domain 2: Tool Design & MCP Integration (18%)
 
-Coming before Jan 1.
+Folder: [domain-2](domain-2/)
+
+| Day | Date | Lessons | Questions | Answers |
+| --- | --- | --- | --- | --- |
+| 9 | Fri Jan 1 | [L11: Writing tool descriptions Claude can't misread](domain-2/day09-lessons.md) | [Questions](domain-2/day09-questions.md) | [Answers](domain-2/day09-answers.md) |
+| 10 | Mon Jan 4 | [L12: Tool errors that tell Claude what to do next](domain-2/day10-lessons.md) | [Questions](domain-2/day10-questions.md) | [Answers](domain-2/day10-answers.md) |
+| 11 | Tue Jan 5 | [L13: Which agent gets which tools, and tool_choice](domain-2/day11-lessons.md) | [Questions](domain-2/day11-questions.md) | [Answers](domain-2/day11-answers.md) |
+| 12 | Wed Jan 6 | [L14: Connecting MCP servers to Claude Code and agents](domain-2/day12-lessons.md) | [Questions](domain-2/day12-questions.md) | [Answers](domain-2/day12-answers.md) |
+| 13 | Thu Jan 7 | [L15: The built-in tools: Read, Write, Edit, Bash, Grep, Glob](domain-2/day13-lessons.md) | [Questions](domain-2/day13-questions.md) | [Answers](domain-2/day13-answers.md) |
+| | | Domain 2 quiz | [Quiz](domain-2/quiz-questions.md) | [Answers](domain-2/quiz-answers.md) |
+
+**Revision:** [Domain 2 revision notes](domain-2/revision-notes.md).
 
 ## Domain 3: Claude Code Configuration & Workflows (20%)
 
