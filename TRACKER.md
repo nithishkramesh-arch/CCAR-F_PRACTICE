@@ -18,7 +18,7 @@ Study guide contents: [learning/README.md](learning/README.md)
 - [x] Tue Dec 22 · Day 1: Lessons 1–3, the agent loop (1.1) · [lessons](learning/domain-1/day01-lessons.md) · [questions](learning/domain-1/day01-questions.md) · [answers](learning/domain-1/day01-answers.md)
 - [x] Wed Dec 23 · Lesson 3 practice Q2 and the 5-question check
 - [x] Wed Dec 23 · Day 2: Lesson 4, coordinator and helper agents (1.2) · [lessons](learning/domain-1/day02-lessons.md) · [questions](learning/domain-1/day02-questions.md) · [answers](learning/domain-1/day02-answers.md)
-- [ ] Thu Dec 24 · Day 3: Lesson 5, briefing helper agents (1.3) · [lessons](learning/domain-1/day03-lessons.md) · [questions](learning/domain-1/day03-questions.md) · [answers](learning/domain-1/day03-answers.md)
+- [x] Thu Dec 24 · Day 3: Lesson 5, briefing helper agents (1.3) · [lessons](learning/domain-1/day03-lessons.md) · [questions](learning/domain-1/day03-questions.md) · [answers](learning/domain-1/day03-answers.md)
 - [ ] Fri Dec 25 · Day 4: Lessons 6–7, gates in code, multi-issue requests, hand-offs (1.4) · [lessons](learning/domain-1/day04-lessons.md) · [questions](learning/domain-1/day04-questions.md) · [answers](learning/domain-1/day04-answers.md)
 
 ### Week 2: finish Domain 1 (27%)
