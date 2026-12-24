@@ -85,6 +85,8 @@ results.append({
 })
 ```
 
+**Full runnable version:** [lesson6-full-code.py](lesson6-full-code.py) puts all of this together with a chat you can type into.
+
 **Try it:** ask “Refund order 77120” **without** giving an email. Watch the gate refuse, and watch Claude ask the customer for their email instead of refunding blindly. Then give an email and watch it pass.
 
 ### 6. Exam tips
