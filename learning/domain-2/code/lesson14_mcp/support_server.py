@@ -34,8 +34,8 @@ def lookup_order(order_id: str) -> CallToolResult:
     order = ORDERS.get(order_id)
     if order is None:
         # Lesson 12's MCP isError pattern: the FLAG on the result, the DETAILS in the content
-        details = {"errorCategory": "validation", "isRetryable": True,
-                   "message": "No order with that number. Check the 5 digits."}
+        details = {"errorCategory": "validation", "isRetryable": False,   # same input fails again
+                   "message": "No order with that number. Check the 5 digits with the customer."}
         return CallToolResult(content=[TextContent(type="text", text=json.dumps(details))],
                               is_error=True)
     return CallToolResult(content=[TextContent(type="text", text=json.dumps(order))])

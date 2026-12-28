@@ -87,7 +87,7 @@ def tool_error(category: str, retryable: bool, message: str, **extra) -> dict:
 
 def process_refund(order_id: str, amount: float, days_since_delivery: int) -> dict:
     if not order_id.isdigit():
-        return tool_error("validation", True, "Order ID must be digits only, e.g. 77120.")
+        return tool_error("validation", False, "Order ID must be digits only, e.g. 77120. Fix the ID and call again.")
     if days_since_delivery > 30:
         return tool_error(
             "business", False,
@@ -107,8 +107,10 @@ def search_orders(email: str) -> dict:
 
 
 TOOL_FUNCTIONS = {"process_refund": process_refund, "search_orders": search_orders}
-SYSTEM = ("You are a support agent. When a tool returns isRetryable true, you may retry it once. "
-          "When isRetryable is false, don't retry; explain to the customer, using customer_message if given.")
+SYSTEM = ("You are a support agent. When a tool returns isRetryable true, you may retry the same call once. "
+          "When isRetryable is false, never repeat the same call. For a validation error, fix the input "
+          "or ask the customer, then make a new call. Otherwise explain to the customer, "
+          "using customer_message if given.")
 
 
 def run_agent(question: str) -> str:

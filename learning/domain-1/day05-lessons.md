@@ -50,10 +50,31 @@ One tool call, with both hooks:
 
 | Event | When it runs | Typical use |
 | --- | --- | --- |
-| `UserPromptSubmit` | The user sends a message, before Claude sees it | Block an off-topic request (`"decision": "block"` + `"reason"`), or add context such as the user's level (`additionalContext`) |
+| `UserPromptSubmit` | The user sends a message, before Claude sees it | Block an off-topic request (`"decision": "block"` + `"reason"`; the reason is shown to the **user**, not to Claude), or tell Claude something such as the user's level (`additionalContext`) |
 | `PostToolUseFailure` | A tool call fails (PostToolUse only fires on success) | Log or handle tool errors |
-| `Stop` / `SubagentStop` | The agent or a helper finishes | Save state, collect a helper's result |
+| `Stop` / `SubagentStop` | The agent or a helper is about to finish | Block finishing until a check passes (`"decision": "block"` + `"reason"`, which Claude reads and acts on); save state; collect a helper's result |
 | `PreCompact` | Before the conversation is summarised | Archive the full transcript first |
+
+**Example: keep an agent on one topic.** An agent that only explains AI topics has no amount or threshold to check, so the hook goes on the *user's message* instead of a tool call:
+
+```python
+AI_WORDS = ("ai", "machine learning", "neural", "llm", "model", "agent", "prompt")
+
+async def stay_on_topic(input_data, tool_use_id, context):
+    prompt = input_data["prompt"].lower()
+    if not any(word in prompt for word in AI_WORDS):
+        return {
+            "decision": "block",                          # Claude never sees this message
+            "reason": "I only explain AI topics. Try asking about models, agents or prompting.",
+        }
+    return {}                                             # on topic: let it through
+
+options = ClaudeAgentOptions(
+    hooks={"UserPromptSubmit": [HookMatcher(hooks=[stay_on_topic])]}
+)
+```
+
+The keyword list is deliberately crude, to keep the example short: it would block "what's a GPU?". A real version would ask a small, cheap model "is this about AI?" inside the hook. The point is *where* the check lives: in code, before Claude reads the message, so a clever prompt can't talk its way past it. If you only want to *steer* rather than refuse, use the system prompt instead; a hook is for a rule that must always hold.
 
 A hook is ordinary code, so it can only check what code can check exactly: an amount, a URL, a tool name, an empty field. A fuzzy judgement such as "is this about AI?" needs a model, either in the prompt or called from inside the hook.
 
@@ -121,12 +142,15 @@ import json
 async def normalise_results(input_data, tool_use_id, context):
     raw = input_data["tool_response"]                    # what the tool returned
     blocks = raw["content"] if isinstance(raw, dict) else raw
-    data = json.loads(blocks[0]["text"])                 # our tools return JSON text
+    try:
+        data = json.loads(blocks[0]["text"])             # our tools return JSON text
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError):
+        return {}                                        # not JSON (e.g. a plain confirmation): leave it alone
     clean = [{"type": "text", "text": json.dumps(normalise(data))}]
     return {
         "hookSpecificOutput": {
             "hookEventName": "PostToolUse",
-            "updatedToolOutput": {"content": clean} if isinstance(raw, dict) else clean,
+            "updatedToolOutput": clean,                  # for an MCP tool: a list of content blocks
         }
     }
 
@@ -135,7 +159,7 @@ options = ClaudeAgentOptions(
 )
 ```
 
-Two details: `updatedToolOutput` **replaces** the result (keep the same shape the tool returned), while `additionalContext` only **adds a note** to it. And PostToolUse runs only when the tool succeeds; failures go to `PostToolUseFailure`.
+Three details: `updatedToolOutput` **replaces** the result (for an MCP tool, the hooks reference says to return a string or a list of content blocks), while `additionalContext` only **adds a note** to it. The `try/except` matters: the matcher covers *every* support tool, and if the hook crashes on a non-JSON result, the SDK passes the original result through with only a warning. And PostToolUse runs only when the tool succeeds; failures go to `PostToolUseFailure`.
 
 **Full runnable files:**
 

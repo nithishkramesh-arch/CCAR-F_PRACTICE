@@ -40,6 +40,9 @@ Expected output (wording will vary)
   ===== RESULT =====
   Order 77120 has shipped and is expected on 20 December 2025.
 
+Run check: the HOOK after line and Claude's answer should agree (a readable date and
+  status). If Claude repeats the raw number instead, the replacement wasn't applied.
+
 Cost: under a cent.
 """
 
@@ -96,7 +99,7 @@ async def normalise_results(input_data, tool_use_id, context):
     return {
         "hookSpecificOutput": {
             "hookEventName": "PostToolUse",
-            "updatedToolOutput": {"content": new_blocks} if isinstance(raw, dict) else new_blocks,
+            "updatedToolOutput": new_blocks,               # for an MCP tool: a list of content blocks
         }
     }
 

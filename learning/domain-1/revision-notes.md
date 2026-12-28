@@ -172,7 +172,7 @@ Structured hand-offs keep the source attached to each claim, so attribution surv
 **Traps the exam uses:**
 
 - Assuming a subagent can see the coordinator’s history or a previous subagent’s output.
-- Forgetting `"Task"` in `allowedTools`, then wondering why delegation never happens.
+- Exam framing (guide wording): forgetting `"Task"` in `allowedTools`, so delegation never happens. In the current SDK the tool is called `Agent` and `allowed_tools` only pre-approves tools, so check the docs when you build.
 - Passing findings as one prose blob, which loses which source said what.
 - Emitting `Task` calls in separate turns when they could run in parallel.
 

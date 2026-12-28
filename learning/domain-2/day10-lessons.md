@@ -65,7 +65,7 @@ def tool_error(category: str, retryable: bool, message: str, **extra) -> dict:
 
 def process_refund(order_id: str, amount: float, days_since_delivery: int) -> dict:
     if not order_id.isdigit():
-        return tool_error("validation", True, "Order ID must be digits only, e.g. 77120.")
+        return tool_error("validation", False, "Order ID must be digits only, e.g. 77120. Fix the ID and call again.")
     if days_since_delivery > 30:
         return tool_error(
             "business", False,
@@ -108,7 +108,7 @@ def lookup_order(order_id: str) -> CallToolResult:
     """Looks up ONE order by its 5-digit number."""
     order = ORDERS.get(order_id)
     if order is None:
-        details = tool_error("validation", True, "No order with that number. Check the digits.")
+        details = tool_error("validation", False, "No order with that number. Check the digits with the customer.")
         return CallToolResult(content=[TextContent(type="text", text=json.dumps(details))],
                               is_error=True)
     return CallToolResult(content=[TextContent(type="text", text=json.dumps(order))])
@@ -117,13 +117,13 @@ def lookup_order(order_id: str) -> CallToolResult:
 What travels over MCP:
 
 ```json
-{"content": [{"type": "text", "text": "{\"errorCategory\": \"validation\", \"isRetryable\": true, ...}"}],
+{"content": [{"type": "text", "text": "{\"errorCategory\": \"validation\", \"isRetryable\": false, ...}"}],
  "isError": true}
 ```
 
 A common mistake is returning `{"isError": true, ...}` as the tool's normal JSON. Then it is just text inside a *successful* result, and the flag that MCP clients read stays `false`.
 
-**Validation errors:** `isRetryable: True` here means "retry *with corrected input*", and the message says what to fix. A retry with the same input will fail again.
+**Validation errors:** `isRetryable: false`, because repeating the same call will fail again every time. That keeps the flag meaningful: `true` means "the same call may work later" (a timeout), `false` means "don't repeat it as sent". The message says what to fix, so Claude can correct the input, or ask the customer, and then make a *new* call. That's exactly what the "After fixing input" column in the table above means.
 
 **Notice the business error** carries `isRetryable: False` **and** a customer-friendly sentence, so Claude neither wastes retries nor blurts out an internal message.
 

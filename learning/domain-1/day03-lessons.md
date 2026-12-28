@@ -11,7 +11,7 @@ Questions for today: [Day 3 questions](day03-questions.md)
 
 ### 1. The idea
 
-In the Agent SDK, a coordinator spawns helpers with the **Task** tool, and because a helper inherits nothing, everything it needs must be written into the brief it receives.
+In the Agent SDK, a coordinator spawns helpers with the **Task** tool, and because a helper doesn't inherit the coordinator's conversation, every finding it needs must be written into the brief it receives.
 
 ### 2. The analogy
 
