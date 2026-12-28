@@ -64,6 +64,8 @@ For each finding give: file, line, category, severity, issue, suggested fix.
 
 **When one category keeps producing false alarms:** say "comment accuracy" findings are mostly wrong and developers have started ignoring **all** findings. **Temporarily turn that category off** to restore trust in the others, then improve its criteria and examples before turning it back on.
 
+**Full runnable file:** [lesson22_explicit_criteria.py](code/lesson22_explicit_criteria.py) reviews the same planted-bug file with a vague prompt and with this one, so you can compare the noise.
+
 ### 6. Exam tips
 
 - Explicit, categorical criteria improve precision. "Be conservative" and "only high-confidence" don't.

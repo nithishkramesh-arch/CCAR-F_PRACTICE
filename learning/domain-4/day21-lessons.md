@@ -76,6 +76,8 @@ Example B: a paper with a numbered bibliography "[3] Rao, S. (2024)" -> same out
 Example C: a report with no author anywhere -> authors: null   (don't invent one)
 ```
 
+**Full runnable file:** [lesson23_few_shot.py](code/lesson23_few_shot.py) routes four messages (the fourth like none of the examples) and runs the extraction examples on three documents.
+
 ### 6. Exam tips
 
 - Few-shot examples are the most effective fix when detailed instructions still give inconsistent format or quality.

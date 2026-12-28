@@ -81,6 +81,8 @@ print("resubmit:", failed)
 
 **SLA arithmetic:** your SLA is 30 hours, and a batch can take up to 24. So each document must be submitted within 6 hours of arriving. Submitting a batch **every 4 hours** means the worst case is 4 + 24 = 28 hours, inside the SLA.
 
+**Full runnable file:** [lesson26_batches.py](code/lesson26_batches.py) submit and collect as two commands, matching results by custom_id and resubmitting only failures.
+
 ### 6. Exam tips
 
 - Batches: about 50% cheaper, up to 24-hour processing, **no guaranteed latency**.
@@ -142,6 +144,8 @@ print(independent_review(code))
 ```
 
 For large changes, combine this with Lesson 9: per-file passes for local issues, then an integration pass for cross-file data flow.
+
+**Full runnable file:** [lesson27_independent_review.py](code/lesson27_independent_review.py) runs a self-review and an independent review of the same generated code, side by side.
 
 ### 6. Exam tips
 

@@ -98,6 +98,8 @@ def extract_with_retry(document: str, max_attempts: int = 3) -> Invoice | None:
 
 **detected_pattern for review findings:** add a field such as `"detected_pattern": "unchecked_none_return"` to each finding. When developers dismiss findings, you can count which patterns get dismissed most, and fix the prompt for exactly those.
 
+**Full runnable file:** [lesson25_validate_retry.py](code/lesson25_validate_retry.py) includes call_extraction_tool and an invoice whose total really is wrong, so you can watch the retry end with conflict_detected.
+
 ### 6. Exam tips
 
 - Retry with error feedback: include the original document, the failed extraction and the **specific** validation errors.

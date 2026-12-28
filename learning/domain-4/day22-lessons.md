@@ -92,6 +92,8 @@ print(data)
 - **Forced `tool_choice`** guarantees this extraction runs. With **several** schemas and unknown document types, use `{"type": "any"}` instead, so Claude picks the right one (Lesson 13).
 - The data comes out of the **tool_use block's `input`**, not the text.
 
+**Full runnable file:** [lesson24_structured_output.py](code/lesson24_structured_output.py) the complete extraction on a sample invoice with no date, so you can see null instead of an invented date.
+
 ### 6. Exam tips
 
 - tool_use with a JSON schema is the most reliable way to get schema-compliant output; it removes JSON syntax errors.
