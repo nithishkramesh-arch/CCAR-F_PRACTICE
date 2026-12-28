@@ -82,6 +82,8 @@ Why each setting:
 
 **Try it (15 minutes):** create `.claude/commands/review.md` in your repo, start `claude` and run `/review exercise-1-support-agent/`.
 
+**Full example folder:** [lesson17_commands_skills/](code/lesson17_commands_skills/) the /review command and the analyze-codebase skill in their real locations, with a tiny app to try them on.
+
 ### 6. Exam tips
 
 - **Project commands** in `.claude/commands/` are shared through version control. **Personal** ones go in `~/.claude/commands/`.

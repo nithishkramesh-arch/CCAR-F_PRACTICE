@@ -62,6 +62,8 @@ paths: ["terraform/**/*"]
 
 **Try it:** create `.claude/rules/testing.md` with `paths: ["**/test_*.py"]`, then ask Claude Code to write a test for your Lesson 3 agent. Check that it follows the rule. Then ask it to edit a non-test file, and notice that the rule isn't used.
 
+**Full example folder:** [lesson18_path_rules/](code/lesson18_path_rules/) both rules plus a test file, a Terraform file and an ordinary file, so you can see which rule loads for which file.
+
 ### 6. Exam tips
 
 - `.claude/rules/` files with YAML `paths:` globs load only when editing matching files: less irrelevant context, fewer tokens.

@@ -1,0 +1,4 @@
+{"findings": [
+  {"file": "app/orders.py", "line": 3, "severity": "high",
+   "issue": "Hard-coded API key", "fix": "Read it from an environment variable"}
+]}

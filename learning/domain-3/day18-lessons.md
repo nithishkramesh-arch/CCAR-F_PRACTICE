@@ -71,6 +71,8 @@ A small script then reads `findings` and posts each as an inline comment on the 
 - **Existing test files** are given as context when generating tests, so Claude doesn't suggest scenarios already covered.
 - **A separate review instance**: the session that generated the code keeps its own reasoning and is less likely to question it.
 
+**Full example folder:** [lesson21_ci/](code/lesson21_ci/) the review script, schema, REVIEW.md, prior findings, the comment poster and a GitHub Actions workflow.
+
 ### 6. Exam tips
 
 - CI job hangs waiting for input → add `-p`. (`CLAUDE_HEADLESS` and `--batch` are made-up options; `< /dev/null` is a hack.)

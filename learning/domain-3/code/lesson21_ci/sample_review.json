@@ -1,0 +1,5 @@
+{"type": "result", "subtype": "success", "is_error": false, "result": "",
+ "structured_output": {"findings": [
+   {"file": "app/orders.py", "line": 12, "severity": "high",
+    "issue": "Amount parsed from user input without validation",
+    "fix": "Check it's a positive number before charging"}]}}

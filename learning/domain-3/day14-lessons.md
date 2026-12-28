@@ -113,6 +113,8 @@ The billing package's maintainers choose which standards apply to it. Other pack
 
 **Diagnosing "it works for me but not for my teammate":** the instruction is probably in **your** `~/.claude/CLAUDE.md`. Move it to the project `CLAUDE.md` and commit it. `/memory` on each machine shows which files are loaded.
 
+**Full example folder:** [lesson16_claude_md/](code/lesson16_claude_md/) a small project with every file above in place (root and package CLAUDE.md files, imported docs, split rules, settings.json), plus steps to check them in Claude Code.
+
 ### 6. Exam tips
 
 - User-level `~/.claude/CLAUDE.md` is **not** shared through Git. Team instructions belong at project level.

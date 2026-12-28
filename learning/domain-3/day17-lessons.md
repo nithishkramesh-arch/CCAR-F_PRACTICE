@@ -80,6 +80,8 @@ I need a cache for our product API. Before you write any code, ask me
 the questions you need answered: invalidation, failure modes, sizes.
 ```
 
+**Full example folder:** [lesson20_tdd/](code/lesson20_tdd/) the tests, a deliberately weak first phone.py, a finished solution and the prompts, ready for the four-step loop.
+
 ### 6. Exam tips
 
 - Concrete input/output examples (2–3) are the most effective fix when descriptions are interpreted inconsistently.
