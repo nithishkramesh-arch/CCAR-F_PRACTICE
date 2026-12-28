@@ -1,12 +1,37 @@
 """
 Lesson 3 (full file): The full agent loop
 
-What it shows
-  The loop keeps calling Claude until stop_reason is "end_turn".
-  - Every reply is kept in the history (step 2).
-  - "end_turn" is the ONLY normal exit (step 3).
-  - EVERY tool_use block in a reply gets a tool_result, all sent back together (step 4).
-  - Anything unexpected stops loudly (step 5); SAFETY_CAP is a backstop for bugs.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Lesson 2 was ONE order at a restaurant. Real questions need several:
+  "Who is this customer?" then "What about their order?". So the waiter keeps
+  going back and forth between Claude and the kitchen until Claude says
+  "I'm done". That back-and-forth is the agent loop.
+
+The file in 4 parts
+  1. Two tools on the menu (get_customer, lookup_order) and two fake kitchen functions.
+  2. TOOL_FUNCTIONS: a dictionary from tool NAME to FUNCTION, so the loop can run
+     whichever tool Claude names without a long if/else.
+  3. run_agent(): a `for` loop. Each turn:
+       a. call Claude with the whole history
+       b. save Claude's reply in the history (always)
+       c. "end_turn"  -> return the answer. This is the ONLY normal exit.
+       d. "tool_use"  -> run EVERY tool Claude asked for in this reply, put ALL
+                         the results in ONE user message, and loop again
+       e. anything else -> stop with an error instead of guessing
+  4. SAFETY_CAP = 10: if the loop goes round 10 times, something is broken, so stop.
+     It's a seatbelt, not the way the loop is meant to end.
+
+What happens when it runs
+  Turn 1: Claude asks for get_customer AND lookup_order (maybe both at once).
+          The loop runs both and sends both results back together.
+  Turn 2: Claude has everything -> "end_turn" -> the answer is returned.
+
+Remember for the exam
+  - Stop on stop_reason == "end_turn", not on "the text looks finished" and not on
+    the safety cap.
+  - Several tool_use blocks in one reply = several tool_results in ONE message.
 
 Run
   python lesson03_full_loop.py

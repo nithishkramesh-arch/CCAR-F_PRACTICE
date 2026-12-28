@@ -1,11 +1,35 @@
 """
 Lesson 2 (full file): How Claude asks for a tool — one tool call, start to finish
 
-What it shows
-  1. You describe a tool (the "menu"); Claude never sees your Python code.
-  2. Claude replies with stop_reason "tool_use" and a tool_use block (the "order slip").
-  3. YOUR code runs the tool and sends the result back with the SAME tool_use_id.
-  4. Claude answers using the result (stop_reason "end_turn").
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a restaurant
+  - The MENU is the tool definition. Claude only ever sees the menu, never your kitchen.
+  - The ORDER SLIP is a tool_use block: "I want lookup_order, with order_id 77120".
+  - The KITCHEN is your Python function. YOU cook; Claude can't.
+  - The PLATE is the tool_result you send back, with the slip's number on it
+    (tool_use_id), so Claude knows which order it is.
+
+The file in 4 parts
+  1. The menu: `tools = [...]` describes lookup_order: its name, what it's for, and
+     its input (order_id). The description is what Claude reads to decide.
+  2. The kitchen: `def lookup_order(...)` is a fake function with one order in it.
+  3. First call: Claude reads the question and the menu. It replies with
+     stop_reason "tool_use" and an order slip. We check stop_reason first, so we
+     only run a tool if Claude actually asked for one.
+  4. Serving the plate: we run the function, then add TWO messages to the history:
+       - Claude's own reply (the slip), as "assistant"
+       - our result, as "user", with "tool_use_id": slip.id
+     Then a second call: now Claude has the data and answers in words.
+
+What happens when it runs
+  You: "Is 77120 late?" -> Claude: slip for lookup_order(77120) -> you run it ->
+  you send back {"status": "in transit", "expected": "2026-12-20"} ->
+  Claude: "Yes, it's late" (stop_reason "end_turn").
+
+Remember for the exam
+  Claude never runs tools. It asks; your code runs them and sends the result back
+  with the SAME tool_use_id. Every tool_use needs a matching tool_result.
 
 Run
   python lesson02_tool_call.py

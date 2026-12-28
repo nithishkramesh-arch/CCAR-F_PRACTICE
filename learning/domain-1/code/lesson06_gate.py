@@ -1,11 +1,40 @@
 """
 Lesson 6 (full file): Rules that must never break — a GATE in code
 
-What it shows
-  The rule: nobody may look up an order or get a refund until the customer is verified.
-  A prompt can only ASK Claude to follow that rule. The gate ENFORCES it: the protected
-  tools simply don't run until verification has happened, and the refusal goes back to
-  Claude as a tool_result with "is_error": True so it can recover (ask for the email).
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a bank counter
+  The rule: no account details or refunds until the customer shows ID.
+  A sign on the wall saying "please check ID" is a PROMPT: staff usually follow it.
+  A counter system that won't open the account screen until ID is scanned is a
+  GATE: it can't be skipped. This file builds the gate.
+
+The file in 5 parts
+  1. Three tools: get_customer (the ID check), lookup_order and process_refund
+     (the protected ones).
+  2. A fake backend: the functions with fake data.
+  3. SupportSession, the gate. One per customer conversation.
+       - PROTECTED lists the tools that need a verified customer.
+       - verified_customer_id starts as None (nobody verified).
+       - run_tool(name, args) runs EVERY tool call:
+           protected tool + nobody verified -> don't run it; return an error
+                                               that says what to do instead
+           get_customer succeeds            -> remember the customer: gate opens
+           anything else                    -> run it normally
+         It returns two things: (result, is_error).
+  4. handle_message(): the Lesson 3 loop, with one change: tools run through
+     session.run_tool, and the tool_result includes "is_error", so Claude knows
+     the call was refused and can recover (by asking for the email).
+  5. main(): a chat where you play the customer. Type quit to stop.
+
+What happens when it runs
+  You: "Refund order 77120" -> Claude asks for process_refund -> GATE refuses ->
+  Claude asks you for your email -> you type it -> get_customer succeeds ->
+  gate opens -> Claude retries the refund -> it works.
+
+Remember for the exam
+  When a rule must NEVER break (money, identity, compliance), enforce it in code.
+  Prompts are for guidance; code is for guarantees.
 
 Run
   python lesson06_gate.py

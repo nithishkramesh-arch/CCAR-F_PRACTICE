@@ -1,9 +1,34 @@
 """
 Lesson 1 (full file): What an agent loop is — reading stop_reason
 
-What it shows
-  Claude tells you WHY it stopped in `response.stop_reason`. The same question is
-  asked twice: with too little room (max_tokens=20) and with enough room (300).
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  You ask a friend a question, but you tell them "answer in 20 words, max".
+  If they run out of words mid-sentence, they stop. When they hand the answer back,
+  they also tell you WHY they stopped: "I finished" or "I ran out of words".
+  stop_reason is that "why".
+
+The file in 3 parts
+  1. Setup: client = anthropic.Anthropic() connects to Claude using your API key.
+     MODEL picks the small, cheap model.
+  2. ask(question, max_tokens): sends ONE message, then prints
+       - response.stop_reason  -> WHY Claude stopped
+       - the text              -> WHAT Claude wrote
+     response.content is a LIST of blocks (text now; tool requests later), so we
+     join the text blocks instead of assuming there's exactly one.
+  3. main(): asks the same question twice, once with 20 tokens (too little room)
+     and once with 300 (enough room).
+
+What happens when it runs
+  1st call: Claude runs out of room -> stop_reason "max_tokens" -> half an answer,
+            and the warning line prints.
+  2nd call: Claude finishes        -> stop_reason "end_turn"   -> full answer.
+
+Remember for the exam
+  Always check stop_reason before trusting an answer. "max_tokens" means the answer
+  is cut off; "end_turn" means Claude finished; "tool_use" (Lesson 2) means Claude
+  wants you to run a tool.
 
 Run
   python lesson01_stop_reason.py

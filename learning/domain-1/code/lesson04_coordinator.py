@@ -1,12 +1,35 @@
 """
 Lesson 4 (full file): One coordinator, many helper agents (hand-built, Messages API)
 
-What it shows — the coordinator's four jobs:
-  1. SPLIT the topic into subtopics that cover all of it, with no overlap
-  2. ROUTE each subtopic to a helper, with everything it needs in its brief
-  3. COLLECT the helpers' results (raising an error if a helper fails — no silent gaps)
-  4. CHECK FOR GAPS against the original question, and send helpers back for what's missing
-  Each helper is a brand-new conversation: it knows ONLY its role and its task.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a team lead and new contractors
+  A team lead gets a big task. She splits it into pieces, hands each piece to a
+  contractor, collects their work, checks nothing is missing, and writes the final
+  report. Each contractor is NEW: they know only what's written on their task sheet.
+
+The file in 4 parts
+  1. run_helper(role, task): ONE helper. It makes a brand-new conversation with only
+     `role` (its job description) and `task`. It knows nothing else, no history.
+     If the helper gets cut off (not "end_turn"), it raises an error instead of
+     passing half an answer on as if it were complete.
+  2. The coordinator's four jobs, in main():
+       SPLIT   -> the 4 subtopics (art, music, writing, film)
+       ROUTE   -> one run_helper call per subtopic, with the topic in the task
+       COLLECT -> results go into the `findings` dictionary
+       CHECK FOR GAPS -> a checker helper is shown the question and the areas covered,
+                and asked "what's missing?". If it names areas, new helpers research
+                them. MAX_GAP_ROUNDS stops this from going on forever.
+  3. The writer: all findings are pasted INTO the writer's task. The writer can't
+     see the other helpers' work any other way.
+
+What happens when it runs
+  4 helpers research -> the gap check says NONE (or names e.g. "gaming", and a 5th
+  helper runs) -> the writer combines everything into one report.
+
+Remember for the exam
+  Helpers have EMPTY memory. Whatever a helper needs must be in its task text.
+  The coordinator is the one that checks coverage; helpers don't know the big picture.
 
 Run
   python lesson04_coordinator.py

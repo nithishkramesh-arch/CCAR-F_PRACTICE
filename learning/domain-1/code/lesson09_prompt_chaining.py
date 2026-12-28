@@ -1,18 +1,37 @@
 """
 Lesson 9 (full file): Fixed steps vs adaptive steps — prompt chaining for a code review
 
-What it shows
-  A FIXED chain (you know the steps in advance), split so each step stays focused:
-    Step 1: one pass PER FILE  -> every file gets Claude's full attention
-    Step 2: one INTEGRATION pass over the step-1 notes -> problems BETWEEN files
-  One giant "review all 3 files" prompt tends to give deep notes on the first file and
-  thin notes on the rest. Splitting fixes that attention problem.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: checking a building
+  One inspector checking the whole building in one walk gives the first rooms a
+  careful look and rushes the rest. Better: one careful check PER ROOM, then a
+  separate check of how the rooms connect (wiring, pipes between them).
 
-  The sample files below contain planted bugs:
-    payments.py -> SQL built with an f-string (injection)
-    orders.py   -> calls charge(amount, customer) but payments.py defines charge(customer, amount)
-    api.py      -> catches every exception and returns 200 OK (hides failures)
-  The orders/payments mismatch is a CROSS-FILE issue: only step 2 can see it.
+The file in 3 parts
+  1. SAMPLE_FILES: three small files with bugs planted on purpose:
+       payments.py -> SQL built with an f-string (injection)
+       orders.py   -> calls charge(total, customer_id), but charge expects
+                      (customer_id, amount): the arguments are swapped
+       api.py      -> catches every error and still returns 200 OK
+  2. ask(prompt): one call to Claude, returns the text. Nothing new.
+  3. review_pull_request(files), a FIXED chain of two steps:
+       Step 1: a loop, one ask() PER FILE: "review ONLY this file"
+               -> each file gets Claude's full attention
+       Step 2: ONE integration ask(): the step-1 notes plus the code, with
+               "look ONLY for problems BETWEEN files"
+               -> this is the only step that can see the swapped arguments,
+                  because that bug needs two files side by side
+     It returns the per-file notes plus a "Cross-file issues" section.
+
+What happens when it runs
+  3 file reviews print "done", then the full review: per-file findings
+  (injection, swallowed errors) and a cross-file finding (the swapped arguments).
+
+Remember for the exam
+  Fixed steps you know in advance -> prompt chaining (this file).
+  Steps that depend on what you find -> an adaptive agent loop.
+  For big reviews: per-file passes for local bugs, then an integration pass.
 
 Run
   python lesson09_prompt_chaining.py

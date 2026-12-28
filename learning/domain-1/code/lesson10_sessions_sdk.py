@@ -1,18 +1,40 @@
 """
 Lesson 10 (full file): Pausing, resuming and forking sessions (Claude Agent SDK)
 
-What it shows
-  1. CAPTURE: every run ends with a ResultMessage that carries session_id.
-  2. RESUME:  ClaudeAgentOptions(resume=session_id) continues that SAME conversation,
-              with everything it already read and decided.
-  3. FORK:    resume=session_id + fork_session=True starts a NEW session that begins
-              with a copy of the history. Two forks = two independent branches; the
-              original session is unchanged.
-  Sessions save the CONVERSATION, not your files: if a branch edits files, the edits are real.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: saving a game
+  A session is a saved game: the whole conversation so far.
+    RESUME = load the save and keep playing the SAME game.
+    FORK   = load the save into a NEW slot, so you can try another path. The
+             original save stays exactly as it was.
+  The session_id is the name of the save slot.
 
-  From the terminal, the same ideas are:
-    claude --resume refund-flow-investigation     # continue a named session
-    claude --continue                             # continue the most recent one
+The file in 4 parts
+  1. CODE: a small refund function for Claude to analyse.
+  2. run(prompt, options): runs one query and returns (answer, session_id).
+     The session_id comes from the ResultMessage at the end of every run.
+  3. main(), step 1 (CAPTURE): a normal run analyses the function. We keep its
+     session_id as baseline_session_id.
+  4. main(), steps 2 and 3:
+       FORK twice: ClaudeAgentOptions(resume=baseline_session_id, fork_session=True)
+         -> branch 1 plans unit tests, branch 2 plans integration tests.
+            Each starts from the same analysis, and neither sees the other.
+       RESUME the original: ClaudeAgentOptions(resume=baseline_session_id)
+         -> it only knows the analysis; neither branch changed it.
+     `base = dict(...)` holds the settings shared by every run (model, no built-in
+     tools, a turn limit); `**base` copies them into each ClaudeAgentOptions.
+
+What happens when it runs
+  You see the baseline id, two branch answers (each with its own new session id),
+  and the original session's summary, which mentions only the analysis.
+
+Remember for the exam
+  - resume = continue the same conversation.
+  - fork_session=True = a new branch from that point; the original is untouched.
+  - Sessions save the CONVERSATION, not your files: if a branch edits files,
+    the edits are real for everyone.
+  - Terminal versions: claude --resume <name>, claude --continue (the most recent).
 
 Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson10_sessions_sdk.py

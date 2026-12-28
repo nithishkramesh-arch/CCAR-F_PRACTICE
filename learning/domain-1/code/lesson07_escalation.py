@@ -1,13 +1,36 @@
 """
 Lesson 7 (full file): Several problems at once, and handing over to a human
 
-Builds on lesson06_gate.py (same gate, same loop). What's new:
-  1. A system prompt that makes Claude list, investigate and resolve EVERY problem
-     the customer raises, in one reply.
-  2. An escalate_to_human tool. The human CANNOT see this conversation, so the
-     schema REQUIRES the fields a human needs to act at once (issues, actions taken,
-     recommended action, reason). Required fields = a structured hand-off, enforced.
-  3. A refund limit in code: refunds over $500 are refused and Claude is told to escalate.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a shift handover
+  A nurse going off shift doesn't say "see you, the patient is fine". She fills in
+  a handover form: problems, what was done, what's next. The next nurse wasn't in
+  the room, so the form is ALL she has. escalate_to_human is that form.
+
+The file is Lesson 6 plus 3 new things
+  1. SYSTEM prompt: "list each problem separately, investigate every one, resolve
+     them all in one reply; if you can't, escalate ONCE with every open issue".
+     This stops Claude answering problem 1 and forgetting problems 2 and 3.
+  2. escalate_tool: the handover form. Its input_schema marks customer_id, issues,
+     actions_taken, recommended_action and reason_for_escalation as REQUIRED, so
+     Claude cannot hand over a half-empty form.
+  3. A refund limit IN CODE: process_refund refuses anything over $500 and says
+     "call escalate_to_human". The rule lives in the function, so no prompt
+     wording can get around it.
+  The rest (gate, loop, chat) is the same as Lesson 6. escalate_to_human is also
+  protected, because the human needs to know WHO the customer is.
+
+What happens when it runs (one message, three problems)
+  get_customer -> gate opens
+  lookup_order(77120) -> it's late
+  process_refund(77121, $650) -> refused: over $500
+  escalate_to_human(all three issues, what was done, what to do) -> ticket printed
+  Claude replies to the customer about ALL three problems.
+
+Remember for the exam
+  A hand-off summary must stand on its own: the human can't see the conversation.
+  Required schema fields are how you make sure it's complete.
 
 Run
   python lesson07_escalation.py

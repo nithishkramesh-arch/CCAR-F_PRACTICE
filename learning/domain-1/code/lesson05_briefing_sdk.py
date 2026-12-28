@@ -1,16 +1,41 @@
 """
 Lesson 5 (full file): Briefing helper agents with the Claude Agent SDK
 
-What it shows
-  - The coordinator gets GOALS and a QUALITY BAR, not step-by-step instructions.
-  - allowed_tools must include "Task", or the coordinator can't start helpers (subagents).
-  - Each helper (AgentDefinition) has:
-      description -> read by the COORDINATOR to choose which helper to use
-      prompt      -> read by the HELPER: how to do its job
-      tools       -> only what that job needs (the writer gets no search tools)
-  - Helpers start with an empty memory, so the coordinator must put the range,
-    findings and sources INTO each brief.
-  - Structured findings (claim, source, date) keep provenance through the hand-off.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Lesson 4's team lead, but now the Agent SDK is the office manager. You don't write
+  the loop or call helpers yourself. You hand the SDK:
+    - the lead's job description (system_prompt)
+    - a catalogue of contractors she may hire (agents)
+  and the SDK runs everything.
+
+The file in 4 parts
+  1. system_prompt: the coordinator's GOAL and QUALITY BAR ("cover every area",
+     "every point names its source"), not step-by-step instructions.
+  2. allowed_tools=["Task"]: "Task" is the tool that starts a helper. Without it,
+     the coordinator has no way to hire anyone.
+  3. agents={...}: the catalogue. Each AgentDefinition has:
+       description -> read by the COORDINATOR to choose who to hire
+       prompt      -> read by the HELPER: how to do its job
+       tools       -> what that helper may use (the writer gets NONE, so it
+                      can't wander off searching)
+  4. main(): query(...) starts the run and gives you messages as they happen.
+       AssistantMessage + ToolUseBlock -> we print each tool call ("Task" = a helper
+                                          being started)
+       ResultMessage                   -> the final answer
+     `async for` just means "messages arrive over time; handle each as it comes".
+
+What happens when it runs
+  The coordinator starts researcher helpers (often several at once), gets their
+  JSON findings, starts the writer with all findings in its brief, and returns the
+  report. On a simple topic it may do the work itself: a prompt is a request,
+  not a guarantee.
+
+Remember for the exam
+  - The coordinator needs "Task" in allowed_tools.
+  - description = how the coordinator CHOOSES; prompt = how the helper WORKS.
+  - Give each helper only the tools its job needs.
 
 Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson05_briefing_sdk.py

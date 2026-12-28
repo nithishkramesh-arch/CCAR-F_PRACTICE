@@ -1,12 +1,35 @@
 """
 Lesson 8 (full file, part B): Cleaning up tool results before Claude sees them
 
-What it shows
-  Real systems return awkward formats: a Unix timestamp instead of a date, a number
-  instead of a status word. normalise() turns them into clear values in ONE place,
-  right after every tool runs, so Claude never has to guess what 1734652800 or 2 means.
-  (In the Agent SDK the same job is done by a PostToolUse hook; this file uses the
-  hand-built Messages API loop from Lesson 3 so you can see every step.)
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a translator at the kitchen hatch
+  An old kitchen writes plates up in its own codes: "status 2", "1766188800".
+  The waiter could pass that straight to the customer, who would have to guess.
+  Instead a translator at the hatch turns every plate into plain words BEFORE it
+  goes out: "shipped", "2025-12-20". normalise() is that translator.
+
+The file in 3 parts
+  1. A "legacy" lookup_order that returns awkward values:
+       status 2           (a number code)
+       expected 1766188800 (a Unix timestamp: seconds since 1970)
+  2. normalise(result): makes a copy and fixes known formats:
+       an int in "expected" -> converted to an ISO date like "2025-12-20"
+       an int in "status"   -> looked up in STATUS_NAMES (2 -> "shipped")
+     Doing it in ONE function means every tool result is cleaned the same way.
+  3. The Lesson 3 loop, with one new line: output = normalise(raw), right after the
+     tool runs and before the result is sent to Claude. The prints show "before"
+     and "after" so you can see the change.
+
+What happens when it runs
+  Claude asks lookup_order(77120) -> raw {'status': 2, 'expected': 1766188800} ->
+  normalise -> {'status': 'shipped', 'expected': '2025-12-20'} -> Claude answers
+  "shipped, expected 20 December 2025" without guessing what the codes mean.
+
+Remember for the exam
+  Clean tool results in code before Claude sees them. Part A (the hook file) checks
+  what goes INTO a tool; this file cleans what comes OUT. In the Agent SDK, the
+  same cleaning job is done by a PostToolUse hook.
 
 Run
   python lesson08_normalise_loop.py

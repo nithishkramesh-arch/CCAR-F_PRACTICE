@@ -1,15 +1,50 @@
 """
 Lesson 8 (full file, part A): Hooks — checking every tool call (Claude Agent SDK)
 
-What it shows
-  - Your own tools are given to the SDK as an in-process MCP server named "support".
-    Their full names are therefore mcp__support__<tool>, e.g. mcp__support__process_refund.
-  - A PreToolUse HOOK runs in YOUR code before every matching tool call. It can deny
-    the call, and its reason is sent to Claude, so Claude can switch to escalating.
-  - The hook is deterministic: it blocks a $650 refund every time, whatever the prompt says.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy: a security guard at the kitchen door
+  In Lesson 6, YOUR loop checked every tool call, because you wrote the loop.
+  With the Agent SDK, the SDK runs the loop, so there's no run_tool of yours to put
+  an `if` in. Instead the SDK lets you post a guard (a HOOK) at the kitchen door.
+  Before any order reaches the kitchen, the guard reads the slip. If it breaks a
+  rule, the guard sends it back with a note, and the kitchen never cooks it.
 
-  Part B (lesson08_normalise_loop.py) shows the other half of the lesson: cleaning up
-  tool RESULTS before Claude sees them, in a hand-built Messages API loop.
+The file in 4 parts
+  1. The tools: @tool("process_refund", "...", {"order_id": str, "amount": float})
+     is the Lesson 2 tool dictionary written as a decorator above the function:
+     name, description, inputs. The function returns
+     {"content": [{"type": "text", "text": ...}]}, which is just the format the
+     SDK wants a result in (the SDK's version of json.dumps(result)).
+  2. The box: create_sdk_mcp_server(name="support", tools=[...]) puts both tools in
+     a box called "support". Because of that name, the tools' FULL names become
+     mcp__support__process_refund and mcp__support__escalate_to_human
+     (like surname + first name). That long name matters in part 4.
+  3. The guard: block_large_refunds(input_data, tool_use_id, context)
+       - input_data["tool_input"] is the slip: what Claude wants to pass,
+         e.g. {"order_id": "77121", "amount": 650}
+       - amount over 500 -> return "deny" + a reason. Claude reads the reason
+         ("needs a human, call escalate_to_human") and switches to escalating.
+       - return {}       -> "no objection, let it through"
+       You never call this function yourself. The SDK calls it.
+  4. Telling the SDK where the guard stands:
+       hooks={"PreToolUse": [HookMatcher(matcher="mcp__support__process_refund",
+                                         hooks=[block_large_refunds])]}
+     Read it as one sentence: "BEFORE a tool runs (PreToolUse), IF the tool is
+     process_refund (matcher), CALL block_large_refunds (hooks)."
+     The rest of `options` is setup you know: model, system prompt, allowed tools,
+     and a turn limit. tools=[] turns off Claude Code's built-in tools (Bash, Read...)
+     because this agent doesn't need them.
+
+What happens when it runs
+  Customer: "refund my $650" -> Claude asks for process_refund(amount=650) ->
+  the guard checks: 650 > 500 -> DENY -> Claude reads the reason ->
+  Claude calls escalate_to_human -> the ticket prints -> Claude tells the customer
+  a human will approve it.
+
+Remember for the exam
+  A prompt ASKS Claude to follow a rule. A hook ENFORCES it, every time. It's the
+  Lesson 6 gate, done the Agent SDK way. PreToolUse = check BEFORE a tool runs.
 
 Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson08_hooks_sdk.py
