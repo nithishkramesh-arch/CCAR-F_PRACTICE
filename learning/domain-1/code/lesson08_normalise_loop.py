@@ -29,7 +29,7 @@ What happens when it runs
 Remember for the exam
   Clean tool results in code before Claude sees them. Part A (the hook file) checks
   what goes INTO a tool; this file cleans what comes OUT. In the Agent SDK, the
-  same cleaning job is done by a PostToolUse hook.
+  same cleaning job is done by a PostToolUse hook: see lesson08_normalise_sdk.py.
 
 Run
   python lesson08_normalise_loop.py

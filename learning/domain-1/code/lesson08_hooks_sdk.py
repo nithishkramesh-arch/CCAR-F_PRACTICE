@@ -25,7 +25,8 @@ The file in 4 parts
          e.g. {"order_id": "77121", "amount": 650}
        - amount over 500 -> return "deny" + a reason. Claude reads the reason
          ("needs a human, call escalate_to_human") and switches to escalating.
-       - return {}       -> "no objection, let it through"
+       - return {}       -> "no decision": the normal permission rules apply. Here
+                            process_refund is pre-approved in allowed_tools, so it runs.
        You never call this function yourself. The SDK calls it.
   4. Telling the SDK where the guard stands:
        hooks={"PreToolUse": [HookMatcher(matcher="mcp__support__process_refund",

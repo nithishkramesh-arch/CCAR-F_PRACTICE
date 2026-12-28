@@ -12,7 +12,7 @@ Questions for today: [Day 22 questions](day22-questions.md)
 
 ### 1. The idea
 
-The most reliable way to get structured data out of Claude is to define an "extraction tool" whose input schema **is** the structure you want: Claude fills it in as a tool call, so the JSON is always valid. But valid isn't the same as correct, so design the schema to stop Claude inventing values.
+The most reliable way to get structured data out of Claude is to define an "extraction tool" whose input schema **is** the structure you want: Claude fills it in as a tool call, so you always get parsed JSON, never broken syntax. Add `"strict": true` to the tool and the input is also **guaranteed to follow the schema** (every required field present, the right types). But valid isn't the same as correct, so design the schema to stop Claude inventing values.
 
 ### 2. The analogy
 
@@ -22,7 +22,8 @@ A paper form versus a blank sheet. Ask someone to "write down your details" on a
 
 | Design choice | Why |
 | --- | --- |
-| Use a tool's `input_schema` for the output | Guarantees valid JSON: no syntax errors |
+| Use a tool's `input_schema` for the output | Always parsed JSON: no syntax errors |
+| Add `"strict": true` to the tool definition | Guarantees the input follows the schema: required fields present, right types |
 | Make a field **nullable** if documents may not contain it | Stops Claude inventing a value to fill a required field |
 | `enum` with `"other"` + a detail field | Handles categories you didn't foresee |
 | `enum` value `"unclear"` | An honest answer for ambiguous sources |
@@ -34,7 +35,8 @@ A paper form versus a blank sheet. Ask someone to "write down your details" on a
 | Word | Plain meaning |
 | --- | --- |
 | **Extraction tool** | A tool defined only so Claude can return data in its schema; you don't "run" anything |
-| **Schema-compliant** | Matches the schema's structure and types |
+| **Schema-compliant** | Matches the schema's structure and types. Guaranteed only with strict mode |
+| **Strict mode** | `"strict": true` on a tool definition: the API makes the tool input follow the schema exactly |
 | **Syntax error** | Broken JSON, like a missing bracket. tool_use removes these |
 | **Semantic error** | Valid JSON with wrong meaning, like totals that don't add up |
 | **Required vs optional** | Must be present vs may be left out |
@@ -53,6 +55,7 @@ client = anthropic.Anthropic()
 extract_invoice = {
     "name": "extract_invoice",
     "description": "Record the fields of ONE invoice exactly as they appear in the document.",
+    "strict": True,                       # input is guaranteed to follow the schema
     "input_schema": {
         "type": "object",
         "properties": {
@@ -66,11 +69,12 @@ extract_invoice = {
                                 "description": "Required when category is 'other'"},
             "line_items": {"type": "array", "items": {"type": "object", "properties": {
                 "description": {"type": "string"}, "amount": {"type": "number"}},
-                "required": ["description", "amount"]}},
+                "required": ["description", "amount"], "additionalProperties": False}},
             "stated_total": {"type": ["number", "null"]},
         },
         "required": ["invoice_number", "vendor", "category", "line_items",
                      "invoice_date", "stated_total"],
+        "additionalProperties": False,    # strict schemas list every allowed field
     },
 }
 
@@ -90,13 +94,15 @@ print(data)
 - `invoice_date` is **required but nullable**: Claude must address it, but `null` is a valid answer, so it has no reason to invent a date.
 - `category` has `"other"` (with `category_detail`) and `"unclear"`.
 - **Forced `tool_choice`** guarantees this extraction runs. With **several** schemas and unknown document types, use `{"type": "any"}` instead, so Claude picks the right one (Lesson 13).
+- **`"strict": True`** makes the API enforce the schema. Without it, `required` and the types strongly guide Claude, but it can occasionally leave out a field or send `"2"` instead of `2`.
 - The data comes out of the **tool_use block's `input`**, not the text.
+- **Model note:** forced and `any` `tool_choice` work on Haiku 5.5 (used here). The current Sonnet and Opus models reject them with a 400 error; on those, leave `tool_choice` as `auto`, ask for the tool in the message, and rely on `"strict": true` for the schema. The exam concept is unchanged.
 
 **Full runnable file:** [lesson24_structured_output.py](code/lesson24_structured_output.py) the complete extraction on a sample invoice with no date, so you can see null instead of an invented date.
 
 ### 6. Exam tips
 
-- tool_use with a JSON schema is the most reliable way to get schema-compliant output; it removes JSON syntax errors.
+- tool_use with a JSON schema is the most reliable way to get structured output; it removes JSON syntax errors. **Strict mode** (`"strict": true`) also guarantees the input follows the schema.
 - It does **not** prevent semantic errors (wrong fields, totals that don't add up).
 - `auto` may return text; `any` guarantees a tool call when several schemas exist; forced guarantees one specific tool, e.g. `extract_metadata` before enrichment.
 - Make fields nullable when the source may not contain them, so Claude doesn't fabricate values.

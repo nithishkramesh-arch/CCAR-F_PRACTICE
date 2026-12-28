@@ -10,7 +10,7 @@ A one-page summary of Lessons 11–15 for daily revision. Tick a line only when 
 - [ ] Keyword-sensitive system-prompt lines can override good descriptions; review them.
 
 ## Structured errors (2.2)
-- [ ] Return `isError`, `errorCategory` (transient, validation, business, permission), `isRetryable` and a readable message.
+- [ ] Return `errorCategory` (transient, validation, business, permission), `isRetryable` and a readable message in the result's content, and set `isError: true` on the result itself (MCP; `is_error` in the plain API).
 - [ ] Generic "Operation failed" blocks good recovery decisions.
 - [ ] Business-rule refusals: `isRetryable: false` plus a customer-friendly explanation.
 - [ ] Valid empty results are successes, not errors. Access failures are errors.

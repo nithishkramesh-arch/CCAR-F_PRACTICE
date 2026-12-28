@@ -194,24 +194,25 @@ When a step must always happen first, such as verifying identity before a refund
 
 ```python
 class SupportSession:
+    PROTECTED = {"lookup_order", "process_refund"}
+
     def __init__(self):
         self.verified_customer_id: str | None = None
 
-    def execute(self, name: str, args: dict) -> dict:
+    def run_tool(self, name: str, args: dict) -> tuple[dict, bool]:
+        """Returns (result, is_error). is_error goes on the tool_result block."""
         # Gate: no order or refund operation before verification
-        if name in {"lookup_order", "process_refund"} and not self.verified_customer_id:
-            return {
-                "isError": True,
-                "errorCategory": "validation",
-                "isRetryable": True,
-                "message": "Call get_customer first and verify the customer.",
-            }
+        if name in self.PROTECTED and self.verified_customer_id is None:
+            return {"error": "Customer not verified.",
+                    "what_to_do": "Ask for the customer's email, call get_customer, then retry."}, True
         if name == "get_customer":
-            customer = backend_get_customer(**args)
-            if customer and customer["verified"]:
-                self.verified_customer_id = customer["id"]
-            return customer
-        return TOOLS[name](**args)
+            customer = get_customer(**args)
+            if "customer_id" in customer:
+                self.verified_customer_id = customer["customer_id"]
+                return customer, False
+            return customer, True
+        result = TOOL_FUNCTIONS[name](**args)
+        return result, "error" in result
 ```
 
 The gate returns an error the agent can act on (“call get\_customer first”), so the agent recovers instead of crashing.
@@ -242,7 +243,7 @@ The gate returns an error the agent can act on (“call get\_customer first”),
 
 ## 1.5 Agent SDK hooks
 
-Hooks are code that runs around every tool call: `PreToolUse` can block a call before it happens, and `PostToolUse` can clean up a result before Claude reads it.
+Hooks are your code that the SDK runs at fixed moments (events). The exam focuses on the two around a tool call: `PreToolUse` can block a call before it happens, and `PostToolUse` can clean up a result before Claude reads it. Other events exist, such as `UserPromptSubmit` (before Claude sees a user message: can block it or add context), `Stop`, `SubagentStop` and `PreCompact`.
 
 **Analogy.** Airport security. The X-ray before the gate (`PreToolUse`) stops forbidden items no matter what the passenger says. The baggage handler after the flight (`PostToolUse`) repacks every bag into the same standard tray before it reaches you.
 
@@ -266,7 +267,7 @@ async def block_large_refunds(input_data, tool_use_id, context):
                 ),
             }
         }
-    return {}  # allow
+    return {}  # no decision: normal permission rules apply
 
 options = ClaudeAgentOptions(
     hooks={
@@ -294,7 +295,7 @@ def to_iso(value) -> str:
         return datetime.strptime(value, "%d/%m/%Y").replace(tzinfo=timezone.utc).isoformat()
 ```
 
-Wire `to_iso` into a `PostToolUse` hook on the MCP tools. Check the current SDK docs for the exact field that returns the modified result; the exam tests the pattern, not the field name.
+Wire `to_iso` into a `PostToolUse` hook on the MCP tools. The hook returns the cleaned result in `hookSpecificOutput.updatedToolOutput` (which replaces the output); `additionalContext` would only add a note. PostToolUse runs only when the tool succeeds. Full example: Lesson 8.
 
 **Which one to choose:**
 

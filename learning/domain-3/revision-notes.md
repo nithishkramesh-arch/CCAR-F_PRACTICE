@@ -14,7 +14,7 @@ A one-page summary of Lessons 16–21 for daily revision. Tick a line only when 
 - [ ] Team commands in `.claude/commands/`; personal in `~/.claude/commands/`.
 - [ ] Skills: `.claude/skills/<name>/SKILL.md` with frontmatter.
 - [ ] `context: fork` isolates verbose or exploratory output.
-- [ ] `allowed-tools` restricts what a skill can do; `argument-hint` prompts for missing arguments.
+- [ ] `allowed-tools` = the exam's "restrict a skill's tools" (in practice it pre-approves them; `disallowed-tools` blocks). `argument-hint` shows the expected argument in autocomplete.
 - [ ] Personal variant of a team skill → differently named copy in `~/.claude/skills/`.
 - [ ] Skills = on demand; CLAUDE.md = always loaded.
 

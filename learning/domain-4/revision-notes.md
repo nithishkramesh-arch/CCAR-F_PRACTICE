@@ -15,7 +15,7 @@ A one-page summary of Lessons 22–27 for daily revision. Tick a line only when 
 - [ ] Contrast acceptable patterns with genuine issues; show varied document structures; show `null` for missing data.
 
 ## Structured output (4.3)
-- [ ] tool_use + JSON schema = guaranteed valid structure, no syntax errors.
+- [ ] tool_use + JSON schema = no syntax errors; add `"strict": true` to guarantee the input follows the schema. Neither prevents semantic errors.
 - [ ] Semantic errors (wrong fields, totals) still possible.
 - [ ] `auto` may return text; `any` for unknown document types; forced for a specific first step.
 - [ ] Nullable fields prevent fabrication; `"other"` + detail; `"unclear"`.

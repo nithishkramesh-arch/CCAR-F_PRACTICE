@@ -4,7 +4,10 @@ Lesson 24 (full file): Structured output with tool_use and JSON schemas
 What it shows
   - The "tool" is really a FORM: Claude fills in extract_invoice's input, and we read it
     from the tool_use block's .input (a Python dict). We never run a function.
-  - Forced tool_choice guarantees the extraction happens.
+  - Forced tool_choice guarantees the extraction happens (on Haiku 5.5; current Sonnet and
+    Opus models reject forced tool_choice, see the lesson's model note).
+  - "strict": True guarantees the input follows the schema. Without it, required fields and
+    types strongly guide Claude but are not enforced.
   - invoice_date is REQUIRED but NULLABLE: Claude must address it, and null is allowed,
     so it has no reason to invent a date. (The sample invoice has no date.)
   - category has "other" (+ category_detail) and "unclear", so Claude isn't forced to
@@ -37,6 +40,7 @@ client = anthropic.Anthropic()
 extract_invoice = {
     "name": "extract_invoice",
     "description": "Record the fields of ONE invoice exactly as they appear in the document.",
+    "strict": True,                       # NEW: the input is guaranteed to follow the schema
     "input_schema": {
         "type": "object",
         "properties": {
@@ -50,11 +54,12 @@ extract_invoice = {
                                 "description": "Required when category is 'other'"},
             "line_items": {"type": "array", "items": {"type": "object", "properties": {
                 "description": {"type": "string"}, "amount": {"type": "number"}},
-                "required": ["description", "amount"]}},
+                "required": ["description", "amount"], "additionalProperties": False}},
             "stated_total": {"type": ["number", "null"]},
         },
         "required": ["invoice_number", "vendor", "category", "line_items",
                      "invoice_date", "stated_total"],
+        "additionalProperties": False,    # strict schemas list every allowed field
     },
 }
 

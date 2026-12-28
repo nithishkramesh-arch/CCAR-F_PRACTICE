@@ -28,7 +28,7 @@ A model reviewing its own work in the same session keeps its earlier reasoning a
 
 **Q7: C**
 
-Forking runs the skill in an isolated context and returns only its result. A limits tools, not output size. B prompts for missing arguments. D changes who has the skill, not its output.
+Forking runs the skill in an isolated context and returns only its result. A is about which tools the skill uses, not output size. B only shows the expected argument. D changes who has the skill, not its output.
 
 **Q8: B**
 

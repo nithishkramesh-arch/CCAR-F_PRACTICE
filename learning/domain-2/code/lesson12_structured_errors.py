@@ -19,11 +19,11 @@ Run
 
 Expected output (wording will vary)
   ===== 1. Refund order 77120 (delivered 5 days ago, $40)
-     process_refund -> {'isError': True, 'errorCategory': 'transient', 'isRetryable': True, ...}
+     process_refund -> {'errorCategory': 'transient', 'isRetryable': True, ...}
      process_refund -> {'refund_id': 'RF-77120', 'status': 'done'}
   Agent: Your $40 refund for order 77120 is done.
   ===== 2. Refund order 77121 (delivered 45 days ago, $60)
-     process_refund -> {'isError': True, 'errorCategory': 'business', 'isRetryable': False, ...}
+     process_refund -> {'errorCategory': 'business', 'isRetryable': False, ...}
   Agent: This order is past our 30-day refund window, so I can't refund it.
   ===== 3. What orders does nobody@example.com have?
      search_orders -> {'orders': [], 'count': 0}
@@ -80,9 +80,9 @@ def orders_db_find(email: str) -> list:
 
 # ---- NEW IN THIS LESSON: structured errors ------------------------------------------
 def tool_error(category: str, retryable: bool, message: str, **extra) -> dict:
-    """A structured error Claude can act on."""
-    return {"isError": True, "errorCategory": category,
-            "isRetryable": retryable, "message": message, **extra}
+    """The CONTENT of a structured error. The failure FLAG goes on the tool_result (is_error)."""
+    return {"errorCategory": category, "isRetryable": retryable,
+            "message": message, **extra}
 
 
 def process_refund(order_id: str, amount: float, days_since_delivery: int) -> dict:
@@ -131,7 +131,7 @@ def run_agent(question: str) -> str:
                         "type": "tool_result",
                         "tool_use_id": block.id,
                         "content": json.dumps(result),
-                        "is_error": result.get("isError", False),   # NEW: mark failures for Claude
+                        "is_error": "errorCategory" in result,      # NEW: the flag, on the result itself
                     })
             messages.append({"role": "user", "content": results})
             continue

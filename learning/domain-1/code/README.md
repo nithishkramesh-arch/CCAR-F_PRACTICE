@@ -13,6 +13,7 @@ Each file is the complete program behind one lesson's "Tiny code" section. Lines
 | 7 | [lesson07_escalation.py](lesson07_escalation.py) | `anthropic` |
 | 8 | [lesson08_hooks_sdk.py](lesson08_hooks_sdk.py) | `claude-agent-sdk` |
 | 8 | [lesson08_normalise_loop.py](lesson08_normalise_loop.py) | `anthropic` |
+| 8 | [lesson08_normalise_sdk.py](lesson08_normalise_sdk.py) | `claude-agent-sdk` |
 | 9 | [lesson09_prompt_chaining.py](lesson09_prompt_chaining.py) | `anthropic` |
 | 10 | [lesson10_sessions_sdk.py](lesson10_sessions_sdk.py) | `claude-agent-sdk` |
 

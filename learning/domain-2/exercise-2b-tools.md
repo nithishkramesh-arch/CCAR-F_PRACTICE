@@ -18,7 +18,7 @@ Write in `notes/tool_lab.md`: wrong picks before, wrong picks after, and the one
 
 1. Make `process_refund` fail in four ways: a timeout (transient), a bad order ID (validation), outside the 30-day window (business) and an unauthorised user (permission).
 2. **Version A:** every failure returns `{"error": "Operation failed"}`. Run each case and watch what Claude does: does it retry a policy refusal?
-3. **Version B:** return `isError`, `errorCategory`, `isRetryable` and a message (plus a customer-friendly message for the business case). Run the same four cases.
+3. **Version B:** return `errorCategory`, `isRetryable` and a message in the content, with `is_error` set on the tool result, (plus a customer-friendly message for the business case). Run the same four cases.
 4. Add `search_orders` returning `{"orders": [], "count": 0}` for an email with no orders, and confirm Claude treats it as "nothing found", not as a failure.
 
 Record, for each case, what Claude did in Version A and in Version B.

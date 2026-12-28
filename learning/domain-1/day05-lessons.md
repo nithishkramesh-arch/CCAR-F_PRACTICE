@@ -4,14 +4,14 @@ Questions for today: [Day 5 questions](day05-questions.md)
 
 **Contents**
 
-- [Lesson 8: Hooks, checking every tool call](#lesson-8-hooks-checking-every-tool-call)
+- [Lesson 8: Hooks, code that runs at fixed moments](#lesson-8-hooks-code-that-runs-at-fixed-moments)
 
-## Lesson 8: Hooks, checking every tool call
+## Lesson 8: Hooks, code that runs at fixed moments
 *Exam task 1.5 · Domain 1*
 
 ### 1. The idea
 
-A hook is your code running automatically around every tool call: a **PreToolUse** hook can block a call before it runs, and a **PostToolUse** hook can clean up a result before Claude reads it.
+A hook is your code that the Agent SDK runs automatically at a fixed moment in the agent's life: before or after a tool call, when the user sends a message, when the agent stops, and a few others. The exam focuses on the two moments around a tool call: a **PreToolUse** hook can block a call before it runs, and a **PostToolUse** hook can clean up a result before Claude reads it.
 
 ### 2. The analogy
 
@@ -37,14 +37,25 @@ One tool call, with both hooks:
 
 | Word | Plain meaning |
 | --- | --- |
-| **Hook** | A function the Agent SDK calls automatically at a set moment |
+| **Hook** | A function the Agent SDK calls automatically at a fixed moment (an *event*) |
 | **PreToolUse** | Runs **before** a tool call. Can allow it or deny it |
-| **PostToolUse** | Runs **after** a tool call. Can inspect or transform the result |
-| **Matcher** | Which tools a hook applies to, such as only `process_refund` |
+| **PostToolUse** | Runs **after** a tool call **succeeds**. Can inspect or replace the result (`updatedToolOutput`) or add a note to it (`additionalContext`) |
+| **Matcher** | Which tools a hook applies to, such as only `process_refund`. Matches tool names only |
 | **Normalise** | Convert different formats into one standard format |
 | **Unix timestamp** | A date written as seconds since 1970, like `1766361600` |
 
 **How Lesson 6’s gate relates:** the gate is the same idea written inside your own loop. Hooks are the Agent SDK’s built-in place for such checks.
+
+**Other hook moments (good to know; the exam focuses on the two above):**
+
+| Event | When it runs | Typical use |
+| --- | --- | --- |
+| `UserPromptSubmit` | The user sends a message, before Claude sees it | Block an off-topic request (`"decision": "block"` + `"reason"`), or add context such as the user's level (`additionalContext`) |
+| `PostToolUseFailure` | A tool call fails (PostToolUse only fires on success) | Log or handle tool errors |
+| `Stop` / `SubagentStop` | The agent or a helper finishes | Save state, collect a helper's result |
+| `PreCompact` | Before the conversation is summarised | Archive the full transcript first |
+
+A hook is ordinary code, so it can only check what code can check exactly: an amount, a URL, a tool name, an empty field. A fuzzy judgement such as "is this about AI?" needs a model, either in the prompt or called from inside the hook.
 
 ### 5. Tiny code
 
@@ -68,7 +79,7 @@ async def block_large_refunds(input_data, tool_use_id, context):
                 ),
             }
         }
-    return {}  # empty = allow
+    return {}  # empty = no decision: the normal permission rules apply
 
 options = ClaudeAgentOptions(
     hooks={
@@ -102,12 +113,35 @@ def normalise(result: dict) -> dict:
 output = normalise(TOOL_FUNCTIONS[block.name](**block.input))
 ```
 
-The Agent SDK also has a `PostToolUse` hook for this. Check the [Agent SDK docs](https://docs.claude.com/en/docs/agent-sdk/overview) for how it returns a changed result; the exam tests the pattern, not the field names.
+**PostToolUse in the Agent SDK:** the same cleaner, as a real hook. It runs after every successful `mcp__support__*` tool call and replaces the result before Claude reads it.
+
+```python
+import json
+
+async def normalise_results(input_data, tool_use_id, context):
+    raw = input_data["tool_response"]                    # what the tool returned
+    blocks = raw["content"] if isinstance(raw, dict) else raw
+    data = json.loads(blocks[0]["text"])                 # our tools return JSON text
+    clean = [{"type": "text", "text": json.dumps(normalise(data))}]
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PostToolUse",
+            "updatedToolOutput": {"content": clean} if isinstance(raw, dict) else clean,
+        }
+    }
+
+options = ClaudeAgentOptions(
+    hooks={"PostToolUse": [HookMatcher(matcher="mcp__support__.*", hooks=[normalise_results])]}
+)
+```
+
+Two details: `updatedToolOutput` **replaces** the result (keep the same shape the tool returned), while `additionalContext` only **adds a note** to it. And PostToolUse runs only when the tool succeeds; failures go to `PostToolUseFailure`.
 
 **Full runnable files:**
 
 - [lesson08_hooks_sdk.py](code/lesson08_hooks_sdk.py) the PreToolUse hook in a complete Agent SDK program, with your tools as an in-process MCP server.
 - [lesson08_normalise_loop.py](code/lesson08_normalise_loop.py) normalise() inside the full Messages API loop.
+- [lesson08_normalise_sdk.py](code/lesson08_normalise_sdk.py) the PostToolUse hook above, in a complete Agent SDK program.
 
 ### 6. Exam tips
 

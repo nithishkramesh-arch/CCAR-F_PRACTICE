@@ -44,7 +44,7 @@ And one case that is **not** an error at all:
 
 | Word | Plain meaning |
 | --- | --- |
-| **isError** | The MCP flag that marks a tool result as a failure (in the plain API, `is_error` on the tool_result) |
+| **isError** | The flag that marks a tool result as a failure. It sits on the **result itself**, next to the content, not inside your JSON. In MCP it is `isError` on the tool result; in the plain API it is `is_error` on the `tool_result` block |
 | **errorCategory** | Which of the four kinds of failure this is |
 | **isRetryable** | `true` if trying again could work, `false` if it never will |
 | **Uniform error** | The same generic message for every failure, like "Operation failed". Bad: Claude can't react properly |
@@ -59,9 +59,9 @@ A helper that builds structured errors, used inside a tool. Save as `exercise-1-
 import json
 
 def tool_error(category: str, retryable: bool, message: str, **extra) -> dict:
-    """A structured error Claude can act on."""
-    return {"isError": True, "errorCategory": category,
-            "isRetryable": retryable, "message": message, **extra}
+    """The CONTENT of a structured error: what failed, and what Claude should do."""
+    return {"errorCategory": category, "isRetryable": retryable,
+            "message": message, **extra}
 
 def process_refund(order_id: str, amount: float, days_since_delivery: int) -> dict:
     if not order_id.isdigit():
@@ -82,17 +82,46 @@ def search_orders(email: str) -> dict:
     return {"orders": orders, "count": len(orders)}   # count 0 is NOT an error
 ```
 
-When you send a result back, mark failures for Claude:
+When you send a result back, the error details go in the **content**, and the failure flag goes on the **result**:
 
 ```python
 result = process_refund(**block.input)
 results.append({
     "type": "tool_result",
     "tool_use_id": block.id,
-    "content": json.dumps(result),
-    "is_error": result.get("isError", False),
+    "content": json.dumps(result),              # errorCategory, isRetryable, message
+    "is_error": "errorCategory" in result,      # the flag, on the result itself
 })
 ```
+
+**The same thing in an MCP server.** This is the "MCP isError pattern" the exam names. Return a tool result with `is_error=True` (sent over MCP as `"isError": true`), and put the structured details in its content:
+
+```python
+import json
+from mcp.server.mcpserver import MCPServer
+from mcp.types import CallToolResult, TextContent
+
+mcp = MCPServer("support")
+
+@mcp.tool()
+def lookup_order(order_id: str) -> CallToolResult:
+    """Looks up ONE order by its 5-digit number."""
+    order = ORDERS.get(order_id)
+    if order is None:
+        details = tool_error("validation", True, "No order with that number. Check the digits.")
+        return CallToolResult(content=[TextContent(type="text", text=json.dumps(details))],
+                              is_error=True)
+    return CallToolResult(content=[TextContent(type="text", text=json.dumps(order))])
+```
+
+What travels over MCP:
+
+```json
+{"content": [{"type": "text", "text": "{\"errorCategory\": \"validation\", \"isRetryable\": true, ...}"}],
+ "isError": true}
+```
+
+A common mistake is returning `{"isError": true, ...}` as the tool's normal JSON. Then it is just text inside a *successful* result, and the flag that MCP clients read stays `false`.
 
 **Notice the business error** carries `isRetryable: False` **and** a customer-friendly sentence, so Claude neither wastes retries nor blurts out an internal message.
 
@@ -102,7 +131,7 @@ results.append({
 
 ### 6. Exam tips
 
-- Return **structured** errors: `errorCategory` (transient, validation, business, permission), `isRetryable`, and a readable message.
+- Return **structured** errors: `errorCategory` (transient, validation, business, permission), `isRetryable`, and a readable message, inside the content. Mark the result itself as failed with `isError` (MCP) or `is_error` (plain API).
 - A generic "Operation failed" stops Claude making good recovery decisions.
 - Business-rule failures: `isRetryable: false` plus a customer-friendly explanation.
 - **Empty results are not errors.** "No orders found" from a working search is a success with zero matches; a timeout is an access failure. Don't mix them up.

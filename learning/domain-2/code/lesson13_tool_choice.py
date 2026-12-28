@@ -118,7 +118,7 @@ def load_document(url: str) -> dict:
     """Loads a document from an approved source only."""
     allowed = (".pdf", ".docx", ".txt")
     if not url.startswith("https://docs.example.com/") or not url.endswith(allowed):
-        return {"isError": True, "errorCategory": "validation", "isRetryable": False,
+        return {"errorCategory": "validation", "isRetryable": True,     # retry only with a fixed URL
                 "message": "Only PDF, DOCX or TXT documents from docs.example.com can be loaded."}
     return {"text": download(url)}
 # ---- END NEW ---------------------------------------------------------------------
@@ -130,4 +130,4 @@ if __name__ == "__main__":
     print("----- constrained tool -----")
     for url in ["https://evil.example.net/x.exe", "https://docs.example.com/invoice-1042.pdf"]:
         result = load_document(url)
-        print(f"load_document({url!r}) ->", "validation error" if result.get("isError") else "loaded")
+        print(f"load_document({url!r}) ->", "validation error" if "errorCategory" in result else "loaded")

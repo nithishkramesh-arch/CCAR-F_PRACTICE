@@ -82,10 +82,12 @@ def load_document(url: str) -> dict:
     """Loads a document from an approved source only."""
     allowed = (".pdf", ".docx", ".txt")
     if not url.startswith("https://docs.example.com/") or not url.endswith(allowed):
-        return {"isError": True, "errorCategory": "validation", "isRetryable": False,
+        return {"errorCategory": "validation", "isRetryable": True,     # retry only with a fixed URL
                 "message": "Only PDF, DOCX or TXT documents from docs.example.com can be loaded."}
     return {"text": download(url)}
 ```
+
+Sent back with `is_error` set on the tool result (Lesson 12), so Claude knows this call failed and why.
 
 **Full runnable file:** [lesson13_tool_choice.py](code/lesson13_tool_choice.py) compares auto, any and forced on one document, then forces the first step and lets go.
 

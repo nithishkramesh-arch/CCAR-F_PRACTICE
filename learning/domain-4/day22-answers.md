@@ -6,7 +6,7 @@ Back to: [Day 22 questions](day22-questions.md) · [Day 22 lessons](day22-lesson
 
 **Q1: C**
 
-tool_use with a JSON schema guarantees schema-compliant structure, eliminating syntax errors. A treats the symptom and costs more calls. B and D are still probabilistic.
+tool_use with a JSON schema eliminates syntax errors, and with strict mode the structure is guaranteed to match the schema. A treats the symptom and costs more calls. B and D are still probabilistic.
 
 **Q2: A**
 

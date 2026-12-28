@@ -68,19 +68,21 @@ class Invoice(BaseModel):
 extraction_tool = {
     "name": "extract_invoice",
     "description": "Record ONE invoice's line items and totals exactly as they appear.",
+    "strict": True,                       # shape guaranteed; pydantic below checks the MEANING
     "input_schema": {
         "type": "object",
         "properties": {
             "invoice_number": {"type": "string"},
             "line_items": {"type": "array", "items": {"type": "object", "properties": {
                 "description": {"type": "string"}, "amount": {"type": "number"}},
-                "required": ["description", "amount"]}},
+                "required": ["description", "amount"], "additionalProperties": False}},
             "stated_total": {"type": ["number", "null"], "description": "Total printed on the document"},
             "calculated_total": {"type": "number", "description": "Your own sum of the line items"},
             "conflict_detected": {"type": "boolean",
                                   "description": "True if the document's own numbers disagree"},
         },
         "required": ["invoice_number", "line_items", "stated_total", "calculated_total", "conflict_detected"],
+        "additionalProperties": False,
     },
 }
 

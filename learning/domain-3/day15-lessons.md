@@ -22,7 +22,7 @@ A kitchen.
 - **A slash command or skill** is a recipe card you pull out **when you need that dish**, e.g. "make the team's standard review".
 - **The team recipe box** (`.claude/commands/`, `.claude/skills/`) is shared with every cook. **Your own recipe notebook** (`~/.claude/...`) is just for you.
 - **`context: fork`** is cooking a messy dish in a **separate prep kitchen**, so the main kitchen stays clean. Only the finished dish comes back.
-- **`allowed-tools`** is saying "for this recipe, you may only use the knife and the board".
+- **`allowed-tools`** is saying "for this recipe, the knife and the board are ready to use without asking". (To *forbid* a tool there is a separate list; see the box in section 5.)
 
 ### 3. The picture
 
@@ -41,8 +41,8 @@ A kitchen.
 | **Skill** | A folder with a `SKILL.md` file describing a task-specific workflow |
 | **Frontmatter** | Settings at the top of a file between `---` lines |
 | **`context: fork`** | Runs the skill in an isolated sub-agent, so its long output doesn't fill the main conversation |
-| **`allowed-tools`** | Limits which tools the skill may use while it runs |
-| **`argument-hint`** | Tells the developer what argument to give, e.g. `[folder to analyse]` |
+| **`allowed-tools`** | Tools the skill may use **without asking for permission** while it runs. The exam guide calls this "restricting tool access" |
+| **`argument-hint`** | Shown in the `/` autocomplete so the developer knows what argument to give, e.g. `[folder to analyse]` |
 | **`$ARGUMENTS`** | Placeholder in a command for whatever the user typed after the command name |
 
 ### 5. Tiny code
@@ -75,8 +75,10 @@ connect. Return a summary of at most 20 lines.
 Why each setting:
 
 - **`context: fork`:** exploring a folder produces a lot of verbose output. Forking keeps it out of your main conversation; you only get the 20-line summary.
-- **`allowed-tools: Read, Grep, Glob`:** analysis never needs to write or delete, so it can't.
-- **`argument-hint`:** if someone runs the skill without saying which folder, Claude Code prompts them for it.
+- **`allowed-tools: Read, Grep, Glob`:** analysis only needs to read, so these run without permission prompts.
+- **`argument-hint`:** when someone types `/analyze-codebase`, the autocomplete shows `[folder to analyse]`, so they know to pass a folder.
+
+> **Exam wording vs current Claude Code.** The exam guide says `allowed-tools` *restricts* a skill's tools, so that is the exam answer. In current Claude Code it **pre-approves** the listed tools: other tools can still be called under your normal permission settings. To actually **block** tools while a skill runs, list them in `disallowed-tools` (for example `disallowed-tools: Write, Edit`), or use permission deny rules (Lesson 16). Also: on Linux, macOS and WSL, Grep and Glob are not available by default, and Claude searches with Bash instead.
 
 **Your personal variant:** don't edit the team skill (that changes it for everyone). Copy it to `~/.claude/skills/analyze-codebase-detailed/` under a **different name** and change your copy.
 
@@ -89,7 +91,7 @@ Why each setting:
 - **Project commands** in `.claude/commands/` are shared through version control. **Personal** ones go in `~/.claude/commands/`.
 - Skills live in `.claude/skills/` with a `SKILL.md`. Frontmatter: `context: fork`, `allowed-tools`, `argument-hint`.
 - `context: fork` isolates verbose or exploratory output from the main session.
-- `allowed-tools` restricts what a skill can do, e.g. preventing destructive actions.
+- `allowed-tools` is the exam's answer for "restrict a skill's tools", e.g. read-only analysis. (In practice it pre-approves; `disallowed-tools` blocks.)
 - Personal changes to a team skill: make a **differently named** copy in `~/.claude/skills/`.
 - **Skills** = on-demand, task-specific. **CLAUDE.md** = always loaded, universal standards.
 

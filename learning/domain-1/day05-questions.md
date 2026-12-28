@@ -4,7 +4,7 @@ Answer in your own words in `notes/`, then check: [Day 5 answers](day05-answers.
 
 ## Lesson 8 questions
 
-*Lesson 8: Hooks, checking every tool call*
+*Lesson 8: Hooks, code that runs at fixed moments*
 
 ### Check yourself
 
