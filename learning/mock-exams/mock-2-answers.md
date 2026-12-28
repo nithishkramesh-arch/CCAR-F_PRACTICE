@@ -6,308 +6,308 @@ Mark each question, then count your correct answers per domain in the score tabl
 
 | Q | Answer | Domain | Task |
 | --- | --- | --- | --- |
-| 1 | **B** | 1 | 1.1 |
-| 2 | **D** | 1 | 1.1 |
-| 3 | **A** | 1 | 1.4 |
-| 4 | **C** | 1 | 1.5 |
-| 5 | **D** | 1 | 1.4 |
-| 6 | **A** | 1 | 1.5 |
-| 7 | **C** | 1 | 1.7 |
-| 8 | **B** | 2 | 2.1 |
-| 9 | **A** | 2 | 2.2 |
-| 10 | **C** | 2 | 2.3 |
-| 11 | **B** | 5 | 5.1 |
-| 12 | **D** | 5 | 5.2 |
+| 1 | **D** | 1 | 1.4 |
+| 2 | **A** | 1 | 1.4 |
+| 3 | **C** | 1 | 1.5 |
+| 4 | **B** | 1 | 1.5 |
+| 5 | **C** | 1 | 1.1 |
+| 6 | **B** | 1 | 1.3 |
+| 7 | **B** | 1 | 1.7 |
+| 8 | **C** | 2 | 2.1 |
+| 9 | **D** | 2 | 2.2 |
+| 10 | **B** | 2 | 2.3 |
+| 11 | **D** | 5 | 5.1 |
+| 12 | **A** | 5 | 5.2 |
 | 13 | **C** | 5 | 5.2 |
-| 14 | **B** | 5 | 5.2 |
-| 15 | **D** | 5 | 5.1 |
-| 16 | **A** | 1 | 1.1 |
-| 17 | **B** | 1 | 1.2 |
-| 18 | **D** | 1 | 1.3 |
-| 19 | **A** | 1 | 1.6 |
-| 20 | **C** | 1 | 1.6 |
-| 21 | **D** | 1 | 1.7 |
-| 22 | **A** | 1 | 1.3 |
-| 23 | **C** | 1 | 1.5 |
-| 24 | **B** | 1 | 1.2 |
-| 25 | **A** | 2 | 2.5 |
-| 26 | **C** | 2 | 2.5 |
-| 27 | **B** | 2 | 2.5 |
-| 28 | **D** | 2 | 2.4 |
-| 29 | **C** | 3 | 3.1 |
-| 30 | **B** | 3 | 3.4 |
+| 14 | **C** | 5 | 5.3 |
+| 15 | **A** | 5 | 5.5 |
+| 16 | **D** | 2 | 2.5 |
+| 17 | **A** | 2 | 2.5 |
+| 18 | **B** | 2 | 2.5 |
+| 19 | **D** | 2 | 2.4 |
+| 20 | **A** | 2 | 2.4 |
+| 21 | **D** | 2 | 2.1 |
+| 22 | **B** | 1 | 1.3 |
+| 23 | **D** | 1 | 1.6 |
+| 24 | **C** | 1 | 1.7 |
+| 25 | **D** | 1 | 1.5 |
+| 26 | **C** | 1 | 1.1 |
+| 27 | **B** | 3 | 3.1 |
+| 28 | **C** | 3 | 3.4 |
+| 29 | **B** | 5 | 5.4 |
+| 30 | **A** | 5 | 5.4 |
 | 31 | **D** | 3 | 3.6 |
-| 32 | **A** | 3 | 3.6 |
-| 33 | **B** | 3 | 3.6 |
+| 32 | **C** | 3 | 3.6 |
+| 33 | **A** | 3 | 3.6 |
 | 34 | **D** | 3 | 3.6 |
-| 35 | **A** | 3 | 3.6 |
-| 36 | **C** | 3 | 3.6 |
-| 37 | **D** | 3 | 3.6 |
-| 38 | **A** | 3 | 3.1 |
-| 39 | **C** | 3 | 3.3 |
-| 40 | **B** | 3 | 3.5 |
-| 41 | **A** | 4 | 4.1 |
-| 42 | **C** | 4 | 4.1 |
-| 43 | **B** | 4 | 4.1 |
+| 35 | **B** | 3 | 3.6 |
+| 36 | **B** | 3 | 3.6 |
+| 37 | **A** | 3 | 3.3 |
+| 38 | **A** | 3 | 3.5 |
+| 39 | **A** | 3 | 3.1 |
+| 40 | **B** | 3 | 3.2 |
+| 41 | **D** | 4 | 4.1 |
+| 42 | **A** | 4 | 4.1 |
+| 43 | **C** | 4 | 4.6 |
 | 44 | **D** | 4 | 4.6 |
-| 45 | **C** | 4 | 4.5 |
-| 46 | **B** | 4 | 4.3 |
-| 47 | **D** | 4 | 4.3 |
-| 48 | **A** | 4 | 4.3 |
-| 49 | **B** | 4 | 4.4 |
-| 50 | **D** | 4 | 4.4 |
-| 51 | **A** | 4 | 4.2 |
-| 52 | **C** | 4 | 4.5 |
-| 53 | **D** | 2 | 2.3 |
-| 54 | **A** | 2 | 2.2 |
-| 55 | **C** | 2 | 2.1 |
-| 56 | **B** | 2 | 2.3 |
-| 57 | **A** | 5 | 5.5 |
-| 58 | **C** | 5 | 5.5 |
-| 59 | **B** | 5 | 5.5 |
-| 60 | **D** | 5 | 5.5 |
+| 45 | **A** | 4 | 4.5 |
+| 46 | **D** | 4 | 4.3 |
+| 47 | **C** | 4 | 4.3 |
+| 48 | **A** | 4 | 4.4 |
+| 49 | **D** | 4 | 4.4 |
+| 50 | **C** | 4 | 4.5 |
+| 51 | **B** | 4 | 4.5 |
+| 52 | **D** | 4 | 4.2 |
+| 53 | **B** | 1 | 1.6 |
+| 54 | **B** | 1 | 1.2 |
+| 55 | **C** | 1 | 1.4 |
+| 56 | **C** | 2 | 2.3 |
+| 57 | **A** | 2 | 2.2 |
+| 58 | **B** | 5 | 5.5 |
+| 59 | **A** | 5 | 5.6 |
+| 60 | **C** | 1 | 1.1 |
 
 ## Explanations
 
-**Q1: B** · Task 1.1
+**Q1: D** · Task 1.4
 
-The loop should end on `end_turn`; a cap is only a backstop, set well above healthy runs, that raises an error. A cuts off even more healthy work. C asks the model to fit an arbitrary limit. D risks an endless loop if the agent gets stuck.
+Multi-concern messages should be decomposed, each issue investigated, and one reply should resolve them together (D). B needlessly hurts first-contact resolution. A pushes the work onto the customer. C: reply length wasn't the problem; two issues were never investigated.
 
-**Q2: D** · Task 1.1
+**Q2: A** · Task 1.4
 
-`stop_reason` is the reliable signal. A and C still parse natural language or length, which is unreliable. B fails because Claude often writes text and requests a tool in the same reply.
+An ownership check that must always hold, on an action that's hard to reverse, belongs in code (A). B and D rely on the model following instructions. C catches typos that differ between the two entries, but not a wrong number typed consistently, and it doesn't check ownership at all.
 
-**Q3: A** · Task 1.4
+**Q3: C** · Task 1.5
 
-Showing data to the wrong person needs a deterministic prerequisite gate. B is still probabilistic. C controls which tools are available, not their order. D depends on the customer.
+Use hooks for rules that need guaranteed compliance and can be checked deterministically; tone and when to make an offer are judgement, which the prompt handles (C). D: code can't judge friendliness. B: an identity prerequisite is a classic hook or gate case. A is the wrong way round.
 
-**Q4: C** · Task 1.5
+**Q4: B** · Task 1.5
 
-Normalising data in a PostToolUse hook removes the problem before the model reasons. A and B depend on Claude translating correctly every time. D adds calls Claude may forget to make.
+PostToolUse can replace a tool's result before Claude sees it, so the sensitive fields never enter the context (B). C still puts them in the context. A blocks identity lookups for most customers. D adds a warning but leaves the data in place.
 
-**Q5: D** · Task 1.4
+**Q5: C** · Task 1.1
 
-Decompose the request, verify once, and share that context across the issues. A hurts resolution. B pushes work onto the customer. C skips verification in a way that isn't enforced and could be exploited.
+`max_tokens` means the output was cut off; the loop must handle it explicitly, not present it as finished (C). A ships broken replies. D confuses stop reasons. B limits helpful answers and still doesn't handle the case in the loop.
 
-**Q6: A** · Task 1.5
+**Q6: B** · Task 1.3
 
-A compliance rule needs a check that runs before the action. B is probabilistic. C lets violations happen and reverses them later. D runs after the credit is already issued.
+Subagents start with only their brief, so it must carry the facts and the question (B). D spreads tools and still leaves the goal unstated. C passes noise instead of a clear task. A asks for more of the same unfocused output.
 
-**Q7: C** · Task 1.7
+**Q7: B** · Task 1.7
 
-When old tool results are stale, a fresh session with a structured summary is more reliable than resuming. A and D trust or depend on stale context. B copies the stale results into the fork.
+When the earlier context is still valid, resuming the session is the simplest way to continue (B). C wastes the context and annoys the customer. D invents a restriction; forking is for branching, not for continuing. A rebuilds by hand what resuming gives you directly.
 
-**Q8: B** · Task 2.1
+**Q8: C** · Task 2.1
 
-A keyword-sensitive system-prompt line can override good descriptions; review and reword it. A doesn't explain a pattern tied to one instruction. C and D: description length and list order aren't how Claude picks tools.
+Vague, overlapping descriptions are the root cause; clear purposes and boundaries fix selection cheaply (C). A is a brittle keyword rule. B is a larger redesign than a first step warrants and hides two distinct jobs. D adds tokens without fixing the descriptions.
 
-**Q9: A** · Task 2.2
+**Q9: D** · Task 2.2
 
-An expired warranty is a business-rule refusal: not retryable, and the customer needs a clear explanation. B wastes retries. C hides the refusal. D is the wrong category; the agent is allowed to check, the policy says no.
+A permission failure won't succeed on retry; saying so, and pointing to the right path, lets the agent escalate or explain instead of looping (D). C invites pointless retries. A turns a refusal into false information. B still gives the agent nothing to decide with.
 
-**Q10: C** · Task 2.3
+**Q10: B** · Task 2.3
 
-Forced `tool_choice` guarantees the first call, then `auto` lets the conversation continue normally. A: list order doesn't decide calls. B forces some tool on every turn, even when Claude should just answer. D is probabilistic.
+Scope each agent's tools to its role, so tools outside its job can't be misused (B). C keeps the risky tool and relies on the prompt. A stops the subagent from doing anything else at all. D removes a capability the triage agent legitimately needs.
 
-**Q11: B** · Task 5.1
+**Q11: D** · Task 5.1
 
-A separate structured layer per issue keeps each issue's facts exact and apart. A makes the blending worse by losing more detail. C pushes the job onto the customer. D hurts first-contact resolution.
+Information buried in the middle of a long input is more easily missed; key facts belong at the start, and verbose context should be trimmed (D). C doubles the noise. A removes the reliable source of facts. B doesn't fix where they sit in the input.
 
-**Q12: D** · Task 5.2
+**Q12: A** · Task 5.2
 
-When policy is silent on the specific request, escalation is the right trigger, even if the case looks simple. A and B decide something the policy doesn't cover. C pushes the decision onto the customer.
+Frustration alone isn't an escalation criterion; resolve what's within the agent's ability, acknowledge the customer, and honour a request for a human if they make one (A). C escalates a straightforward case. B ignores the customer's experience. D is dismissive.
 
 **Q13: C** · Task 5.2
 
-Offering to resolve was right; once the customer repeats their wish for a human, escalate. A and B ignore the stated preference. D delays what the customer asked for.
+Inability to make progress is one of the standard escalation triggers, and the hand-off should carry what was tried (C). D wastes the customer's time. B abandons the customer. A blames the customer and repeats the loop.
 
-**Q14: B** · Task 5.2
+**Q14: C** · Task 5.3
 
-Self-reported confidence is poorly calibrated, so it's the least reliable signal. A, C and D are the three valid escalation triggers.
+A failure disguised as an empty success leads to wrong conclusions; structured failure information lets the coordinator retry, use partial data or escalate (C). A is the bug. B turns a recoverable problem into a dead end. D invents data.
 
-**Q15: D** · Task 5.1
+**Q15: A** · Task 5.5
 
-Models handle the start and end of long inputs best; a key-rules summary up front and clear headers counter the lost-in-the-middle effect. A adds noise. B doesn't fix position effects. C may cut rules that matter.
+Self-reported confidence is poorly calibrated; routing thresholds should be set from labelled data, with ongoing sampling (A). D still trusts the same uncalibrated signal. C doesn't calibrate anything. B accepts a known 15% error rate without measuring it per segment.
 
-**Q16: A** · Task 1.1
+**Q16: D** · Task 2.5
 
-When each step depends on what was found, a model-driven agentic loop fits. B and D are pre-configured sequences that can't adapt. C dilutes attention and may not fit the codebase.
+Glob matches file paths by pattern, which is exactly a find-files-by-name task (D). B searches file contents, which is slower here and also matches other YAML files. C: Read reads files, not directory listings. A floods the context with a recursive listing of a large repository.
 
-**Q17: B** · Task 1.2
+**Q17: A** · Task 2.5
 
-Hub-and-spoke routing through the coordinator gives observability and consistent error handling. A scatters logs without central control. C adds complexity to fix a self-made problem. D can't tell failures from valid partial data.
+Edit needs a unique anchor; adding context makes it unique, and Read + Write is the fallback when that isn't practical (A). C changes three lines that shouldn't change. D guesses which occurrence is right. B: the limitation has standard workarounds.
 
-**Q18: D** · Task 1.3
+**Q18: B** · Task 2.5
 
-Subagents start with an empty context and don't remember their own earlier runs; pass the earlier findings in the prompt. A, B and C describe behaviour that doesn't exist.
+Incremental exploration, finding the entry point and following imports and calls, keeps context focused on what the question needs (B). C reads everything, just faster. A is a name-based guess that still reads too much and can miss the files in between. D pushes the agent's job back onto the engineer.
 
-**Q19: A** · Task 1.6
+**Q19: D** · Task 2.4
 
-An open-ended task needs dynamic decomposition: map, prioritise, adapt. B ignores priorities. C dilutes attention and won't fit. D hands the discovery back to the engineer.
+Project `.mcp.json` is shared through version control, and `${VAR}` expansion keeps each person's credentials out of the repo (D). A isn't shared automatically. B commits a secret. C isn't shared through the repo, so everyone sets it up by hand.
 
-**Q20: C** · Task 1.6
+**Q20: A** · Task 2.4
 
-Identical, predictable steps suit prompt chaining. A and B add unnecessary unpredictability. D overloads one call and dilutes attention.
+Personal or experimental servers belong in personal scope, which isn't shared with the team (A). D pushes a personal tool to everyone. B: CLAUDE.md holds instructions; it doesn't configure MCP connections. C commits personal tooling into the shared repo.
 
-**Q21: D** · Task 1.7
+**Q21: D** · Task 2.1
 
-With 40% of files changed, old tool results are stale; start fresh with a structured summary. A trusts stale content. B re-reads so much that a fresh start is cleaner. C copies the stale state.
+Claude chooses tools from their descriptions; a minimal description loses to a familiar built-in tool. Explaining the tool's capabilities and when to use it fixes the root cause (D). A and C remove Grep's legitimate uses for code. B is a blanket rule that will misroute code searches.
 
-**Q22: A** · Task 1.3
+**Q22: B** · Task 1.3
 
-The coordinator chooses subagents from their descriptions; vague descriptions cause misrouting. B loses useful specialisation. C is a brittle workaround. D doesn't fix descriptions that say almost nothing.
+A subagent knows only its brief; a vague brief gets a vague answer. Stating the goal, scope and output format directs the work (B). C throws away the context isolation that was the reason for the subagent. A triples the cost of the same vague brief. D loses the clean main context.
 
-**Q23: C** · Task 1.5
+**Q23: D** · Task 1.6
 
-A rule that must never break needs a PreToolUse hook that blocks the command. A is probabilistic. B finds violations after they happen. D runs after the damage is done.
+Open-ended tasks benefit from understanding the system first and then prioritising, with the plan adapting to what's found (D). C spends effort on low-value code first. A parallelises without any prioritisation. B pushes the planning back onto the engineer.
 
-**Q24: B** · Task 1.2
+**Q24: C** · Task 1.7
 
-When every subagent succeeds but coverage is incomplete, the coordinator's decomposition is the root cause. A, C and D blame steps that did exactly what they were given.
+Sessions and forks capture conversation history; file edits are real and shared by anything working in that directory (C), so use separate worktrees or checkpoints for file-level isolation. A is the common misconception. B and D invent restrictions that don't exist.
 
-**Q25: A** · Task 2.5
+**Q25: D** · Task 1.5
 
-Finding files by name pattern across folders is Glob's job. B searches contents and matches many unrelated files. C wastes context. D lists only one folder.
+A rule that must never be broken needs a check that runs before the action and can block it (D). B is probabilistic. C and A detect the damage after it has happened.
 
-**Q26: C** · Task 2.5
+**Q26: C** · Task 1.1
 
-Finding text inside files is Grep's job. A matches file names, not contents. B is slow and may miss other folders. D is indirect and may not trigger the error.
+Each `tool_result` must answer a `tool_use` in the preceding assistant message, so Claude's response has to be kept in the history (C). A loses the pairing, and Claude can't tell which result answers which call. D throws away the reasoning so far. B misuses the system prompt.
 
-**Q27: B** · Task 2.5
+**Q27: B** · Task 3.1
 
-Edit needs unique anchor text; make it unique, or fall back to Read + Write. A repeats the failure. C is destructive. D gives up on a standard fix.
+`/memory` shows which memory files are in use, which is the direct way to diagnose loading problems (B). C deletes her settings on a guess. A loads legacy-only rules into every session. D relies on the model's self-report instead of checking.
 
-**Q28: D** · Task 2.4
+**Q28: C** · Task 3.4
 
-When a built-in tool wins over a more capable MCP tool, the MCP tool's description should explain its value. A removes a useful tool. B only changes who has the server. C restricts instead of fixing the description.
+Plan mode fits multi-file changes with unknowns: explore, surface the risky cases, agree an approach, then execute (C). A and B discover the unsupported cases mid-change. D: plan mode is for exploring and designing; implementation happens after the plan is approved.
 
-**Q29: C** · Task 3.1
+**Q29: B** · Task 5.4
 
-`@import` lets each package include only its relevant standards, keeping files short and maintainable. A loads everything everywhere. B duplicates text that drifts out of sync. D isn't shared with the team.
+Persisting key findings outside the conversation lets you reset the context without losing what was learned (B). A keeps the overloaded context. C throws the findings away. D carries all the noise into a bigger window.
 
-**Q30: B** · Task 3.4
+**Q30: A** · Task 5.4
 
-A small change following an established pattern in one file suits direct execution. A, C and D add planning overhead with no benefit.
+Exported state plus a manifest lets a coordinator resume and inject each agent's saved progress after a crash (A). B depends on a session that may itself be lost or overloaded. D automates the waste. C makes a crash lose all of the work instead of some of it.
 
 **Q31: D** · Task 3.6
 
-`--output-format json` with `--json-schema` gives machine-parseable findings for automated comments. A relies on free text. B and C don't guarantee structure.
+`-p` runs Claude Code non-interactively: it processes the prompt, prints the result and exits, which is what a pipeline needs (D). B would produce an error, not an endless wait. A: the prompt is one sentence. C misdiagnoses an interactive-mode problem as a platform limitation.
 
-**Q32: A** · Task 3.6
+**Q32: C** · Task 3.6
 
-Append keeps the default system prompt and adds your focus. B replaces the defaults. C and D shape the output, not the instructions.
+Structured, schema-validated output is the reliable way to feed automation (C). A relies on Claude following an ad-hoc text format, which breaks on colons in messages. B adds a call and still parses free text. D avoids the problem by giving up inline comments.
 
-**Q33: B** · Task 3.6
+**Q33: A** · Task 3.6
 
-These flags cap agentic turns and spend, so Claude Code stops a runaway run itself. A is a request, not a limit. C changes format, not cost. D skips reviews you need.
+Giving the reviewer its prior findings lets it skip what's already been reported or fixed (A). C still re-reports unchanged issues and loses discussion threads. D misses problems that span commits. B never reviews the code that changes after opening.
 
 **Q34: D** · Task 3.6
 
-Including prior findings lets the reviewer skip what's already reported. A loses discussion history. B misses issues in later commits. C cripples the review.
+The project `CLAUDE.md` is the shared, versioned place for team standards, and it gives CI runs the same context as developers (D). B creates a second copy that drifts. C copies personal files around. A is far heavier than configuration and isn't how Claude Code is customised.
 
-**Q35: A** · Task 3.6
+**Q35: B** · Task 3.6
 
-REVIEW.md holds review-only instructions. B applies to every task. C isn't shared or used in CI. D applies rules by path to all work, not only to reviews.
+Turn and budget limits bound a non-interactive run; a run that hits them should be flagged, not silently passed (B). A treats an incomplete review as approval. C is a soft request. D skips review on exactly the changes most likely to contain problems.
 
-**Q36: C** · Task 3.6
+**Q36: B** · Task 3.6
 
-An independent instance without the generator's reasoning catches more. A and B keep the same biased context. D removes a useful safety check.
+Allow rules pre-approve tools; they don't remove others. Restricting availability is what `--tools` and `--disallowedTools` are for (B). In `-p` mode, a call that needs approval is denied unless something approves it, but read-only commands and approved tools still run. C is the common misconception. D and A get the flag's meaning wrong.
 
-**Q37: D** · Task 3.6
+**Q37: A** · Task 3.3
 
-CI-invoked Claude Code gets project context from CLAUDE.md, so standards and fixtures documented there improve test quality. A and B reduce volume without improving quality. C doesn't provide the missing context.
+A path-scoped rule loads for matching files wherever they are, so one file covers all 40 folders (A). C duplicates the rule 40 times. D loads it into every session regardless of relevance. B leaves local sessions without the conventions.
 
-**Q38: A** · Task 3.1
+**Q38: A** · Task 3.5
 
-User-level files aren't shared and aren't present in CI; team conventions belong in the project CLAUDE.md. B is fragile and copies personal settings. C replaces the defaults. D: schemas shape output, not conventions.
+Test-driven iteration, specifying expected behaviour including edge cases and then fixing against concrete failures, drives both coverage and correctness (A). B produces more of the same tests. D relies on uncalibrated self-assessment. C is a vague instruction.
 
-**Q39: C** · Task 3.3
+**Q39: A** · Task 3.1
 
-Glob-scoped rules apply wherever matching files live, and load only when relevant. A is hard to maintain. B always loads and relies on inference. D relies on manual invocation.
+Scope instructions to where they apply, with a directory-level `CLAUDE.md` or a path-scoped rule (A). B turns the root file into a growing list of exceptions. C loses a real check in billing. D filters symptoms downstream instead of fixing the instruction.
 
-**Q40: B** · Task 3.5
+**Q40: B** · Task 3.2
 
-Interacting issues should be fixed together in one detailed message. A keeps undoing each fix. C leaves a real problem. D is far more change than needed.
+Project commands are shared through version control, so everyone gets the same on-demand review (B). D drifts as copies age. A applies a review checklist to every request, not just reviews. C is heavy and unrelated to working inside Claude Code.
 
-**Q41: A** · Task 4.1
+**Q41: D** · Task 4.1
 
-Explicit categories of what to report and what to skip restore precision and trust. B and C are vague instructions that don't improve precision. D hides real bugs behind an arbitrary limit.
+High false-positive categories erode trust in the accurate ones; disabling them while you fix them restores trust (D). B relies on poorly calibrated self-confidence. A and C still post the noise and keep eroding trust.
 
-**Q42: C** · Task 4.1
+**Q42: A** · Task 4.1
 
-General confidence instructions fail to improve precision compared with specific categorical criteria. A and B misdiagnose the problem as emphasis. D isn't a context problem.
+Explicit criteria with examples per level make classification consistent (A). B keeps the scale undefined, just coarser. D adds reasoning on top of the same undefined scale. C adds cost and biases every rating upward.
 
-**Q43: B** · Task 4.1
+**Q43: C** · Task 4.6
 
-Concrete code examples for each level give a fixed reference for consistent classification. A doesn't define the levels. C loses useful information. D averages inconsistency instead of fixing it.
+Per-file passes give each file attention; an integration pass catches issues between files (C). B pushes the problem onto developers. D: the issue is attention across a large input, not whether it fits. A repeats the same diluted pass, and majority voting suppresses real but subtle findings.
 
 **Q44: D** · Task 4.6
 
-A verification pass with per-finding confidence helps route limited reviewer attention. A wastes reviewer time on easy cases. B and C are unrelated to how likely a finding is to be wrong.
+A session reviewing its own work keeps its earlier reasoning and tends to agree with itself; an independent instance catches more (D). B, A and C keep the review in the same context, and self-rated confidence isn't reliable.
 
-**Q45: C** · Task 4.5
+**Q45: A** · Task 4.5
 
-Nightly test generation is non-blocking and latency-tolerant, the ideal batch workload. A and B block people who are waiting. D needs tool calls mid-request, which batches don't support.
+Batches can take up to 24 hours with no latency guarantee, so they suit work nobody is waiting on, not a blocking check (A). D either blocks merges for hours or lets code merge unreviewed. C: batch requests can include tools. B is the wrong way round.
 
-**Q46: B** · Task 4.3
+**Q46: D** · Task 4.3
 
-Valid structure doesn't guarantee correct meaning; semantic errors need validation with feedback. A: the schema works as designed. C misreads what tool_use guarantees. D doesn't explain fields being swapped.
+An `"other"` value with a detail field keeps the field structured while handling unforeseen types, and `"unclear"` gives an honest answer for ambiguous ones (D). C loses the consistent categories downstream systems rely on. B formalises the forced misclassification. A rejects valid claims.
 
-**Q47: D** · Task 4.3
+**Q47: C** · Task 4.3
 
-An `"unclear"` enum value gives an honest option for genuinely ambiguous documents. A loses consistency. B loses data the claims team needs. C forces exactly the wrong guesses you're seeing.
+Strict tool use guarantees schema-compliant input (required fields, types); it can't know whether the values are true to the document (C). B and A credit strict mode with semantic checking. D describes plain tool use without strict mode; strict mode also enforces required fields and types.
 
-**Q48: A** · Task 4.3
+**Q48: A** · Task 4.4
 
-Put format normalisation rules in the prompt alongside the schema. B rejects most real documents. C multiplies tools needlessly. D repeats inconsistency instead of defining the format.
+Tracking where failures come from turns retries into systematic fixes, such as few-shot examples for the problem layout (A). D spends more on the same mistake. B isn't practical for a claims business. C accepts wrong numbers in a system that pays money.
 
-**Q49: B** · Task 4.4
+**Q49: D** · Task 4.4
 
-Format errors are exactly what retries with feedback fix. A and D: the information isn't in the source. C: the information doesn't exist in the document; the right answer is null.
+Normalisation rules belong in the prompt alongside the schema, with examples for the tricky cases, and validation still catches what slips through (D). C guesses at ambiguous formats like 03/04 with no check. A gives up automation. B retries without useful feedback.
 
-**Q50: D** · Task 4.4
+**Q50: C** · Task 4.5
 
-Claude needs the document, its previous attempt and the exact errors to correct itself. A repeats the same mistake. B lacks the source to fix from. C adds no information about what was wrong.
+The SLA must cover the wait before submission plus up to 24 hours of processing, so submissions need to happen at least every 6 hours, and every 4 leaves a margin (C). D: a claim arriving just after midnight waits nearly 24 hours before submission. A breaks the SLA. B works but creates thousands of tiny batches for no benefit over regular windows.
 
-**Q51: A** · Task 4.2
+**Q51: B** · Task 4.5
 
-Few-shot examples of informal measurements, including null cases, reduce hallucination where instructions alone failed. B forces invented numbers. C retries without new guidance. D doesn't add the missing guidance.
+Testing the prompt on a sample first maximises first-pass success and avoids paying to resubmit large volumes (B). C pays for the failures twice. A costs twice as much per request and still tests on everything. D splits the same untested prompt into more pieces.
 
-**Q52: C** · Task 4.5
+**Q52: D** · Task 4.2
 
-The Batches API doesn't support multi-turn tool calling within a single request. A, B and D describe limits that don't exist.
+Few-shot examples of varied document structures teach the model to generalise across layouts better than descriptions (D). C is more prose. B is brittle across real-world layouts. A multiplies schemas for the same data and still doesn't show what good extraction looks like.
 
-**Q53: D** · Task 2.3
+**Q53: B** · Task 1.6
 
-Too many tools, especially ones outside the role, degrade selection; keep only the agent's own few. A adds tokens without removing the confusion. B doesn't fix decision overload. C: order doesn't decide selection.
+Breaking a large document into focused passes plus an integration pass avoids attention dilution and catches cross-section problems (B). D: output room isn't the problem. A ignores the middle on purpose. C repeats the same flawed single pass.
 
-**Q54: A** · Task 2.2
+**Q54: B** · Task 1.2
 
-A duplicate claim number is a business-rule failure that retrying can never fix. B wastes retries. C hides a real failure. D overreacts and blocks valid records.
+Checking coverage against the full set of inputs is the coordinator's job; subagents only see their own work (B). D leaves the gap. C: subagents can't know about documents they never received. A multiplies cost and creates conflicting results to reconcile.
 
-**Q55: C** · Task 2.1
+**Q55: C** · Task 1.4
 
-Split a do-everything tool into focused tools with clear contracts. A keeps the ambiguity. B moves the guessing into a parameter. D is far too generic and loses all structure.
+A useful hand-off points the human straight at what needs checking, with the evidence, so they don't redo the whole extraction (C). B buries the key facts. D gives them nothing to start from. A is unstructured and may smooth over the uncertain values.
 
-**Q56: B** · Task 2.3
+**Q56: C** · Task 2.3
 
-`any` guarantees a tool call while letting Claude choose the right extraction tool. A forces the wrong tool for other document types. C brings back unstructured output. D is still probabilistic.
+Forcing a named tool guarantees that specific extraction runs (C). B allows text replies. D guarantees some tool call, but not which one when several tools are offered. A disables tool use and loses parsed, schema-shaped output.
 
-**Q57: A** · Task 5.5
+**Q57: A** · Task 2.2
 
-Aggregate accuracy can hide weak document types or fields; check segments before reducing review. B is still an aggregate. C is about capacity, not accuracy. D reacts only after harm is done.
+Saying it's a validation problem, and what valid input looks like, lets the agent fix the input or flag the document instead of retrying blindly (A). D invites identical retries. B hides a data problem as a valid result. C still gives no reason and blocks valid follow-up calls.
 
-**Q58: C** · Task 5.5
+**Q58: B** · Task 5.5
 
-Limited review time should go where errors are most likely: low calibrated confidence and conflicting sources. A spreads effort evenly over easy cases. B and D are unrelated to error risk.
+Sampling auto-accepted output by segment is how you detect new error patterns and drift (B). D relies on self-assessment. A already happens through routing and says nothing about the auto-accepted fields. C: documents, layouts and sources change even when the model doesn't.
 
-**Q59: B** · Task 5.5
+**Q59: A** · Task 5.6
 
-Thresholds should be calibrated on labelled data where the right answers are known. A is arbitrary. C relies on the model's poorly calibrated self-assessment. D reacts late and only to visible errors.
+Field-level provenance and explicit conflict flags make every value traceable and disagreements visible (A). C explains nothing. D stores everything but links nothing to the specific claim. B resolves conflicts silently with a guess.
 
-**Q60: D** · Task 5.5
+**Q60: C** · Task 1.1
 
-Ongoing stratified sampling of high-confidence outputs measures error rates and catches new patterns. A relies on customers finding errors. B misses errors among confident outputs. C waits for damage to show in the aggregate.
+The model's `stop_reason` is the reliable completion signal; assuming a fixed last step breaks as soon as anything goes differently (C). A hard-codes an assumption. D makes a safety cap the main exit. B: text can appear alongside tool calls.
 
 ## Score by domain
 
