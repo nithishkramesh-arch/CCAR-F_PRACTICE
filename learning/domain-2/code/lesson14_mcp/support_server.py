@@ -1,15 +1,33 @@
 """
 Lesson 14 (full file, part A): a small custom MCP server with a tool and a resource
 
-What it shows
-  - A TOOL does something for one item: lookup_order. A missing order comes back
-    as a failed result (isError: true) with structured details, as in Lesson 12.
-  - A RESOURCE is a catalogue Claude can read upfront: catalog://refund-policies,
-    so it doesn't make exploratory tool calls just to learn what policies exist.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  An MCP server is a shop with two things on offer:
+    a TOOL is a counter where you ask for one specific thing ("order 77120?"),
+    a RESOURCE is the catalogue on the wall you can read before asking anything.
+  Any MCP client (Claude Code, the Agent SDK, Claude Desktop) can walk in.
 
-  This uses the official MCP Python SDK, version 2 (pip install "mcp>=2").
-  In version 2 the server class is MCPServer. Older tutorials use FastMCP, which was
-  the version-1 name; `from mcp.server.fastmcp import FastMCP` fails on version 2.
+The file in 3 parts
+  1. mcp = MCPServer("support"): creates the server. (MCP Python SDK version 2;
+     version 1 called this FastMCP.)
+  2. @mcp.tool() lookup_order: finds one order. Its docstring becomes the tool
+     description Claude reads. A missing order returns a CallToolResult with
+     is_error=True (the flag) and the structured details as text (the content),
+     the same pattern as Lesson 12.
+  3. @mcp.resource("catalog://refund-policies"): lists every refund policy, so
+     Claude knows what exists without making exploratory tool calls.
+  mcp.run() at the bottom starts it and waits for a client over stdio.
+
+What happens when it runs
+  Nothing visible: it waits for a client. Claude Code starts it through .mcp.json,
+  or use_server_sdk.py starts it as a separate process.
+
+Remember for the exam
+  - Tools act on one item; resources expose catalogues upfront.
+  - The failure flag is isError on the RESULT. Putting "isError" inside your normal
+    JSON leaves it as text in a successful result.
 
 Run
   You don't run this file by hand. Claude Code (via .mcp.json in this folder) or the

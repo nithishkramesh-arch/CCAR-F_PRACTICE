@@ -1,14 +1,35 @@
 """
 Lesson 29 (full file): When to escalate, and what to do when it's unclear
 
-What it shows
-  Escalation criteria + few-shot examples in the system prompt, tested on six messages:
-    1. Upset but within policy          -> RESOLVE (process the replacement), don't escalate
-    2. Explicit request for a human     -> ESCALATE immediately, no investigation first
-    3. Policy is silent (price match)   -> ESCALATE
-    4. Two customers match "Priya"      -> ASK for the order number; never pick one yourself
-    5. A routine question               -> RESOLVE
-    6. Asks for an exception to a rule  -> ESCALATE (exceptions are a human's decision)
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A new support hire gets a one-page guide: "Fix it yourself if policy covers it.
+  Hand it to a manager if the customer asks for one, if policy is silent, or if
+  they want an exception. If you're not sure who the customer is, ask." Plus a few
+  real examples. That page is the system prompt in this file.
+
+The file in 3 parts
+  1. SYSTEM: the escalation criteria plus few-shot examples showing when to resolve,
+     escalate or ask.
+  2. tools + run_tool(): fake tools (look up the customer or order, process a
+     replacement, escalate to a human).
+  3. handle() runs one message through the agent loop and returns the tools used and
+     the final reply; outcome() labels it RESOLVED, ESCALATED or ASKED.
+
+What happens when it runs
+  Six test messages:
+    1. upset but within policy   -> RESOLVE (don't escalate just because of tone)
+    2. asks for a human          -> ESCALATE straight away, no investigating first
+    3. policy says nothing       -> ESCALATE
+    4. two customers match       -> ASK for the order number, never guess
+    5. routine question          -> RESOLVE
+    6. wants an exception        -> ESCALATE (exceptions are a person's decision)
+
+Remember for the exam
+  - Escalate on: explicit request, policy gap or exception, no progress.
+  - Sentiment and self-rated confidence are unreliable escalation signals.
+  - Several matches -> ask for an identifier; don't pick by heuristic.
 
 Run
   python lesson29_escalation_criteria.py

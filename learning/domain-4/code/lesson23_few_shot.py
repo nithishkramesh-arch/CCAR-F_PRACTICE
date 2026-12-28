@@ -1,12 +1,31 @@
 """
 Lesson 23 (full file): Few-shot examples
 
-What it shows
-  1. ROUTING: a system prompt with 3 worked examples. Each says what to choose, WHY,
-     and why NOT the alternative. Message 4 looks like none of the examples; the
-     reasoning in the examples is what lets Claude handle it.
-  2. EXTRACTION: few-shot examples for documents that cite authors in different ways,
-     including one with no author at all (-> null, don't invent one).
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Telling a trainee "route tickets sensibly" doesn't help much. Showing them three
+  real tickets, what you chose and WHY you didn't choose the other option, does.
+  Then they can handle a fourth ticket that looks like none of the three.
+
+The file in 2 parts
+  1. route(): SYSTEM holds 3 worked routing examples, each with the choice, the
+     reason, and why not the alternative. tool_choice "any" makes Claude pick a
+     routing tool. Message 4 is unlike any example, to test whether Claude learned
+     the reasoning rather than copying the surface.
+  2. extract(): EXTRACTION_PROMPT has examples of documents citing authors in
+     different ways, including one with no author, where the right answer is null.
+
+What happens when it runs
+  The four routing decisions print, then the extracted authors. The document with
+  no author comes back as null instead of an invented name.
+
+Remember for the exam
+  - Few-shot examples are the best fix when instructions alone give inconsistent
+    results, especially for ambiguous cases and output format.
+  - 2–4 targeted examples that show the REASONING beat many plain ones.
+  - Include an example where the right answer is "not present" (null), or Claude
+    will learn to always fill the field.
 
 Run
   python lesson23_few_shot.py

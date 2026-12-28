@@ -1,13 +1,31 @@
 """
 Lesson 27 (full file): Independent reviewers and multi-pass review
 
-What it shows
-  Instance 1 GENERATES code. Instance 2 REVIEWS it in a brand-new conversation that
-  sees ONLY the code, not the generator's reasoning, so it doesn't inherit the
-  generator's assumptions. Asking the generator "check your own work" in the same
-  conversation is weaker: it tends to agree with itself.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Proofreading your own essay right after writing it, you read what you MEANT to
+  write. A friend who only sees the page reads what's actually there. A fresh
+  Claude conversation is that friend.
 
-  For comparison the file also runs a SELF-review (same conversation). Compare the two.
+The file in 4 parts
+  1. ask(): one API call. Pass `history` to continue a conversation; leave it out
+     to start a brand-new one.
+  2. generate(): instance 1 writes the code.
+  3. independent_review(): a NEW conversation that sees only the code, not the
+     reasoning that produced it.
+  4. self_review(): for comparison, the SAME conversation is asked to check its
+     own work.
+
+What happens when it runs
+  You see the code, the independent review and the self-review. The independent
+  review usually finds more, because it doesn't share the generator's assumptions.
+
+Remember for the exam
+  - A model reviewing its own output in the same session tends to agree with itself.
+    Use a separate instance without the generation context.
+  - For big changes, review each file on its own, then do a separate pass for
+    problems that cross files.
 
 Run
   python lesson27_independent_review.py

@@ -1,5 +1,19 @@
 # Lesson 17: a team slash command and a team skill
 
+## How this works (plain language)
+
+**The analogy.** A slash command is a recipe card you pull out on purpose: "/review, follow these steps". A skill is a specialist you can call by name, who works in a back room and only brings you the finished report. Claude can also call them in on its own when the task matches their description.
+
+**What each piece does:**
+- **`.claude/commands/review.md`:** a team command. Typing `/review sample_app/` puts the file's text into the prompt, with `$ARGUMENTS` replaced by `sample_app/`.
+- **`.claude/skills/analyze-codebase/SKILL.md`:** a team skill. Its frontmatter controls how it runs:
+  - `context: fork` runs it in a separate context, so only the summary comes back.
+  - `allowed-tools` pre-approves tools; `disallowed-tools` blocks them.
+  - `argument-hint` is only an autocomplete hint.
+- **`sample_app/`:** a tiny app with a planted secret, so `/review` has something to find.
+
+**Remember for the exam:** project commands and skills (`.claude/`) are shared through Git. Personal ones go in `~/.claude/`, under a different name. Use a skill with `context: fork` when the work is noisy and you only want the result.
+
 ```text
 lesson17_commands_skills/
 ├── .claude/

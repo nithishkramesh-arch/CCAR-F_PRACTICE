@@ -1,15 +1,39 @@
 """
 Lesson 13 (full file): Which agent gets which tools, and tool_choice
 
-What it shows
-  1. The three tool_choice settings side by side on the same document:
-       auto   -> Claude MAY answer in plain text
-       any    -> Claude MUST call a tool (it chooses which)
-       forced -> Claude MUST call extract_metadata
-  2. "Force the first step, then let go": force extract_metadata on call 1, then switch
-     to auto so Claude can choose the enrichment tools from what the metadata showed.
-  3. A constrained tool (load_document) that only loads approved documents, replacing
-     a dangerous generic "fetch any URL" tool.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  tool_choice is how much freedom you give a new employee:
+    auto   -> "use the tools if you think you need them"
+    any    -> "you must use a tool, you pick which"
+    forced -> "use THIS tool, now"
+  And for a risky job you don't hand them a master key; you give them a key that
+  only opens the rooms they need.
+
+The file in 3 parts
+  1. compare_settings(): sends the same document three times, once per setting,
+     and prints stop_reason and which tool (if any) Claude called.
+  2. forced_then_auto(): call 1 forces extract_metadata, because everything else
+     depends on it. From call 2 the setting switches to auto, so Claude picks the
+     next tool (lookup_vendor) based on what the metadata showed.
+  3. load_document(): a CONSTRAINED tool. Instead of "fetch any URL", it only loads
+     PDF, DOCX or TXT files from docs.example.com. Anything else gets a validation
+     error that isn't retryable: the same URL will always fail.
+
+What happens when it runs
+  auto may answer in text; any and forced always produce a tool call; the forced
+  run always calls extract_metadata. Then the forced-then-auto run, then the two
+  load_document checks.
+
+Remember for the exam
+  - Need a guaranteed tool call? any (Claude picks) or forced (you pick).
+  - "This step must run first" -> force it on the first call, then switch to auto.
+  - Give each agent only the tools its role needs, and prefer narrow tools over
+    general ones.
+  - Model note: this file uses Haiku 5.5. Sonnet, Opus, Fable and Mythos 5.5/5.6
+    reject forced and "any" with a 400 error. There, keep auto, ask for the tool
+    in the message, and check a tool_use block came back.
 
 Run
   python lesson13_tool_choice.py

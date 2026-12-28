@@ -1,12 +1,30 @@
 """
 Lesson 14 (full file, part B): an agent that uses the MCP server from support_server.py
 
-What it shows
-  - An EXTERNAL MCP server (its own process) is given to the Agent SDK as a command to run.
-    The key "support" in mcp_servers makes its tools appear as mcp__support__<tool>.
-  - allowed_tools pre-approves the server's tools; "mcp__support__*" covers all of them.
-  Compare Lesson 8: there the tools were IN-PROCESS (create_sdk_mcp_server). Here the
-  same idea is a separate server, which any MCP client (Claude Code, Claude Desktop) can use.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  In Lesson 8 the tools lived inside your own program, like a cook in your kitchen.
+  Here the tools live in a separate shop (support_server.py). You tell the agent
+  the shop's address, and it goes there whenever it needs an order looked up.
+
+The file in 3 parts
+  1. options.mcp_servers: {"support": {command to start support_server.py}}.
+     The key "support" becomes the prefix, so the tool appears as
+     mcp__support__lookup_order.
+  2. options.allowed_tools = ["mcp__support__*"]: pre-approves every tool from that
+     server, so the agent doesn't stop to ask permission.
+  3. main(): runs query() with a question and prints each tool call and the result.
+
+What happens when it runs
+  The SDK starts the server process, Claude calls mcp__support__lookup_order with
+  77120, the server answers, and Claude writes the reply.
+
+Remember for the exam
+  - MCP tool names follow mcp__<server key>__<tool>.
+  - allowed_tools pre-approves; it doesn't add or remove tools.
+  - The same server works in Claude Code via .mcp.json (project scope, shared
+    with the team) or `claude mcp add` (local scope by default, just you).
 
 Run (from this folder; needs: pip install claude-agent-sdk "mcp>=2")
   python use_server_sdk.py

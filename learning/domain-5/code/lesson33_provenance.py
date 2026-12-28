@@ -1,12 +1,30 @@
 """
 Lesson 33 (full file): Keeping track of where every fact came from
 
-What it shows
-  1. Every helper finding carries its provenance: claim, source, excerpt, published, method.
-  2. The ANALYSIS step finds conflicting values on the same topic and records BOTH,
-     annotated (conflict_detected: true). It completes its work; it doesn't pick a winner.
-  3. The COORDINATOR decides how to reconcile them, and the final synthesis keeps a
-     source next to every claim, so nothing becomes an unsourced "fact".
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A good journalist writes down where every fact came from. When two sources
+  disagree, they don't quietly pick one: they note both and let the editor decide.
+
+The file in 3 parts
+  1. HELPER_RESULTS: findings that each carry their provenance: claim, source,
+     excerpt, published date and method. Two of them disagree.
+  2. analyse(): finds conflicting values on the same topic and records BOTH with
+     conflict_detected: true. It finishes its job without choosing a winner.
+  3. coordinator_decides() + synthesise(): the coordinator decides how to present
+     the conflict, and the final write-up keeps a source next to every claim.
+
+What happens when it runs
+  You see the conflict flagged with both values and their sources, the
+  coordinator's decision, and a final summary where nothing is unsourced.
+
+Remember for the exam
+  - Pass structured claim-source mappings between agents, or attribution is lost
+    when findings get summarised.
+  - Conflicting figures: keep both, with sources and dates; differences may just
+    reflect different times or methods.
+  - The subagent reports the conflict; the coordinator reconciles it.
 
 Run
   python lesson33_provenance.py

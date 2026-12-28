@@ -1,14 +1,34 @@
 """
 Lesson 25 (full file): Validate, retry with feedback, and know when retrying is pointless
 
-What it shows
-  1. A schema guarantees SHAPE. Pydantic checks MEANING: here, that the printed total
-     matches the sum of the line items, unless Claude says the document contradicts itself.
-  2. On failure, the retry sends back: the document (already in the conversation),
-     the failed attempt, and the EXACT validation error. Not just "try again".
-  3. A cap on attempts. If it still fails, return None and route to a human.
-  The sample invoice really is inconsistent ($380 + $145 + $36 = $561, but it says $571).
-  The right final answer is conflict_detected = True, not a "fixed" number.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A form can be filled in neatly and still be wrong: the total box says $571 when
+  the items add up to $561. A good checker sends it back saying exactly which box
+  is wrong and why. And if the original receipt itself is wrong, no amount of
+  sending it back will fix it: you flag it for a person.
+
+The file in 3 parts
+  1. LineItem and Invoice: Pydantic models. Invoice checks that the stated total
+     equals the sum of the line items, UNLESS conflict_detected is true (Claude is
+     saying "the document contradicts itself").
+  2. call_extraction_tool(): one forced extraction call (Lesson 24). It returns the
+     extracted input and the tool_use id, so a retry can answer that exact call.
+  3. extract_with_retry(): validate; on failure, send back the failed attempt and
+     the EXACT error as a tool_result (the document is already in the conversation)
+     and try again. After the attempt cap, return None so a human handles it.
+
+What happens when it runs
+  The sample invoice really is inconsistent ($380 + $145 + $36 = $561, printed
+  $571). Attempt 1 usually fails validation. After the error feedback, the right
+  final answer is conflict_detected = True, not a "corrected" number.
+
+Remember for the exam
+  - Retry with the document + the failed extraction + the specific error.
+  - Retrying helps with format and structure mistakes. It can't recover
+    information that isn't in the document: route those to a human.
+  - Schemas catch syntax; your validators catch meaning.
 
 Run (needs: pip install pydantic)
   python lesson25_validate_retry.py

@@ -1,16 +1,29 @@
 """
 Lesson 31 (full file): crash recovery with a manifest, plus a scratchpad
 
-What it shows
-  A long multi-agent job saves its progress OUTSIDE the conversation:
-    manifest.json   -> which agents are done / running, and where each saved its state
-    state/*.json    -> each agent's own saved state
-    notes/scratchpad.md -> key findings, so a new session (or /compact) doesn't lose them
-  On restart, the coordinator reads the manifest, SKIPS finished agents, and INJECTS each
-  unfinished agent's saved state into its prompt, so it continues instead of starting over.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A team doing a long job keeps a whiteboard: who's finished, who's halfway, and
+  where each person left their notes. If the office loses power, nobody starts
+  again from zero: they read the board and pick up where they stopped.
 
-  This file builds the restart prompts and prints them (no API call), so you can see
-  exactly what each agent would be given. Pass --run to actually send them to Claude.
+The files
+  manifest.json        -> the whiteboard: which agents are done or running, and
+                          where each saved its state
+  state/*.json         -> each agent's own saved progress
+  notes/scratchpad.md  -> key findings, so /compact or a new session doesn't lose them
+
+What this file does
+  restart_plan() reads the manifest, SKIPS agents that are finished, and builds a
+  restart prompt for each unfinished one with its saved state INJECTED, so it
+  continues instead of redoing work. By default it only prints the prompts (no API
+  call). With --run it sends them to Claude.
+
+Remember for the exam
+  - Long multi-agent jobs should export state to files and keep a manifest, so a
+    coordinator can resume after a crash.
+  - A scratchpad file keeps findings safe across context limits and /compact.
 
 Run (from this folder)
   python resume_coordinator.py          # show the restart plan and prompts

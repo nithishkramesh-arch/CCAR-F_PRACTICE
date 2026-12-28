@@ -1,5 +1,15 @@
 # Lesson 21: Claude Code in a CI pipeline, complete
 
+## How this works (plain language)
+
+**The analogy.** An automatic inspector on a production line. It runs on every new batch (every PR) without anyone sitting with it, fills in a fixed report form, and someone posts each finding where the workers will see it. It also has a time and spending limit, so it can't run all night.
+
+**What happens on each PR:**
+1. `claude_review.sh` runs `claude -p` (no interactive session) with the review instructions, the previous findings, a JSON schema, and turn and budget limits. The result is saved as `review.json`.
+2. The CLI checks the output against `review_schema.json` and puts it under `structured_output`.
+3. `post_findings.py` reads `structured_output.findings` and posts each one as an inline comment on the right line.
+4. The workflow file runs these steps automatically.
+
 | File | Job |
 |---|---|
 | [claude_review.sh](claude_review.sh) | The review step: `claude -p` with `--output-format json`, `--json-schema`, turn and budget limits. Saves `review.json`. |

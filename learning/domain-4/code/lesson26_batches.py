@@ -1,13 +1,33 @@
 """
 Lesson 26 (full file): The Message Batches API
 
-What it shows
-  1. SUBMIT many requests in one batch, each tagged with your own custom_id.
-  2. LATER (batches can take up to 24 hours; small ones usually finish in minutes),
-     collect the results and match them back by custom_id. Order is NOT guaranteed.
-  3. Resubmit ONLY the failed custom_ids.
-  Batches cost 50% less but have no latency guarantee, so use them for work that can
-  wait (overnight reports), never for a user who is waiting.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Dropping a bag of laundry at a service wash: it's half the price of doing it
+  while you wait, but you collect it later, and the clothes come back in any
+  order, so each item needs a name tag. That's the Message Batches API.
+
+The file in 3 parts
+  1. build_requests(): one request per document, each with a custom_id (the name tag).
+  2. submit(): creates the batch and saves its id to a file, then exits. You don't
+     sit and wait.
+  3. collect(): run later. If the batch hasn't ended it prints the counts and stops.
+     If it has, it matches every result to its document BY custom_id (results can
+     arrive in any order) and lists the failed ids, so only those are resubmitted.
+
+What happens when it runs
+  `python lesson26_batches.py submit`, then a few minutes later
+  `python lesson26_batches.py collect`. Small batches usually finish in minutes,
+  but the API allows up to 24 hours.
+
+Remember for the exam
+  - Batches: 50% cheaper, up to 24 hours, no latency guarantee.
+  - Good for overnight or weekly jobs. Bad for anything a person or a pre-merge
+    check is waiting on.
+  - Plan the submission schedule from the deadline: wait before submitting plus
+    up to 24 hours of processing must fit.
+  - Match by custom_id, and resubmit only the failures.
 
 Run (two steps, because results come later)
   python lesson26_batches.py submit      # sends the batch, saves its id to batch_id.txt

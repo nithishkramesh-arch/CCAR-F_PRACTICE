@@ -1,16 +1,35 @@
 """
 Lesson 28 (full file): Keeping key facts safe in long conversations
 
-What it shows
-  1. TRIM tool output: the fake order system returns 40+ fields; only the 5 a return
-     needs go into the conversation. Less noise, less context used.
-  2. CASE FACTS: exact amounts, dates and IDs are copied into a separate dict that is
-     never summarised, and put FIRST in the system prompt on every call, so they are
-     never lost in the middle of a long conversation.
-  3. One entry per issue, so order A's facts don't blend with order B's.
-  4. A SLIDING WINDOW keeps only the last 2 customer turns of history. The old tool results
-     (with the exact totals) drop out, and the answer stays exact only because of the
-     case-facts block. Try removing build_system_prompt()'s facts to see the difference.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A long phone call with a support agent. Their memory of the chat gets hazy, so
+  they keep a sticky note on the screen: order number, amount, date. Whatever
+  they forget from the conversation, the sticky note keeps the exact numbers.
+
+The file in 5 parts
+  1. lookup_order(): a fake order system that returns 40+ fields.
+  2. trim_order(): keeps only the 5 fields a return needs (RELEVANT_ORDER_FIELDS),
+     so the conversation isn't filled with noise.
+  3. remember() + build_system_prompt(): the sticky note. Exact amounts, dates and
+     IDs go in a case-facts dict, one entry per order, and are put FIRST in the
+     system prompt on every call. This block is never summarised.
+  4. apply_window(): a sliding window that keeps only the last 2 customer turns
+     (KEEP_TURNS), dropping older history, including old tool results.
+  5. handle_message() / main(): the agent loop, run over a multi-turn conversation.
+
+What happens when it runs
+  By the last question the old tool results have dropped out of the window, but
+  the answer still has the exact totals, because they're in the case facts.
+  Remove the facts from build_system_prompt() and run again to see the difference.
+
+Remember for the exam
+  - Summaries lose exact numbers. Keep transactional facts in a separate block
+    that's sent on every call.
+  - Trim verbose tool output to what's relevant before it enters the context.
+  - Put key facts at the start; material in the middle of a long input is easier
+    to miss.
 
 Run
   python lesson28_case_facts.py

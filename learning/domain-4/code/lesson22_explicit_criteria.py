@@ -1,12 +1,30 @@
 """
 Lesson 22 (full file): Explicit criteria, fewer false alarms
 
-What it shows
-  The same code is reviewed twice:
-    VAGUE_PROMPT  -> "Review this code and point out any problems." (style noise, mixed severities)
-    REVIEW_PROMPT -> explicit categories to report, what NOT to report, and severity
-                     levels defined by code examples
-  The explicit prompt should report the 4 real problems and skip the style points.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Ask a new inspector to "check the house for problems" and you get a list of
+  scuffed paint mixed in with a gas leak. Hand them a checklist ("report gas,
+  wiring and structure; ignore paint; here's what 'serious' looks like") and you
+  get the gas leak, clearly marked.
+
+The file in 3 parts
+  1. VAGUE_PROMPT: "Review this code and point out any problems."
+  2. REVIEW_PROMPT: says which categories to report, what NOT to report (style,
+     naming), and defines each severity level with a short code example.
+  3. ask() sends one prompt; numbered() adds line numbers to the code so each
+     "line N" finding can be checked. The main block runs both prompts on the
+     same code and prints both reviews.
+
+What happens when it runs
+  The vague review mixes real bugs with style comments at random severities.
+  The explicit review reports the 4 real problems and skips the style points.
+
+Remember for the exam
+  - "Be conservative" or "only report high-confidence issues" doesn't cut false
+    alarms. Specific categories, exclusions and severity examples do.
+  - A noisy category erodes trust in all findings: switch it off until it's fixed.
 
 Run
   python lesson22_explicit_criteria.py

@@ -1,16 +1,31 @@
 """
 Lesson 30 (full file): Passing errors up through a multi-agent system
 
-What it shows
-  1. A helper RECOVERS LOCALLY first: it retries a timed-out search itself.
-  2. If it still can't succeed, it reports a STRUCTURED partial failure to the coordinator:
-     what failed, what it tried, how many retries, the partial results it DID get, and
-     alternatives. Not a bare "error", and never an empty success that hides the gap.
-  3. The coordinator keeps going with the other areas, and the final report MARKS the gap
-     (coverage notes), instead of failing the whole job or pretending coverage is complete.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  You send three researchers to three libraries. One library is closed. A good
+  researcher tries again, then comes back and says "film library closed, tried
+  twice, here's what I found elsewhere, you could try the archive". A bad one
+  says nothing, or brings back a blank page as if there was nothing to find.
 
-  The helpers' searches are faked (film always times out) so you can see the flow;
-  Claude writes the final report.
+The file in 3 parts
+  1. web_search(): fake searches. The "film" search always times out.
+  2. research_helper(): retries locally first (MAX_RETRIES). If it still fails, it
+     returns a STRUCTURED partial failure: what failed, what it tried, how many
+     retries, partial results it did get, and alternatives.
+  3. coordinator(): gathers every helper's result, keeps going with the areas that
+     worked, and asks Claude to write a report that MARKS the gap in coverage notes.
+
+What happens when it runs
+  The film helper fails after its retries and says so. The final report covers the
+  other areas and clearly states that film is missing and why.
+
+Remember for the exam
+  - Recover locally first; pass up only what you can't fix, with context.
+  - Never turn a failure into an empty success, and never kill the whole job for
+    one failed part.
+  - Reports should say what's covered and what isn't.
 
 Run
   python lesson30_error_propagation.py

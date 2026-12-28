@@ -1,16 +1,34 @@
 """
 Lesson 32 (full file): Human review and trustworthy confidence
 
-What it shows (no API calls: this is the analysis you run on a LABELLED validation set)
-  1. "98% accurate overall" can hide a segment that is far worse. Accuracy BY SEGMENT
-     (document type x field) shows where humans must still look.
-  2. A confidence threshold is CHOSEN from the labelled set, not guessed.
-  3. The chosen threshold is then CHECKED PER SEGMENT. Here handwritten totals are
-     overconfident (wrong answers still score high), so the pooled threshold auto-accepts
-     them at only 70% accuracy: that segment keeps human review.
-  4. Routing: low confidence OR a source conflict OR a failing segment -> human review.
-  5. Stratified random sampling of AUTO-ACCEPTED results, the same number from every
-     segment, so humans keep measuring the error rate and catch new error patterns.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A factory says "98% of our parts pass inspection". But one machine makes 30% bad
+  parts, hidden by all the good ones. You only see it if you check machine by
+  machine. And after you stop checking every part, you still pull a few at random
+  from each machine so you'd notice if things got worse.
+
+The file in 5 parts (no API calls: this is analysis on a labelled sample)
+  1. make_labelled_set(): fake extraction results that a person has marked right or
+     wrong, each with a confidence score.
+  2. accuracy_by_segment(): accuracy per document type x field, not just overall.
+  3. choose_threshold(): the lowest confidence threshold whose auto-accepted fields
+     reach the target (98%), chosen from the data, not guessed.
+  4. check_per_segment(): checks that threshold segment by segment. Handwritten
+     totals are overconfident, so they fail and stay with humans (NEEDS_HUMAN).
+  5. route() + sample_for_audit(): low confidence, a source conflict or a failing
+     segment -> human; auto-accepted results get a stratified random sample, the
+     same number from each segment, for ongoing checking.
+
+What happens when it runs
+  You see the overall accuracy, the per-segment table, the chosen threshold, the
+  segment that fails it, some routing decisions and the audit sample.
+
+Remember for the exam
+  - Overall accuracy can hide a bad segment. Check by document type and field.
+  - Calibrate confidence thresholds on a labelled validation set.
+  - Keep sampling auto-accepted output to catch drift and new error patterns.
 
 Run
   python lesson32_confidence.py

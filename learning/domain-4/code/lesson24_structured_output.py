@@ -1,17 +1,35 @@
 """
 Lesson 24 (full file): Structured output with tool_use and JSON schemas
 
-What it shows
-  - The "tool" is really a FORM: Claude fills in extract_invoice's input, and we read it
-    from the tool_use block's .input (a Python dict). We never run a function.
-  - Forced tool_choice guarantees the extraction happens (on Haiku 5.5; current Sonnet and
-    Opus models reject forced tool_choice, see the lesson's model note).
-  - "strict": True guarantees the input follows the schema. Without it, required fields and
-    types strongly guide Claude but are not enforced.
-  - invoice_date is REQUIRED but NULLABLE: Claude must address it, and null is allowed,
-    so it has no reason to invent a date. (The sample invoice has no date.)
-  - category has "other" (+ category_detail) and "unclear", so Claude isn't forced to
-    squeeze a document into a wrong bucket.
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Instead of asking someone to "write down the invoice details", you hand them a
+  paper form with labelled boxes. They can't forget a box or write a paragraph.
+  Here the "tool" is that form: Claude fills it in, and we read the answers.
+
+The file in 3 parts
+  1. extract_invoice: a tool whose input_schema is the form. "strict": True plus
+     additionalProperties: False makes the API enforce the schema exactly.
+       invoice_date is REQUIRED but can be null (the sample has no date), so Claude
+       must answer it but has an honest way to say "not there".
+       category has "other" (with category_detail) and "unclear", so nothing is
+       squeezed into the wrong bucket.
+  2. extract(): one call with tool_choice forcing extract_invoice (Haiku 5.5 accepts
+     this). We read the tool_use block's .input, a Python dict. No function runs.
+  3. The main block prints the extracted fields.
+
+What happens when it runs
+  You get a dict that matches the schema, with invoice_date = null rather than a
+  made-up date.
+
+Remember for the exam
+  - tool_use with a JSON schema is the reliable way to get structured output.
+  - Plain tool use guarantees valid JSON; "strict": True also guarantees the
+    schema. Neither checks that the VALUES are right (that's Lesson 25).
+  - Make a field nullable when the document may not contain it.
+  - Sonnet, Opus, Fable and Mythos 5.5/5.6 reject forced tool_choice. On those,
+    keep auto, ask for the tool in the message, use strict, and check for tool_use.
 
 Run
   python lesson24_structured_output.py

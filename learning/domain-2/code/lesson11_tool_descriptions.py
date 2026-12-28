@@ -1,12 +1,33 @@
 """
 Lesson 11 (full file): Writing tool descriptions Claude can't misread
 
-What it shows
-  The SAME questions go to two agents. The only difference is the tool descriptions:
-    weak_tools   -> "Retrieves customer information" / "Retrieves order details", both take "id"
-    strong_tools -> purpose, input format, example, output, and a boundary for each
-  Claude picks a tool from its description alone, so the weak pair causes wrong picks
-  (for example, sending an order number to get_customer).
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  Two receptionists get the same visitors. One has a phone list that just says
+  "Customer desk" and "Order desk". The other's list says "Customer desk: give
+  them an email or phone, never an order number". The second one sends people
+  to the right desk. Claude is the receptionist; tool descriptions are the list.
+
+The file in 4 parts
+  1. weak_tools: two tools with one-line descriptions and the same input name, "id".
+  2. strong_tools: the same two tools, but each description says what it's for,
+     what input it takes (with an example), what it returns, and when NOT to use it.
+  3. which_tool(): asks Claude ONE question with tool_choice "any", so Claude must
+     pick a tool. We only print which tool and input it chose. Nothing runs.
+  4. main(): sends the same questions to both sets and prints the picks side by side.
+
+What happens when it runs
+  With the weak set, an order number often goes to get_customer, because both
+  tools look alike. With the strong set, Claude picks the right tool and the
+  right input field.
+
+Remember for the exam
+  - Claude chooses tools from their descriptions. A vague description is the
+    first thing to fix when it picks the wrong tool.
+  - Good description = purpose + input format + example + output + boundary.
+  - This file uses Haiku 5.5, which accepts tool_choice "any". Sonnet, Opus,
+    Fable and Mythos 5.5/5.6 reject forced and "any" (Lesson 13).
 
 Run
   python lesson11_tool_descriptions.py

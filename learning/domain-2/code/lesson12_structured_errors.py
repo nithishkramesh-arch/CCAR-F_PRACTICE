@@ -1,18 +1,40 @@
 """
 Lesson 12 (full file): Tool errors that tell Claude what to do next
 
-What it shows
-  Every failure goes back to Claude as a STRUCTURED error with:
-    errorCategory  -> validation / business / transient / permission
-    isRetryable    -> should Claude try again?
-    message        -> what went wrong, for Claude
-    customer_message (optional) -> a friendly sentence Claude can pass on
-  And: an empty search result is NOT an error (count 0 is a valid answer).
+HOW THIS WORKS (plain language)
+-------------------------------
+The analogy
+  A shop assistant who only says "Sorry, can't" leaves you guessing. A good one
+  says WHY: "the card machine is down, try in a minute" (try again), or "that's
+  past the 30-day return window" (don't try again). Tool errors should do the same.
 
-  Three scenarios run one after another:
-    1. A transient timeout   -> retryable: Claude retries and succeeds (the fake API fails once)
-    2. A business rule       -> not retryable: Claude explains the 30-day rule, no retries
-    3. An empty search       -> success with count 0: Claude says "no orders found"
+The file in 5 parts
+  1. Two fake back-end functions. payments_api_refund() times out the FIRST time
+     it's called, then works. orders_db_find() returns an empty list for unknown emails.
+  2. tool_error(): builds the error CONTENT: errorCategory (validation, business,
+     transient, permission), isRetryable, a message for Claude, and optionally a
+     customer_message Claude can pass on.
+  3. The two tools:
+       process_refund -> bad ID: validation, NOT retryable (fix the ID first)
+                         over 30 days: business, NOT retryable, with a friendly sentence
+                         timeout: transient, retryable
+       search_orders  -> no orders = SUCCESS with count 0. Empty is an answer, not an error.
+  4. SYSTEM: tells Claude what the flag means: retry the same call once if true;
+     never repeat it if false (fix the input, or explain to the customer).
+  5. run_agent(): the Lesson 3 loop, with one new line: is_error is set ON the
+     tool_result whenever the content is an error. The flag goes on the result;
+     the details go in the content.
+
+What happens when it runs
+  1. Refund 77120: timeout (retryable) -> Claude retries -> refund done.
+  2. Refund 77121: 45 days old (business) -> Claude explains, no retry.
+  3. Search for nobody@example.com: count 0 -> "no orders found", not "something broke".
+
+Remember for the exam
+  - Generic "Operation failed" errors stop the agent making good decisions.
+  - isRetryable true = the SAME call may work later (timeouts).
+    false = don't repeat it as sent (bad input, business rules, permissions).
+  - An empty result is a valid answer. Don't mark it as an error.
 
 Run
   python lesson12_structured_errors.py
