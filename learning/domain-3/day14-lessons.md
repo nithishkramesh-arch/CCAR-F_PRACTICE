@@ -37,7 +37,7 @@ flowchart TB
 ```
 
 - **User and project** files load when the session starts.
-- A **directory-level** file loads only once Claude reads or edits a file in that folder. That's why per-package files keep unrelated rules out of other sessions, and why `/memory` may not list a package's file until you've worked there.
+- A **directory-level** file loads only once Claude reads or edits a file in that folder. That's why per-package files keep unrelated rules out of other sessions, and why `/context all` won't show a package's file until it loads (watch for the `Loaded` line when it does).
 - **`@imports`** load together with the file that imports them. They organise a long file but don't save context; directory-level files and path-scoped rules (Lesson 18) do.
 
 **Preference, prohibition, or must-run? Choose the right mechanism:**

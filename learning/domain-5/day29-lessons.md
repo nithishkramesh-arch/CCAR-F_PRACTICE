@@ -76,6 +76,7 @@ def route(field_name, value, confidence, source_conflict, doc_type):
 
 ```python
 import random
+from collections import defaultdict
 
 def sample_for_audit(auto_accepted, per_segment=5):
     by_seg = defaultdict(list)

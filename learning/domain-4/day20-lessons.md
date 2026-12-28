@@ -47,6 +47,7 @@ REPORT only these categories:
 - Bugs: wrong results, crashes, unhandled None or empty input
 - Security: secrets in code, injection, unvalidated user input
 - Data loss: writes that can overwrite or delete data unexpectedly
+- Misleading docs: a comment or docstring that claims behaviour the code doesn't have
 
 DO NOT REPORT:
 - Style, formatting, naming style (camelCase vs snake_case, short names)

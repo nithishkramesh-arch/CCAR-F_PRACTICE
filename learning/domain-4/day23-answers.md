@@ -14,6 +14,6 @@ When the information lives in a document you didn't provide, retrying can't prod
 
 **Q3: C**
 
-Schemas stop syntax errors, not semantic ones. Comparing Claude's own sum with the stated total, plus an explicit conflict flag, catches the mismatch in code. A can't check arithmetic. B is unverified. D throws away the check.
+Schemas stop syntax errors, not semantic ones. Comparing Claude's own sum with the stated total, plus an explicit conflict flag, catches the mismatch in code (and check `calculated_total` against the real sum of the line items, as Lesson 25 shows). A can't check arithmetic. B is unverified. D throws away the check.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

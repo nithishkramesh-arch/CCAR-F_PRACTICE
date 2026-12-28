@@ -18,7 +18,7 @@ Expected output (wording and counts will vary)
   line 6  | Bugs     | high   | items can be None ...
   line 9  | Bugs     | medium | naive datetimes ignore time zones ...
   line 12 | Security | high   | SQL injection ...
-  line 15 | Bugs     | low    | comment/name say it sends email; it only logs ...
+  line 15 | Misleading docs | low | docstring says it sends an email; it only prints ...
 
 Cost: about a cent on Haiku 5.5.
 """
@@ -39,6 +39,7 @@ REPORT only these categories:
 - Bugs: wrong results, crashes, unhandled None or empty input
 - Security: secrets in code, injection, unvalidated user input
 - Data loss: writes that can overwrite or delete data unexpectedly
+- Misleading docs: a comment or docstring that claims behaviour the code doesn't have
 
 DO NOT REPORT:
 - Style, formatting, naming style (camelCase vs snake_case, short names)

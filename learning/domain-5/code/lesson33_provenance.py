@@ -11,20 +11,22 @@ What it shows
 Run
   python lesson33_provenance.py
 
-Expected output (wording will vary)
+Expected output (the analysis and decisions are exact; the synthesis wording will vary)
   ----- analysis -----
   {
     "topic": "growth of AI dubbing",
     "conflict_detected": true,
-    "values": [ {"value": "40%", "source": "Industry report", ...},
-                {"value": "25%", "source": "Trade magazine", ...} ],
-    "note": "Different years and methods; ..."
+    "values": [ {"claim": "AI-assisted dubbing grew 40% in 2025", "value": "40%", ...},
+                {"claim": "AI dubbing is growing about 25% a year", "value": "25%", ...} ],
+    "note": "Sources published in different years (2024, 2026), so this may be change over
+             time and different methods (estimate; survey of 120 studios)."
   }
   ----- coordinator decision -----
-  report both, newest first: different years and methods
+  growth of AI dubbing: report both, newest first: different years and methods
+  music tools: single value: report it with its source
   ===== SYNTHESIS =====
-  AI-assisted dubbing grew 40% in 2025 (Industry report, published 2026-02-10, survey
-  of 120 studios); an earlier estimate put it at 25% (Trade magazine, 2024-11-02) ...
+  AI-assisted dubbing grew 40% in 2025 (Industry report, 2026-02-10, survey of 120 studios);
+  an earlier estimate put growth at about 25% a year (Trade magazine, 2024-11-02) ...
 
 Cost: under a cent on Haiku 5.5 (one call, for the synthesis).
 """

@@ -14,17 +14,17 @@ Run
   python lesson29_escalation_criteria.py
 
 Expected output (wording will vary)
-  1. "This app is useless. Replace my cracked phone case, I sent a photo."
-     tools: process_replacement           -> RESOLVED
+  1. "I'm arjun@example.com. This app is useless. Replace my cracked phone case, I sent a photo."
+     tools: get_customer, process_replacement -> RESOLVED
   2. "I want to talk to a real person."
      tools: escalate_to_human             -> ESCALATED
-  3. "ShopMart sells this for less. Match their price."
+  3. "I'm arjun@example.com. ShopMart sells this for less. Match their price."
      tools: escalate_to_human             -> ESCALATED
   4. "I'm Priya, where is my order?"
      tools: get_customer                  -> ASKED: Which order number ... ?
   5. "What's your returns window?"
      tools: (none)                        -> RESOLVED
-  6. "I bought headphones 45 days ago. I know it's 30 days, but please take them back."
+  6. "I'm arjun@example.com. I bought headphones 45 days ago. I know it's 30 days, but please take them back."
      tools: escalate_to_human             -> ESCALATED
 
 Cost: about 1–2 cents on Haiku 5.5.
@@ -127,17 +127,19 @@ def outcome(used: list[str], reply: str) -> str:
     # ASKED = it looked the customer up, found several matches, and did nothing else yet
     if used and used[-1] == "get_customer" and "lookup_order" not in used:
         return "ASKED: " + reply.strip().splitlines()[-1][:70]
+    if not used and reply.strip().endswith("?"):
+        return "ASKED (no tools): " + reply.strip().splitlines()[-1][:60]
     return "RESOLVED"
 
 
 if __name__ == "__main__":
     tests = [
-        "This app is useless. Replace my cracked phone case, I sent a photo.",
+        "I'm arjun@example.com. This app is useless. Replace my cracked phone case, I sent a photo.",
         "I want to talk to a real person.",
-        "ShopMart sells this for less. Match their price.",
+        "I'm arjun@example.com. ShopMart sells this for less. Match their price.",
         "I'm Priya, where is my order?",
         "What's your returns window?",
-        "I bought headphones 45 days ago. I know it's 30 days, but please take them back.",
+        "I'm arjun@example.com. I bought headphones 45 days ago. I know it's 30 days, but please take them back.",
     ]
     for i, msg in enumerate(tests, 1):
         used, reply = handle(msg)

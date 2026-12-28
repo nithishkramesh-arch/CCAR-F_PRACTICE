@@ -49,7 +49,7 @@ In `notes/lesson33.md`, in your own words:
 - **C.** Ask the synthesis agent which source it trusts more, and use that one.
 - **D.** Report both values, each with its source, and mark the topic as contested.
 
-**Q2.** Final reports contain correct claims but no sources, although the search helpers found them. Where's the most likely fault?
+**Q2.** Final reports contain correct claims but no sources, although the search helpers' outputs include a URL and an excerpt for every finding. Where's the most likely fault?
 
 - **A.** Findings are passed as prose summaries, so the claim-source mappings are lost before synthesis.
 - **B.** The search helper isn't asked to return a source URL for each finding.

@@ -20,6 +20,6 @@ Credible conflicts are information; keep both with attribution, and say the topi
 
 **Q2: A**
 
-Attribution is lost when findings are compressed into prose without claim-source mappings. B: the helpers did find the sources. C would cause missing citations only if the sources reached the writer; here they were lost before synthesis. D isn't supported by anything in the scenario.
+Attribution is lost when findings are compressed into prose without claim-source mappings. B: the helpers' outputs already include a URL and excerpt for every finding. C would cause missing citations only if the sources reached the writer; here they were lost before synthesis. D isn't supported by anything in the scenario.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

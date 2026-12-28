@@ -110,12 +110,13 @@ def extract_with_retry(document: str, max_attempts: int = 3) -> Invoice | None:
 finding_schema = {
     "type": "object",
     "properties": {
+        "id": {"type": "string"},
         "file": {"type": "string"}, "line": {"type": "integer"},
         "issue": {"type": "string"},
         "detected_pattern": {"type": "string",
                              "description": "The construct that triggered this, e.g. unchecked_none_return"},
     },
-    "required": ["file", "line", "issue", "detected_pattern"],
+    "required": ["id", "file", "line", "issue", "detected_pattern"],
 }
 
 from collections import Counter
