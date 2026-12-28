@@ -122,6 +122,7 @@ strong_tools = [
 - Do-everything tools: split into purpose-specific tools with clear input/output contracts.
 - Keyword-heavy system-prompt lines can quietly override good descriptions. Review them.
 - First fix for misrouting is almost always **better descriptions**, not few-shot examples, routing layers, classifiers or merging tools.
+- **Split or consolidate?** Split a tool that does *different jobs with different outputs* (an `analyze_document` that extracts, summarises and verifies). Consolidate tools that do *related actions on the same resource* (`create_pr`, `review_pr`, `merge_pr` → one `pull_request` tool with an `action` parameter) when there are too many tools to choose from well.
 
 ### Next
 

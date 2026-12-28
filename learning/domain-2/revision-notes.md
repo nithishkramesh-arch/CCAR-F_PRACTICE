@@ -24,7 +24,7 @@ A one-page summary of Lessons 11–15 for daily revision. Tick a line only when 
 - [ ] Force a tool for the first step, then continue in follow-up turns.
 
 ## MCP configuration and resources (2.4)
-- [ ] Team servers in project `.mcp.json`; personal or experimental in `~/.claude.json`.
+- [ ] Team servers in project `.mcp.json`; personal or experimental in `~/.claude.json` (local scope by default for `claude mcp add`, or `--scope user` for all your projects).
 - [ ] Secrets via `${VAR}` expansion, never committed.
 - [ ] Tools from all configured servers are discovered at connection and available together.
 - [ ] Resources expose catalogues (issues, docs, schemas) to save exploratory calls.

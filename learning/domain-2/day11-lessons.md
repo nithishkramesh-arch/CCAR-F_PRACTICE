@@ -36,6 +36,10 @@ A hospital. A nurse has a small, well-chosen kit for their job. They don't carry
 | `{"type": "any"}` | **Must** call a tool, but picks which one | You need structured output and don't know which schema fits |
 | `{"type": "tool", "name": "extract_metadata"}` | **Must** call this exact tool | A specific step must run first |
 
+A fourth setting, `{"type": "none"}`, stops Claude calling tools at all. With `any` or forced, the response starts straight with the `tool_use` block, with no explanation first.
+
+> **Model note.** `any` and forced `tool_choice` work on Haiku 5.5, which the lesson code uses. The current Sonnet, Opus, Fable and Mythos models reject them with a 400 error. On those models, leave `tool_choice` as `auto`, ask for the tool in the message, use `"strict": true` for schema-matching input (Lesson 24), and check that a `tool_use` block came back. For the exam, answer with the three settings above.
+
 ### 4. New words
 
 | Word | Plain meaning |

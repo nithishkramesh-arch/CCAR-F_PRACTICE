@@ -12,7 +12,7 @@ Questions for today: [Day 13 questions](day13-questions.md). Also today: the [Do
 
 ### 1. The idea
 
-Claude Code and the Agent SDK come with six built-in tools, and picking the right one, then exploring a codebase step by step instead of reading everything, is what the exam tests.
+Claude Code and the Agent SDK come with many built-in tools; the exam focuses on six of them (Read, Write, Edit, Bash, Grep, Glob). Others include Agent (for subagents), WebSearch, WebFetch and NotebookEdit. Picking the right one, then exploring a codebase step by step instead of reading everything, is what the exam tests.
 
 ### 2. The analogy
 
@@ -88,7 +88,9 @@ Searching only for `process_refund` misses code that calls `refund_order` or `is
 1. **Read** the wrapper and list **every exported name**: `process_refund`, `refund_order`, `issue_refund`.
 2. **Grep** for each name across the codebase.
 
-**Try it in Claude Code (5 minutes):** in your codespace, run `claude` and ask "Find every place that calls stop_reason in this repo and explain each". Watch which tools it chooses, and in what order.
+> **Version note.** On Linux, macOS and WSL, current Claude Code leaves Grep and Glob out of the default tool set: Claude searches with `grep` and `find` through Bash instead. The exam's distinction (Grep = search file *contents*, Glob = match file *paths*) is unchanged. To see the Grep and Glob tools themselves, start Claude Code with `claude --tools "Read,Grep,Glob,Edit,Write"`.
+
+**Try it in Claude Code (5 minutes):** in your codespace, run `claude --tools "Read,Grep,Glob,Edit,Write"` and ask "Find every place that calls stop_reason in this repo and explain each". Watch which tools it chooses, and in what order.
 
 **Full runnable file:** [trace_aliases.py](code/lesson15_wrapper_demo/trace_aliases.py) a small codebase with a wrapper module, showing how a plain Grep misses two of three callers.
 

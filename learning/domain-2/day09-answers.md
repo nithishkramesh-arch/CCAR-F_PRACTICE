@@ -14,6 +14,6 @@ When descriptions are good but selection still follows a keyword, a keyword-sens
 
 **Q3: B**
 
-A do-everything tool has no clear contract. Splitting gives each job a defined input and output, so Claude picks the right one and you know what comes back. A keeps the ambiguity. C moves the guessing into a parameter. D is far too generic and loses all structure.
+A do-everything tool has no clear contract. Splitting gives each job a defined input and output, so Claude picks the right one and you know what comes back. A keeps the ambiguity. C, a `mode` parameter, can suit related actions on one resource, but here the three jobs have different inputs and outputs, so one tool can't have one clear contract. D is far too generic and loses all structure.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

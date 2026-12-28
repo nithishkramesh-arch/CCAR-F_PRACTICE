@@ -123,6 +123,8 @@ What travels over MCP:
 
 A common mistake is returning `{"isError": true, ...}` as the tool's normal JSON. Then it is just text inside a *successful* result, and the flag that MCP clients read stays `false`.
 
+**Validation errors:** `isRetryable: True` here means "retry *with corrected input*", and the message says what to fix. A retry with the same input will fail again.
+
 **Notice the business error** carries `isRetryable: False` **and** a customer-friendly sentence, so Claude neither wastes retries nor blurts out an internal message.
 
 **Subagents: recover locally, report the rest.** A search subagent that hits a timeout should retry it itself first. Only if it still can't succeed does it report to the coordinator, saying what failed, what it tried, and any partial results it did get. Lesson 30 goes deeper into this.

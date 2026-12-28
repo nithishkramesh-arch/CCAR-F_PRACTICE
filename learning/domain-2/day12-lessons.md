@@ -32,6 +32,16 @@ Where each MCP server goes:
 | Team's GitHub and Jira servers | Whole team | Project `.mcp.json`, committed to Git |
 | A server you're experimenting with | Only you | User `~/.claude.json` |
 
+The three scopes in full, with the command that creates each:
+
+| Scope | Command | Stored in | Applies to |
+| --- | --- | --- | --- |
+| **Local** (the default) | `claude mcp add <name> ...` | `~/.claude.json`, under this project | Only you, only this project |
+| **Project** | `claude mcp add --scope project <name> ...` | `.mcp.json` in the repo | Everyone who clones it (Claude Code asks each person to approve these servers) |
+| **User** | `claude mcp add --scope user <name> ...` | `~/.claude.json` | Only you, in every project |
+
+If the same server name is defined in more than one scope, local wins over project, and project over user.
+
 What happens at start-up:
 
 1. Claude Code reads **all** configured servers, project and user.

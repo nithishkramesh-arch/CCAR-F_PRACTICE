@@ -17,7 +17,8 @@ Expected output
   Full search finds callers in: ['admin_tools.py', 'checkout.py', 'support_desk.py']
   Missed by the naive search: ['admin_tools.py', 'support_desk.py']
 
-Try it in Claude Code: run `claude` in this folder and ask
+Try it in Claude Code: run `claude --tools "Read,Grep,Glob"` in this folder (on Linux, Grep
+and Glob aren't in the default tool set) and ask
   "Find every caller of process_refund, including through aliases".
 Watch it Read billing/__init__.py, then Grep for each name.
 """
