@@ -1,0 +1,130 @@
+"""
+Lesson 28 (full file): Keeping key facts safe in long conversations
+
+What it shows
+  1. TRIM tool output: the fake order system returns 40+ fields; only the 5 a return
+     needs go into the conversation. Less noise, less context used.
+  2. CASE FACTS: exact amounts, dates and IDs are copied into a separate dict that is
+     never summarised, and put FIRST in the system prompt on every call, so they are
+     never lost in the middle of a long conversation.
+  3. One entry per issue, so order A's facts don't blend with order B's.
+
+Run
+  python lesson28_case_facts.py
+
+Try
+  You: What's the status of order 77120 and 77121?
+  You: (chat about something else for a few turns)
+  You: Remind me, what was the total on 77121 and can I return it?
+
+Expected output (wording will vary)
+     lookup_order 77120: 43 fields from the system -> 5 kept
+     lookup_order 77121: 43 fields from the system -> 5 kept
+  Agent: Order 77120 is in transit (expected 2026-12-20). Order 77121 was delivered...
+  ...
+  [system prompt now starts with]
+  CASE FACTS (exact, authoritative):
+  { "order 77120": {...}, "order 77121": {...} }
+
+Cost: about a cent per message on Haiku 5.5.
+"""
+
+import json
+
+import anthropic
+
+client = anthropic.Anthropic()
+MODEL = "claude-haiku-5-5"
+SAFETY_CAP = 8
+
+tools = [{
+    "name": "lookup_order",
+    "description": "Looks up ONE order by its 5-digit number. Returns status, expected date, "
+                   "total and whether it can be returned.",
+    "input_schema": {"type": "object", "properties": {"order_id": {"type": "string"}},
+                     "required": ["order_id"]},
+}]
+
+
+def lookup_order(order_id: str) -> dict:
+    """Fake order system: returns far more than any one question needs."""
+    base = {
+        "77120": {"status": "in transit", "expected": "2026-12-20", "total": 40.00, "return_eligible": True},
+        "77121": {"status": "delivered", "expected": "2026-12-18", "total": 1249.50, "return_eligible": False},
+    }.get(order_id)
+    if base is None:
+        return {"error": "Order not found."}
+    noise = {f"internal_field_{i}": f"value {i}" for i in range(38)}   # warehouse codes, audit ids...
+    return {"order_id": order_id, **base, **noise}
+
+
+# ---- NEW IN THIS LESSON: trim, remember, and put the facts first ---------------------
+case_facts: dict = {}   # exact facts, never summarised
+
+RELEVANT_ORDER_FIELDS = ["order_id", "status", "expected", "total", "return_eligible"]
+
+
+def trim_order(raw: dict) -> dict:
+    """An order lookup returns 40+ fields; keep only what a return needs."""
+    return {k: raw[k] for k in RELEVANT_ORDER_FIELDS if k in raw}
+
+
+def remember(order: dict) -> None:
+    case_facts[f"order {order['order_id']}"] = order   # one entry per issue
+
+
+def build_system_prompt() -> str:
+    # The case facts go FIRST, so they're never lost in the middle
+    return (
+        "CASE FACTS (exact, authoritative):\n"
+        + json.dumps(case_facts, indent=2)
+        + "\n\nYou are a support agent. Use the case facts above for amounts, dates and IDs."
+    )
+# ---- END NEW ---------------------------------------------------------------------
+
+
+def handle_message(messages: list, user_text: str) -> str:
+    messages.append({"role": "user", "content": user_text})
+    for _ in range(SAFETY_CAP):
+        response = client.messages.create(model=MODEL, max_tokens=600,
+                                          system=build_system_prompt(),   # NEW: rebuilt every call
+                                          tools=tools, messages=messages)
+        messages.append({"role": "assistant", "content": response.content})
+        if response.stop_reason == "end_turn":
+            return "".join(b.text for b in response.content if b.type == "text")
+        if response.stop_reason == "tool_use":
+            results = []
+            for block in response.content:
+                if block.type == "tool_use":
+                    raw = lookup_order(**block.input)
+                    if "error" in raw:
+                        output = raw
+                    else:
+                        output = trim_order(raw)        # NEW: the trimmed version goes into the tool_result
+                        remember(output)                # NEW: and into the case facts
+                        print(f"   lookup_order {block.input['order_id']}: {len(raw)} fields "
+                              f"from the system -> {len(output)} kept")
+                    results.append({"type": "tool_result", "tool_use_id": block.id,
+                                    "content": json.dumps(output), "is_error": "error" in output})
+            messages.append({"role": "user", "content": results})
+            continue
+        raise RuntimeError(f"Unexpected stop_reason: {response.stop_reason}")
+    raise RuntimeError("Safety cap reached")
+
+
+def main() -> None:
+    messages: list = []
+    print("Support chat. Type 'facts' to see the system prompt, 'quit' to exit.")
+    while True:
+        user_text = input("\nYou: ").strip()
+        if user_text.lower() in {"quit", "exit"}:
+            break
+        if user_text.lower() == "facts":
+            print(build_system_prompt())
+            continue
+        if user_text:
+            print("Agent:", handle_message(messages, user_text))
+
+
+if __name__ == "__main__":
+    main()

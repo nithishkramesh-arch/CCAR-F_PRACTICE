@@ -1,0 +1,7 @@
+{
+  "job": "add-tests-billing",
+  "agents": {
+    "mapper":   {"status": "done",    "state_file": "state/mapper.json"},
+    "test_gen": {"status": "running", "state_file": "state/test_gen.json", "last_item": "refunds.py"}
+  }
+}

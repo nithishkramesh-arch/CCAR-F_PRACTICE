@@ -1,0 +1,130 @@
+"""
+Lesson 29 (full file): When to escalate, and what to do when it's unclear
+
+What it shows
+  Escalation criteria + few-shot examples in the system prompt, tested on five messages:
+    1. Upset but within policy          -> RESOLVE (process the replacement), don't escalate
+    2. Explicit request for a human     -> ESCALATE immediately, no investigation first
+    3. Policy is silent (price match)   -> ESCALATE
+    4. Two customers match "Priya"      -> ASK for the order number; never pick one yourself
+    5. A routine question               -> RESOLVE
+
+Run
+  python lesson29_escalation_criteria.py
+
+Expected output (wording will vary)
+  1. "This app is useless. Replace my cracked phone case, I sent a photo."
+     tools: process_replacement           -> RESOLVED
+  2. "I want to talk to a real person."
+     tools: escalate_to_human             -> ESCALATED
+  3. "ShopMart sells this for less. Match their price."
+     tools: escalate_to_human             -> ESCALATED
+  4. "I'm Priya, where is my order?"
+     tools: get_customer                  -> ASKED: Which order number ... ?
+  5. "What's your returns window?"
+     tools: (none)                        -> RESOLVED
+
+Cost: about 1–2 cents on Haiku 5.5.
+"""
+
+import json
+
+import anthropic
+
+client = anthropic.Anthropic()
+MODEL = "claude-haiku-5-5"
+SAFETY_CAP = 6
+
+# ---- NEW IN THIS LESSON: explicit criteria + examples -------------------------------
+SYSTEM = """Escalate to a human ONLY when:
+1. The customer explicitly asks for a human: escalate immediately, don't investigate first.
+2. Policy doesn't clearly cover the request (it's silent or ambiguous).
+3. You cannot make meaningful progress.
+Do NOT escalate just because the customer is upset, or because you feel unsure.
+
+Example: "Your app is useless. Just replace the cracked screen I sent a photo of."
+-> Resolve: a standard damage replacement with evidence is within policy.
+   Acknowledge the frustration, then process it.
+
+Example: "Get me a real person, now."
+-> Escalate immediately with a hand-off summary.
+
+Example: "Competitor X sells this cheaper. Match their price."
+-> Escalate: our policy covers price adjustments on our own site only and says
+   nothing about competitors' prices.
+
+If get_customer returns more than one match, ask for the order number or phone
+number. Never choose between matches yourself.
+
+POLICY: 30-day returns. Damaged items with photo evidence are replaced free.
+Price adjustments only if our own site lowers the price within 14 days.
+The customer is already signed in as customer C-10482 unless they say otherwise.
+"""
+# ---- END NEW ---------------------------------------------------------------------
+
+tools = [
+    {"name": "get_customer", "description": "Finds customers by name, email or phone. May return several matches.",
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "process_replacement", "description": "Sends a free replacement for a damaged item. Needs photo evidence.",
+     "input_schema": {"type": "object", "properties": {"item": {"type": "string"}}, "required": ["item"]}},
+    {"name": "escalate_to_human",
+     "description": "Hands the case to a human, who CANNOT see this conversation. Include the issue, "
+                    "what was done and why you are escalating.",
+     "input_schema": {"type": "object", "properties": {
+         "summary": {"type": "string"}, "reason_for_escalation": {"type": "string"}},
+         "required": ["summary", "reason_for_escalation"]}},
+]
+
+
+def run_tool(name: str, args: dict) -> dict:
+    if name == "get_customer":
+        if "priya" in args["query"].lower():
+            return {"matches": [{"customer_id": "C-10482", "name": "Priya R", "city": "Chennai"},
+                                {"customer_id": "C-20977", "name": "Priya S", "city": "Pune"}]}
+        return {"matches": [{"customer_id": "C-10482", "name": args["query"]}]}
+    if name == "process_replacement":
+        return {"replacement_order": "R-5530", "status": "shipping today"}
+    if name == "escalate_to_human":
+        return {"ticket_id": "T-7001", "status": "queued"}
+    return {"error": f"Unknown tool: {name}"}
+
+
+def handle(message: str) -> tuple[list[str], str]:
+    """Returns (tools Claude used, Claude's final reply)."""
+    messages, used = [{"role": "user", "content": message}], []
+    for _ in range(SAFETY_CAP):
+        r = client.messages.create(model=MODEL, max_tokens=600, system=SYSTEM, tools=tools, messages=messages)
+        messages.append({"role": "assistant", "content": r.content})
+        if r.stop_reason == "end_turn":
+            return used, "".join(b.text for b in r.content if b.type == "text")
+        if r.stop_reason != "tool_use":
+            raise RuntimeError(f"Unexpected stop_reason: {r.stop_reason}")
+        results = []
+        for b in r.content:
+            if b.type == "tool_use":
+                used.append(b.name)
+                results.append({"type": "tool_result", "tool_use_id": b.id,
+                                "content": json.dumps(run_tool(b.name, b.input))})
+        messages.append({"role": "user", "content": results})
+    raise RuntimeError("Safety cap reached")
+
+
+def outcome(used: list[str], reply: str) -> str:
+    if "escalate_to_human" in used:
+        return "ESCALATED"
+    if reply.strip().endswith("?"):
+        return "ASKED: " + reply.strip().splitlines()[-1][:70]
+    return "RESOLVED"
+
+
+if __name__ == "__main__":
+    tests = [
+        "This app is useless. Replace my cracked phone case, I sent a photo.",
+        "I want to talk to a real person.",
+        "ShopMart sells this for less. Match their price.",
+        "I'm Priya, where is my order?",
+        "What's your returns window?",
+    ]
+    for i, msg in enumerate(tests, 1):
+        used, reply = handle(msg)
+        print(f'{i}. "{msg}"\n   tools: {", ".join(used) or "(none)":30} -> {outcome(used, reply)}')

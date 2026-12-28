@@ -66,6 +66,8 @@ Coverage: Music, publishing: well supported (6 sources each).
 Film: LIMITED: web search timed out; based on 1 source. Treat as provisional.
 ```
 
+**Full runnable file:** [lesson30_error_propagation.py](code/lesson30_error_propagation.py) a helper that retries locally, then returns this exact partial-failure report, and a final report with coverage notes.
+
 ### 6. Exam tips
 
 - Structured error context (type, attempt, partial results, alternatives) enables smart coordinator recovery.
@@ -132,6 +134,8 @@ A crash-recovery manifest:
 ```
 
 On restart, the coordinator reads the manifest, skips finished agents and injects each unfinished agent's saved state into its prompt.
+
+**Full example folder:** [lesson31_context/](code/lesson31_context/) the scratchpad, the manifest, saved agent state, and a coordinator that builds restart prompts from them.
 
 ### 6. Exam tips
 

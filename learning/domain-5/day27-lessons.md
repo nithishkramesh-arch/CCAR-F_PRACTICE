@@ -71,6 +71,8 @@ number. Never choose between matches yourself.
 """
 ```
 
+**Full runnable file:** [lesson29_escalation_criteria.py](code/lesson29_escalation_criteria.py) tests the criteria on five messages: upset but within policy, a request for a human, a policy gap, two matching customers, and a routine question.
+
 ### 6. Exam tips
 
 - Valid triggers: explicit request for a human, policy exception or gap, no meaningful progress.

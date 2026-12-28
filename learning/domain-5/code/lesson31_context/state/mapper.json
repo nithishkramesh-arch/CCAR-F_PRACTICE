@@ -1,0 +1,2 @@
+{"modules": ["billing/refunds.py", "billing/limits.py", "billing/invoices.py"],
+ "entry_points": ["process_refund", "check_limit", "create_invoice"]}

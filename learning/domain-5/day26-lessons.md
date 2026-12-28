@@ -80,6 +80,8 @@ output = order            # the trimmed version goes into the tool_result
 
 **Aggregated inputs** (e.g. a synthesiser receiving 6 subagent reports): put a short key-findings summary at the very top, then each report under a clear header such as `## Report 3: pricing data (source, date)`.
 
+**Full runnable file:** [lesson28_case_facts.py](code/lesson28_case_facts.py) a support chat where a 43-field order lookup is trimmed to 5 fields and saved as case facts; type facts to see the system prompt.
+
 ### 6. Exam tips
 
 - Summaries lose numbers, percentages, dates and customer expectations. Keep a "case facts" block outside the summary.

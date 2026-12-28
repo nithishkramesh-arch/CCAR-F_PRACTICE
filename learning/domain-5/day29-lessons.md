@@ -68,6 +68,8 @@ def route(field_name, value, confidence, source_conflict):
     return "auto_accept"
 ```
 
+**Full runnable file:** [lesson32_confidence.py](code/lesson32_confidence.py) accuracy by segment on a labelled set, a threshold chosen from that data, and the routing function.
+
 ### 6. Exam tips
 
 - Aggregate accuracy can mask poor performance on specific document types or fields: segment before automating.
@@ -141,6 +143,8 @@ How a conflict appears in the analysis, before synthesis:
 ```
 
 The analysis helper **completes its work** with both values annotated. The **coordinator** decides how to reconcile them before synthesis.
+
+**Full runnable file:** [lesson33_provenance.py](code/lesson33_provenance.py) helpers' findings with provenance, an analysis step that flags the conflict, a coordinator decision, and a sourced synthesis.
 
 ### 6. Exam tips
 
