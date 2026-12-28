@@ -12,7 +12,7 @@ Questions for today: [Day 27 questions](day27-questions.md)
 
 ### 1. The idea
 
-Escalate to a human for three reasons only: the customer asks for one, the policy doesn't cover the request, or the agent can't make progress. Don't escalate because a customer sounds upset or because the agent "feels" unsure, and when a lookup finds several possible matches, ask for more details instead of guessing.
+Escalate to a human for three reasons only: the customer asks for one, the policy doesn't cover the request (a gap, or a request for an exception), or the agent can't make progress. Don't escalate because a customer sounds upset or because the agent "feels" unsure, and when a lookup finds several possible matches, ask for more details instead of guessing.
 
 ### 2. The analogy
 
@@ -30,6 +30,7 @@ A good bank clerk.
 | Customer **explicitly** asks for a human | Escalate **immediately**, without investigating first |
 | Customer is frustrated, but the issue is simple and within your ability | Acknowledge the frustration, **offer to resolve**; escalate if they ask again |
 | Policy is **ambiguous or silent** on this request | Escalate, even if the case looks simple |
+| Customer asks for an **exception** to a rule the policy covers | Escalate: exceptions are a human's decision |
 | No meaningful progress is possible | Escalate, with a hand-off summary (Lesson 7) |
 | A lookup returns **several** matching customers | Ask for another identifier; never pick one by guessing |
 | Customer sounds angry, but the issue is straightforward | **Not** a reason to escalate on its own |
@@ -51,7 +52,8 @@ Escalation criteria with few-shot examples in the system prompt:
 ```python
 SYSTEM = """Escalate to a human ONLY when:
 1. The customer explicitly asks for a human: escalate immediately, don't investigate first.
-2. Policy doesn't clearly cover the request (it's silent or ambiguous).
+2. Policy doesn't clearly cover the request (it's silent or ambiguous), or the customer
+   asks for an EXCEPTION to a rule the policy does cover (e.g. a return on day 45 of 30).
 3. You cannot make meaningful progress.
 Do NOT escalate just because the customer is upset, or because you feel unsure.
 
@@ -63,8 +65,12 @@ Example: "Get me a real person, now."
 -> Escalate immediately with a hand-off summary.
 
 Example: "Competitor X sells this cheaper. Match their price."
--> Escalate: our policy covers price adjustments on our own site only and says
-   nothing about competitors' prices.
+-> Escalate: our policy covers price drops on our own site and says nothing about
+   competitors' prices.
+
+Example: "I know it's been 45 days, but please take this back."
+-> Escalate: this is a request for an exception to the 30-day rule. Don't refuse it
+   yourself and don't grant it yourself.
 
 If get_customer returns more than one match, ask for the order number or phone
 number. Never choose between matches yourself.

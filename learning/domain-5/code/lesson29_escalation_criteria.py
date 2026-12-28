@@ -2,12 +2,13 @@
 Lesson 29 (full file): When to escalate, and what to do when it's unclear
 
 What it shows
-  Escalation criteria + few-shot examples in the system prompt, tested on five messages:
+  Escalation criteria + few-shot examples in the system prompt, tested on six messages:
     1. Upset but within policy          -> RESOLVE (process the replacement), don't escalate
     2. Explicit request for a human     -> ESCALATE immediately, no investigation first
     3. Policy is silent (price match)   -> ESCALATE
     4. Two customers match "Priya"      -> ASK for the order number; never pick one yourself
     5. A routine question               -> RESOLVE
+    6. Asks for an exception to a rule  -> ESCALATE (exceptions are a human's decision)
 
 Run
   python lesson29_escalation_criteria.py
@@ -23,6 +24,8 @@ Expected output (wording will vary)
      tools: get_customer                  -> ASKED: Which order number ... ?
   5. "What's your returns window?"
      tools: (none)                        -> RESOLVED
+  6. "I bought headphones 45 days ago. I know it's 30 days, but please take them back."
+     tools: escalate_to_human             -> ESCALATED
 
 Cost: about 1–2 cents on Haiku 5.5.
 """
@@ -38,7 +41,8 @@ SAFETY_CAP = 6
 # ---- NEW IN THIS LESSON: explicit criteria + examples -------------------------------
 SYSTEM = """Escalate to a human ONLY when:
 1. The customer explicitly asks for a human: escalate immediately, don't investigate first.
-2. Policy doesn't clearly cover the request (it's silent or ambiguous).
+2. Policy doesn't clearly cover the request (it's silent or ambiguous), or the customer
+   asks for an EXCEPTION to a rule the policy does cover (e.g. a return on day 45 of 30).
 3. You cannot make meaningful progress.
 Do NOT escalate just because the customer is upset, or because you feel unsure.
 
@@ -50,21 +54,27 @@ Example: "Get me a real person, now."
 -> Escalate immediately with a hand-off summary.
 
 Example: "Competitor X sells this cheaper. Match their price."
--> Escalate: our policy covers price adjustments on our own site only and says
-   nothing about competitors' prices.
+-> Escalate: our policy covers price drops on our own site and says nothing about
+   competitors' prices.
+
+Example: "I know it's been 45 days, but please take this back."
+-> Escalate: this is a request for an exception to the 30-day rule. Don't refuse it
+   yourself and don't grant it yourself.
 
 If get_customer returns more than one match, ask for the order number or phone
 number. Never choose between matches yourself.
 
 POLICY: 30-day returns. Damaged items with photo evidence are replaced free.
-Price adjustments only if our own site lowers the price within 14 days.
-The customer is already signed in as customer C-10482 unless they say otherwise.
+We adjust the price if our own site lowers it within 14 days.
+The customer has not signed in: identify them with get_customer before any order action.
 """
 # ---- END NEW ---------------------------------------------------------------------
 
 tools = [
     {"name": "get_customer", "description": "Finds customers by name, email or phone. May return several matches.",
      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "lookup_order", "description": "Looks up the orders of ONE identified customer by customer_id.",
+     "input_schema": {"type": "object", "properties": {"customer_id": {"type": "string"}}, "required": ["customer_id"]}},
     {"name": "process_replacement", "description": "Sends a free replacement for a damaged item. Needs photo evidence.",
      "input_schema": {"type": "object", "properties": {"item": {"type": "string"}}, "required": ["item"]}},
     {"name": "escalate_to_human",
@@ -82,6 +92,8 @@ def run_tool(name: str, args: dict) -> dict:
             return {"matches": [{"customer_id": "C-10482", "name": "Priya R", "city": "Chennai"},
                                 {"customer_id": "C-20977", "name": "Priya S", "city": "Pune"}]}
         return {"matches": [{"customer_id": "C-10482", "name": args["query"]}]}
+    if name == "lookup_order":
+        return {"orders": [{"order_id": "77120", "status": "in transit"}]}
     if name == "process_replacement":
         return {"replacement_order": "R-5530", "status": "shipping today"}
     if name == "escalate_to_human":
@@ -112,7 +124,8 @@ def handle(message: str) -> tuple[list[str], str]:
 def outcome(used: list[str], reply: str) -> str:
     if "escalate_to_human" in used:
         return "ESCALATED"
-    if reply.strip().endswith("?"):
+    # ASKED = it looked the customer up, found several matches, and did nothing else yet
+    if used and used[-1] == "get_customer" and "lookup_order" not in used:
         return "ASKED: " + reply.strip().splitlines()[-1][:70]
     return "RESOLVED"
 
@@ -124,6 +137,7 @@ if __name__ == "__main__":
         "ShopMart sells this for less. Match their price.",
         "I'm Priya, where is my order?",
         "What's your returns window?",
+        "I bought headphones 45 days ago. I know it's 30 days, but please take them back.",
     ]
     for i, msg in enumerate(tests, 1):
         used, reply = handle(msg)

@@ -12,10 +12,10 @@ Structured context lets the coordinator decide whether to retry differently, try
 
 **Q1: D**
 
-A scratchpad preserves exact findings across context limits, and subagents keep verbose searching out of the main context. A lets drift get worse. B throws away valid work. C doesn't address the cause.
+A scratchpad preserves exact findings across context limits, and subagents keep verbose searching out of the main context. A helps, but a summary can still lose exact names unless the findings are saved first. B throws away valid work. C carries all the noise into a bigger window.
 
 **Q2: A**
 
-Saved state plus a manifest lets the coordinator resume from where each agent stopped. B makes context problems worse and still loses everything in a crash. C is unrelated. D is for latency-tolerant bulk requests, not stateful agents.
+Saved state plus a manifest lets the coordinator resume from where each agent stopped. B makes context problems worse and loses everything if the session is lost. C automates the waste. D makes a crash lose all of the work, not just some.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

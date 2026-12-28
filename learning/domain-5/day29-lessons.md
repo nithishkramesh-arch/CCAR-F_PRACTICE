@@ -62,13 +62,31 @@ Routing with a calibrated threshold:
 ```python
 THRESHOLD = 0.85   # chosen from the labelled validation set, not guessed
 
-def route(field_name, value, confidence, source_conflict):
-    if confidence < THRESHOLD or source_conflict:
+NEEDS_HUMAN = {("handwritten", "total")}   # segments whose auto-accepted accuracy failed the check
+
+def route(field_name, value, confidence, source_conflict, doc_type):
+    if confidence < THRESHOLD or source_conflict or (doc_type, field_name) in NEEDS_HUMAN:
         return "human_review"
     return "auto_accept"
 ```
 
-**Full runnable file:** [lesson32_confidence.py](code/lesson32_confidence.py) accuracy by segment on a labelled set, a threshold chosen from that data, and the routing function.
+**Check the threshold per segment, too.** A threshold chosen on all the data can still let a weak segment through, for example handwritten documents where Claude is confidently wrong. After choosing it, measure the accuracy of auto-accepted results in each segment, and keep human review for any segment below target.
+
+**Keep sampling what you automated** with a stratified random sample: the same number of auto-accepted results from every document type and field, so small segments are checked as well as big ones:
+
+```python
+import random
+
+def sample_for_audit(auto_accepted, per_segment=5):
+    by_seg = defaultdict(list)
+    for r in auto_accepted:
+        by_seg[(r["doc_type"], r["field"])].append(r)
+    return [r for rows in by_seg.values() for r in random.sample(rows, min(per_segment, len(rows)))]
+```
+
+Humans review the sample; the error rate they find tells you whether the threshold still holds and shows new kinds of mistakes early.
+
+**Full runnable file:** [lesson32_confidence.py](code/lesson32_confidence.py) accuracy by segment on a labelled set, a threshold chosen from that data and checked per segment, the routing function, and a stratified audit sample.
 
 ### 6. Exam tips
 

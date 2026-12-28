@@ -66,10 +66,17 @@ def analyse(helper_results: list[dict]) -> list[dict]:
     for topic, findings in by_topic.items():
         values = {f["value"] for f in findings}
         entry = {"topic": topic, "conflict_detected": len(values) > 1,
-                 "values": [{k: f[k] for k in ("value", "source", "published", "method", "url")}
+                 "values": [{k: f[k] for k in ("claim", "value", "excerpt", "source", "published", "method", "url")}
                             for f in sorted(findings, key=lambda f: f["published"], reverse=True)]}
         if entry["conflict_detected"]:
-            entry["note"] = "Different years and methods; may reflect growth over time, not a contradiction."
+            years = sorted({f["published"][:4] for f in findings})
+            methods = sorted({f["method"] for f in findings})
+            parts = []
+            if len(years) > 1:
+                parts.append(f"published in different years ({', '.join(years)}), so this may be change over time")
+            if len(methods) > 1:
+                parts.append(f"different methods ({'; '.join(methods)})")
+            entry["note"] = "Sources " + " and ".join(parts) + "." if parts else "Same year and method: needs a human check."
         analysis.append(entry)
     return analysis
 

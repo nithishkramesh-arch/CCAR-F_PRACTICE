@@ -8,6 +8,9 @@ What it shows
      never summarised, and put FIRST in the system prompt on every call, so they are
      never lost in the middle of a long conversation.
   3. One entry per issue, so order A's facts don't blend with order B's.
+  4. A SLIDING WINDOW keeps only the last 2 customer turns of history. The old tool results
+     (with the exact totals) drop out, and the answer stays exact only because of the
+     case-facts block. Try removing build_system_prompt()'s facts to see the difference.
 
 Run
   python lesson28_case_facts.py
@@ -83,8 +86,26 @@ def build_system_prompt() -> str:
 # ---- END NEW ---------------------------------------------------------------------
 
 
+# ---- NEW IN THIS LESSON: a sliding window over the conversation ----------------------
+KEEP_TURNS = 2   # keep only the last 2 customer turns (tiny, so you can see it working)
+
+
+def apply_window(messages: list) -> list:
+    """Drop the oldest turns, but only at the start of a customer turn (a plain-text user
+    message), so a tool_use is never separated from its tool_result. The exact facts
+    survive anyway, because they live in case_facts, not in the history."""
+    starts = [i for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], str)]
+    if len(starts) <= KEEP_TURNS:
+        return messages
+    cut = starts[-KEEP_TURNS]
+    print(f"   [window] dropping {cut} old messages; case facts keep the exact numbers")
+    return messages[cut:]
+# ---- END NEW ---------------------------------------------------------------------
+
+
 def handle_message(messages: list, user_text: str) -> str:
     messages.append({"role": "user", "content": user_text})
+    messages[:] = apply_window(messages)
     for _ in range(SAFETY_CAP):
         response = client.messages.create(model=MODEL, max_tokens=600,
                                           system=build_system_prompt(),   # NEW: rebuilt every call

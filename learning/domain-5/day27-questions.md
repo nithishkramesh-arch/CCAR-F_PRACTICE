@@ -28,13 +28,13 @@ For each one, pick an answer **and** write one line on why each other option is 
 **Q2.** A customer opens with: "I don't want a bot. Put me through to a person." What should the agent do?
 
 - **A.** Escalate immediately.
-- **B.** Investigate the issue first, then decide.
-- **C.** Explain that the bot can probably help, and keep going.
-- **D.** Ask the customer to describe the issue in detail first.
+- **B.** Look up the account first, so the human receives a fully diagnosed case.
+- **C.** Offer one attempt to resolve it, and escalate if the customer declines again.
+- **D.** Escalate only after collecting the order number, which the human will need.
 
 **Q3.** `get_customer("Priya")` returns three customers. What should the agent do?
 
 - **A.** Pick the one with the most recent order.
 - **B.** Ask the customer for another identifier, such as an email or order number.
-- **C.** Escalate immediately.
-- **D.** Process the request for all three.
+- **C.** Escalate, because identity mistakes are too risky for the agent to resolve.
+- **D.** Pick the account whose city matches the customer's IP address.

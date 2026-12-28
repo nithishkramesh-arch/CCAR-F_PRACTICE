@@ -10,10 +10,10 @@ The decision boundaries are unclear; explicit criteria with examples fix the roo
 
 **Q2: A**
 
-An explicit request for a human is honoured straight away. B, C and D all delay or override what the customer clearly asked for.
+An explicit request for a human is honoured straight away. B, C and D all delay what the customer clearly asked for: the human can collect details, and the agent can pass on whatever it already knows.
 
 **Q3: B**
 
-Multiple matches need disambiguation, not a guess. A could act on the wrong account. C escalates something easily resolved with one question. D risks actions on two wrong accounts.
+Multiple matches need disambiguation, not a guess. A could act on the wrong account. C escalates something easily resolved with one question. D is a guess based on unreliable data.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

@@ -37,14 +37,14 @@ In `notes/lesson31.md`, in your own words:
 
 **Q1.** Two hours into exploring a large codebase, Claude Code starts giving inconsistent answers and refers to "typical patterns" rather than the specific classes it found earlier. What helps most?
 
-- **A.** Keep going; it will recover.
-- **B.** Restart from scratch with no notes.
-- **C.** Ask Claude to try harder.
+- **A.** Run `/compact` and carry on, relying on the compacted summary to keep the key findings.
+- **B.** Start a fresh session and ask Claude to rediscover the key classes quickly from scratch.
+- **C.** Switch to a model with a larger context window and replay the session into it.
 - **D.** Have Claude keep a scratchpad file of key findings and refer back to it, and delegate further searches to subagents.
 
 **Q2.** A four-agent job crashes halfway, and everything must be redone from the start. What design prevents this next time?
 
 - **A.** Each agent exports its state to a known location, and the coordinator loads a manifest on resume.
-- **B.** Run all four agents in one conversation.
-- **C.** Increase the safety cap.
-- **D.** Use the Batches API.
+- **B.** Run all four agents in one long session, so its history records the progress.
+- **C.** Wrap the job in a retry loop that restarts it automatically after any crash.
+- **D.** Write every agent's output only at the very end, so no half-finished work remains.

@@ -6,7 +6,7 @@ Day 30 (Mon Feb 1). Build it in your `exercise-4-research` folder. It brings tog
 
 ## Steps
 
-1. **Coordinator and helpers (Lessons 4–5).** Using the Agent SDK, build a coordinator with `"Task"` in its allowed tools and at least two helpers (web search, document analysis), each with only its own tools. Pass findings to each helper **in its prompt**; nothing is inherited.
+1. **Coordinator and helpers (Lessons 4–5).** Using the Agent SDK, build a coordinator with the subagent tool in its allowed tools (`"Task"` in the exam guide; it appears as `"Agent"` in the current SDK, so pre-approve both) and at least two helpers (web search, document analysis), each with only its own tools. Pass findings to each helper **in its prompt**: helpers don't inherit the coordinator's conversation or system prompt.
 2. **Parallel helpers (Lesson 5).** Make the coordinator start independent helpers in **one** response. Time a run in parallel and one forced to run one after another; note the difference.
 3. **Structured findings (Lesson 33).** Every helper returns JSON findings: claim, excerpt, source, date, method. Check the synthesis keeps every source.
 4. **Simulated failure (Lessons 12 and 30).** Make the search helper fail on purpose (raise a timeout for one subtopic). It should retry once, then return structured error context: failure type, query tried, partial results, alternatives. The final report must mark that subtopic's coverage gap.
