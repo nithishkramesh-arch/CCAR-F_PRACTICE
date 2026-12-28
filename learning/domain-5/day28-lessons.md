@@ -107,7 +107,7 @@ Exploring a huge old house to make a floor plan. Halfway through, you start mixi
 | **Scratchpad file** | A file where the agent records key findings to re-read later |
 | **Manifest** | A file listing each agent's saved state and where it is |
 | **Crash recovery** | Resuming work from saved state after a failure |
-| **`/compact`** | Claude Code command that condenses the conversation to free context |
+| **`/compact`** | Claude Code command that **summarises** the conversation to free context. Because it summarises, exact details can be lost: save key findings to the scratchpad first, or tell it what to keep (`/compact keep the class names and open questions`) |
 
 ### 5. Tiny code
 

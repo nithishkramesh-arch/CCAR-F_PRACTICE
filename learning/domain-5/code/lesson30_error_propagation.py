@@ -16,11 +16,14 @@ Run
   python lesson30_error_propagation.py
 
 Expected output (wording will vary)
-  helper music       : ok (3 findings)
-  helper publishing  : ok (3 findings)
-  helper film        : timeout, retry 1 ... timeout, retry 2 ... -> partial_failure (1 partial result)
+  helper music      : ok (3 findings)
+  helper publishing : ok (3 findings)
+  helper film       : timeout, retry 1 ...
+  helper film       : timeout, retry 2 ...
+  helper film       : -> partial_failure (1 partial result)
   {
     "status": "partial_failure",
+    "area": "film",
     "failure_type": "timeout",
     ...
   }

@@ -10,7 +10,7 @@ The overall number can hide weak segments; check by type and field, and keep sam
 
 **Q2: C**
 
-Limited review time should go where errors are most likely: low calibrated confidence and conflicting sources. A spreads effort evenly, including over easy cases. B is a guess about risk, not a measure of it. D uses uncalibrated self-ratings.
+Limited review time should go where errors are most likely: low calibrated confidence and conflicting sources. A spreads effort evenly, including over easy cases. (A small stratified random sample of high-confidence outputs is still kept to measure error rates, but that isn't where most reviewer time goes.) B is a guess about risk, not a measure of it. D uses uncalibrated self-ratings.
 
 ## Lesson 33 answers
 
