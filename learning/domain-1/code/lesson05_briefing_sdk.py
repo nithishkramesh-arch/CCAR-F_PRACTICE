@@ -12,7 +12,7 @@ What it shows
     findings and sources INTO each brief.
   - Structured findings (claim, source, date) keep provenance through the hand-off.
 
-Run (needs Claude Code installed and logged in, plus: pip install claude-agent-sdk)
+Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson05_briefing_sdk.py
 
 Expected output (wording will vary)

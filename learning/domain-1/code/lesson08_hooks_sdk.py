@@ -11,7 +11,7 @@ What it shows
   Part B (lesson08_normalise_loop.py) shows the other half of the lesson: cleaning up
   tool RESULTS before Claude sees them, in a hand-built Messages API loop.
 
-Run (needs Claude Code installed and logged in, plus: pip install claude-agent-sdk)
+Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson08_hooks_sdk.py
 
 Expected output (wording will vary)

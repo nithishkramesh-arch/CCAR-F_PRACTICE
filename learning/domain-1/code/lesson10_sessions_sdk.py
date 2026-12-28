@@ -14,7 +14,7 @@ What it shows
     claude --resume refund-flow-investigation     # continue a named session
     claude --continue                             # continue the most recent one
 
-Run (needs Claude Code installed and logged in, plus: pip install claude-agent-sdk)
+Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANTHROPIC_API_KEY)
   python lesson10_sessions_sdk.py
 
 Expected output (wording will vary; IDs are random)
