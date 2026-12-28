@@ -31,7 +31,7 @@ Hiring a contractor through an agency. The agency’s **catalogue** lists each t
 | --- | --- |
 | **Agent SDK** | Anthropic’s Python library for building agents. It runs the loop from Lessons 1–3 for you |
 | **Task tool** | The built-in tool a coordinator calls to start a helper |
-| **allowedTools** | The list of tools an agent may use. A coordinator’s list must include `"Task"`, or it can’t start helpers |
+| **allowedTools** | In the exam guide: the tools an agent may use, and a coordinator's list must include `"Task"` to start helpers. In the current SDK it is a **pre-approval** list (these run without asking); `tools` and `disallowed_tools` control which tools exist |
 | **AgentDefinition** | A helper’s catalogue entry: `description` (when to use it), `prompt` (its job description), `tools` (what it may use) |
 | **Brief / work order** | The prompt the coordinator writes when it starts a helper |
 | **Parallel spawning** | Several Task calls in **one** coordinator reply, so the helpers run at the same time |
@@ -52,7 +52,7 @@ options = ClaudeAgentOptions(
         "of the topic. Quality bar: each point names its source. Start independent "
         "helpers together in one reply."
     ),
-    allowed_tools=["Task"],  # without "Task", the coordinator can't start helpers
+    allowed_tools=["Task", "WebSearch", "WebFetch"],  # pre-approved, so the run isn't blocked
     agents={
         # The catalogue: the coordinator reads each description to choose
         "researcher": AgentDefinition(
@@ -81,7 +81,10 @@ asyncio.run(main())
 
 **What to look for:** run it and watch the coordinator start several `researcher` helpers in the same turn, then pass their findings into the `writer`’s brief. You wrote no loop and no split; the SDK runs the loop and Claude decides the split.
 
-The exam guide calls the spawning tool `Task`, so use that name in the exam. Newer SDK versions may name it differently; if no helper starts, check the [Agent SDK docs](https://docs.claude.com/en/docs/agent-sdk/overview) for the current name.
+> **Exam wording vs the current SDK.** The exam guide calls the spawning tool `Task` and says it must be in `allowedTools`: use that in the exam. In the current Agent SDK:
+> - The tool appears as `Agent` in `tool_use` blocks (`Task` in the startup tool list), so match both names if you detect subagent calls in code.
+> - `allowed_tools` **pre-approves** tools; it doesn't make them exist. Tools not listed still exist but go through the permission check, and in a script with nobody to ask, calls that need approval are **denied**. That's why the helpers' `WebSearch` and `WebFetch` are pre-approved above. To remove tools, use `tools` or `disallowed_tools`.
+> - An `AgentDefinition` with no `tools` field inherits all available tools; list them to restrict a helper.
 
 **A good brief for the writer looks like this:** content and metadata kept in separate fields, so no source gets lost.
 
@@ -101,7 +104,7 @@ The exam guide calls the spawning tool `Task`, so use that name in the exam. New
 
 **The rules the exam checks:**
 
-- `allowedTools` must include `"Task"` for a coordinator to start helpers.
+- `allowedTools` must include `"Task"` for a coordinator to start helpers (the guide's wording; see the box in section 5 for the current SDK).
 - Helpers inherit **nothing**: not the coordinator’s history, not each other’s results, not their own earlier runs.
 - Pass **complete** findings, as structured data with metadata (source, date, page) kept separate from content.
 - **Parallel** = several Task calls in **one** reply. Spread across several turns, they run one after another.

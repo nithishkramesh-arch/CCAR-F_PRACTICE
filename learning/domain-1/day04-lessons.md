@@ -145,11 +145,12 @@ When one message holds several problems, split them, investigate each, and answe
 
 ### 5. Tiny code
 
-The neat trick: make the **tool’s schema** demand the summary. Claude can’t call `escalate_to_human` without filling in every required field. Add this tool to your Lesson 6 tools list. Save as `exercise-1-support-agent/lesson7.py`.
+The neat trick: make the **tool’s schema** demand the summary. Required fields strongly guide Claude to fill in every part of the hand-off; add `"strict": True` to the tool (Lesson 24) to make the API enforce them. Add this tool to your Lesson 6 tools list. Save as `exercise-1-support-agent/lesson7.py`.
 
 ```python
 escalate_tool = {
     "name": "escalate_to_human",
+    "strict": True,   # the API enforces the required fields (Lesson 24)
     "description": (
         "Hands the case to a human agent. The human CANNOT see this conversation, "
         "so the summary must contain everything they need to act immediately."
@@ -171,6 +172,7 @@ escalate_tool = {
         },
         "required": ["customer_id", "issues", "actions_taken",
                      "recommended_action", "reason_for_escalation"],
+        "additionalProperties": False,   # strict schemas list every allowed field
     },
 }
 ```

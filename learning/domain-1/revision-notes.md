@@ -109,7 +109,7 @@ In a hub-and-spoke system, every message between subagents goes through the coor
 
 ## 1.3 Spawning subagents and passing context
 
-A coordinator spawns subagents through the `Task` tool, so `"Task"` must be in its `allowedTools`, and every fact a subagent needs must be written into its prompt.
+A coordinator spawns subagents through the `Task` tool, so `"Task"` must be in its `allowedTools` (the exam's wording; in the current SDK the tool shows as `Agent`, and `allowed_tools` pre-approves rather than restricts), and every fact a subagent needs must be written into its prompt.
 
 **Analogy.** Hiring a contractor for one job. They arrive knowing nothing about your house. Whatever you don’t write on the work order, they won’t know.
 
@@ -124,7 +124,7 @@ options = ClaudeAgentOptions(
         "You coordinate research. Goal: a cited report covering every major "
         "area of the topic. Quality bar: each claim has a source and a date."
     ),
-    allowed_tools=["Task"],  # without this, no subagent can be spawned
+    allowed_tools=["Task", "WebSearch", "WebFetch"],  # guide: "Task" must be here; SDK: pre-approves these
     agents={
         "web-searcher": AgentDefinition(
             description="Finds web sources for ONE assigned subtopic.",
@@ -365,7 +365,8 @@ from claude_agent_sdk import ClaudeAgentOptions
 branch_a = ClaudeAgentOptions(resume=baseline_session_id, fork_session=True)
 branch_b = ClaudeAgentOptions(resume=baseline_session_id, fork_session=True)
 # Branch A explores integration tests, branch B unit tests.
-# Neither branch changes the baseline or the other branch.
+# Neither branch changes the baseline's or the other's conversation.
+# Files on disk are shared: use separate worktrees if both branches edit files.
 ```
 
 **Choosing:**

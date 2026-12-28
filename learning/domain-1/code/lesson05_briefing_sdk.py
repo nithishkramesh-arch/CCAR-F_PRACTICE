@@ -13,8 +13,10 @@ The analogy
 The file in 4 parts
   1. system_prompt: the coordinator's GOAL and QUALITY BAR ("cover every area",
      "every point names its source"), not step-by-step instructions.
-  2. allowed_tools=["Task"]: "Task" is the tool that starts a helper. Without it,
-     the coordinator has no way to hire anyone.
+  2. allowed_tools: the exam guide says "Task" (the tool that starts a helper) must be
+     listed. In the current SDK the list PRE-APPROVES tools so they run without a
+     permission prompt; the helper tool now shows up as "Agent". The helpers' WebSearch
+     and WebFetch are pre-approved too, because in a script nobody can approve them.
   3. agents={...}: the catalogue. Each AgentDefinition has:
        description -> read by the COORDINATOR to choose who to hire
        prompt      -> read by the HELPER: how to do its job
@@ -33,7 +35,7 @@ What happens when it runs
   not a guarantee.
 
 Remember for the exam
-  - The coordinator needs "Task" in allowed_tools.
+  - The coordinator needs "Task" in allowed_tools (exam wording; the SDK pre-approves with it).
   - description = how the coordinator CHOOSES; prompt = how the helper WORKS.
   - Give each helper only the tools its job needs.
 
@@ -74,7 +76,10 @@ options = ClaudeAgentOptions(
         "Each helper starts with an empty memory: write the exact area to cover in its brief. "
         "Then give ALL findings, with their sources, to the 'writer' helper in its brief."
     ),
-    allowed_tools=["Task"],  # without "Task", the coordinator can't start helpers
+    # Exam wording: "Task" must be allowed for helpers to start. Current SDK: allowed_tools
+    # PRE-APPROVES tools (no permission prompt). In a script nobody can approve prompts, so
+    # the helpers' WebSearch/WebFetch must be pre-approved too, or their calls are denied.
+    allowed_tools=["Task", "Agent", "WebSearch", "WebFetch"],
     agents={
         # The catalogue: the coordinator reads each DESCRIPTION to choose a helper
         "researcher": AgentDefinition(
@@ -114,7 +119,7 @@ async def main() -> None:
         # Show which tools the coordinator calls (Task = starting a helper)
         if isinstance(message, AssistantMessage):
             for block in message.content:
-                if isinstance(block, ToolUseBlock):
+                if isinstance(block, ToolUseBlock):   # helper starts show as "Agent" (older: "Task")
                     print(f"[tool] {block.name} {str(block.input)[:100]}")
         # The coordinator's final answer
         if isinstance(message, ResultMessage):

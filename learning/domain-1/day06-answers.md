@@ -22,6 +22,6 @@ Most of the context is still valid, so targeted re-analysis is fastest and corre
 
 **Q2: A**
 
-Forks share the same analysis but don’t affect each other. B lets the first attempt bias the second. C throws away the analysis both approaches need. D compares ideas, not real attempts.
+Forks share the same analysis, and neither fork's conversation affects the other. (Their file edits would still be shared, so for real refactoring attempts give each fork its own worktree.) B lets the first attempt bias the second. C throws away the analysis both approaches need. D compares ideas, not real attempts.
 
 *Check yourself questions have no single answer key: send your answers in the chat for feedback.*

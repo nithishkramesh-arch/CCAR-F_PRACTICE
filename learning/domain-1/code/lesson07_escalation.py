@@ -14,7 +14,8 @@ The file is Lesson 6 plus 3 new things
      This stops Claude answering problem 1 and forgetting problems 2 and 3.
   2. escalate_tool: the handover form. Its input_schema marks customer_id, issues,
      actions_taken, recommended_action and reason_for_escalation as REQUIRED, so
-     Claude cannot hand over a half-empty form.
+     Claude is strongly guided to fill the whole form, and "strict": True makes the API
+     enforce it.
   3. A refund limit IN CODE: process_refund refuses anything over $500 and says
      "call escalate_to_human". The rule lives in the function, so no prompt
      wording can get around it.
@@ -30,7 +31,7 @@ What happens when it runs (one message, three problems)
 
 Remember for the exam
   A hand-off summary must stand on its own: the human can't see the conversation.
-  Required schema fields are how you make sure it's complete.
+  Required schema fields, enforced with "strict": True, are how you make sure it's complete.
 
 Run
   python lesson07_escalation.py
@@ -71,6 +72,7 @@ SYSTEM = (
 
 escalate_tool = {
     "name": "escalate_to_human",
+    "strict": True,   # NEW: the API enforces the required fields
     "description": (
         "Hands the case to a human agent. The human CANNOT see this conversation, "
         "so the summary must contain everything they need to act immediately."
@@ -92,6 +94,7 @@ escalate_tool = {
         },
         "required": ["customer_id", "issues", "actions_taken",
                      "recommended_action", "reason_for_escalation"],
+        "additionalProperties": False,   # strict schemas list every allowed field
     },
 }
 # ---- END NEW ---------------------------------------------------------------------

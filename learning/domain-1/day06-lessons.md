@@ -109,7 +109,7 @@ A saved video game.
 
 - **Resume:** nothing changed since you saved, so load the save and carry on.
 - **Resume and tell it what changed:** the game got a small patch to two levels. Load the save, but replay just those two levels.
-- **Fork:** copy your save into two slots, and try the sneaky route in one and the fighting route in the other. Neither affects the other.
+- **Fork:** copy your save into two slots, and try the sneaky route in one and the fighting route in the other. Neither affects the other's *story*. (But you share one game world: see the caveat below.)
 - **Start fresh with notes:** the game was rebuilt. Your save describes a world that no longer exists, so start a new game, bringing a page of notes on what you learned.
 
 ### 3. The picture
@@ -130,7 +130,7 @@ Which one to choose:
 | **Session** | A saved conversation, including the tool results it collected |
 | **Named session** | A session you gave a name to, so you can find it again |
 | **--resume** | Claude Code option to continue a session by name |
-| **fork\_session** | Agent SDK option to copy a session into an independent branch |
+| **fork\_session** | Agent SDK option to copy a session's **conversation** into a new branch. Files on disk are shared, not copied |
 | **Stale tool results** | Old file contents or data in the history that no longer match reality |
 | **Structured summary** | A short, organised note of key findings, used to start a fresh session |
 
@@ -159,8 +159,11 @@ from claude_agent_sdk import ClaudeAgentOptions
 # baseline_session_id comes from the session that analysed the codebase
 unit_tests_branch = ClaudeAgentOptions(resume=baseline_session_id, fork_session=True)
 integration_branch = ClaudeAgentOptions(resume=baseline_session_id, fork_session=True)
-# Each branch continues from the same analysis; neither changes the other.
+# Each branch continues from the same analysis; neither changes the other's conversation.
+# File edits are NOT isolated: both branches see the same files on disk.
 ```
+
+**Caveat: forks branch the conversation, not the filesystem.** If both branches edit files in the same folder, their edits land in the same files. For two real coding attempts, give each branch its own git worktree (or checkpoint and restore files between attempts).
 
 **A structured summary for a fresh start:**
 
