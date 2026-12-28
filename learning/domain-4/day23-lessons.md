@@ -72,6 +72,10 @@ class Invoice(BaseModel):
 
     @model_validator(mode="after")
     def totals_match(self):
+        real_sum = round(sum(item.amount for item in self.line_items), 2)
+        if abs(self.calculated_total - real_sum) > 0.01:   # Claude's "own sum" must really be the sum
+            raise ValueError(f"calculated_total {self.calculated_total} is not the sum of the "
+                             f"line items ({real_sum}); add the line items again")
         if self.stated_total is not None and abs(self.stated_total - self.calculated_total) > 0.01 \
                 and not self.conflict_detected:
             raise ValueError(
@@ -83,20 +87,47 @@ class Invoice(BaseModel):
 def extract_with_retry(document: str, max_attempts: int = 3) -> Invoice | None:
     messages = [{"role": "user", "content": f"Extract this invoice:\n\n{document}"}]
     for _ in range(max_attempts):
-        data = call_extraction_tool(messages)          # tool_use call from Lesson 24
+        data, tool_use_id = call_extraction_tool(messages)   # appends Claude's tool_use turn
         try:
             return Invoice(**data)
         except ValidationError as err:
-            # Send back: the document (already in messages), the failed attempt, the exact errors
-            messages.append({"role": "user", "content":
-                f"Your previous extraction:\n{json.dumps(data)}\n\n"
-                f"It failed validation:\n{err}\n\nCorrect it using the document above."})
+            # Send back: the document (already in messages), the failed attempt, the exact errors,
+            # as the tool_result that answers Claude's tool_use
+            messages.append({"role": "user", "content": [{
+                "type": "tool_result", "tool_use_id": tool_use_id, "is_error": True,
+                "content": f"Your previous extraction:\n{json.dumps(data)}\n\n"
+                           f"It failed validation:\n{err}\n\nCorrect it using the document above."}]})
     return None   # still failing: route to a human, don't loop forever
 ```
 
-(For brevity, the extraction call's own tool_use/tool_result turns are hidden inside `call_extraction_tool`.)
+`call_extraction_tool` makes the forced extraction call (Lesson 24), appends Claude's reply to `messages` and returns the tool input and its `tool_use_id`. The feedback must go back as a `tool_result` for that id: a plain text message after a `tool_use` is rejected by the API.
 
-**detected_pattern for review findings:** add a field such as `"detected_pattern": "unchecked_none_return"` to each finding. When developers dismiss findings, you can count which patterns get dismissed most, and fix the prompt for exactly those.
+**Why check the real sum?** If Claude copies the printed total into both `stated_total` and `calculated_total`, the two match and the error slips through. Checking `calculated_total` against the actual sum of the line items catches it.
+
+**detected_pattern for review findings:** give every finding a field naming the code construct that triggered it. When developers dismiss findings, count dismissals per pattern, and fix the prompt for exactly the patterns that cause most noise.
+
+```python
+finding_schema = {
+    "type": "object",
+    "properties": {
+        "file": {"type": "string"}, "line": {"type": "integer"},
+        "issue": {"type": "string"},
+        "detected_pattern": {"type": "string",
+                             "description": "The construct that triggered this, e.g. unchecked_none_return"},
+    },
+    "required": ["file", "line", "issue", "detected_pattern"],
+}
+
+from collections import Counter
+
+def noisy_patterns(findings: list[dict], dismissed_ids: set[str]) -> list[tuple[str, float]]:
+    """Dismissal rate per pattern, worst first: these prompt rules need fixing."""
+    total = Counter(f["detected_pattern"] for f in findings)
+    dismissed = Counter(f["detected_pattern"] for f in findings if f["id"] in dismissed_ids)
+    return sorted(((p, dismissed[p] / total[p]) for p in total), key=lambda x: -x[1])
+```
+
+If `broad_exception_catch` is dismissed 80% of the time and `sql_string_format` 5%, you know which instruction to tighten, instead of guessing.
 
 **Full runnable file:** [lesson25_validate_retry.py](code/lesson25_validate_retry.py) includes call_extraction_tool and an invoice whose total really is wrong, so you can watch the retry end with conflict_detected.
 

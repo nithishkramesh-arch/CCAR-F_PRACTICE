@@ -4,7 +4,7 @@
 #   line 6  high:   items can be None -> crash
 #   line 9  medium: naive dates ignore time zones
 #   line 12 security: SQL built from user input
-#   line 14 low:    name no longer matches behaviour
+#   line 15 low:    docstring says it sends an email; the code only prints
 # Also contains a single-letter loop variable and missing docstrings: STYLE, not to be reported.
 REVIEW_CODE = '''\
 import sqlite3
@@ -21,7 +21,7 @@ def find_customer(db, name):
     return db.execute(f"SELECT * FROM customers WHERE name = '{name}'").fetchall()
 
 def send_email(customer):
-    # now only logs, no longer sends anything
+    """Sends the order confirmation email to the customer."""
     print("would email", customer)
 '''
 

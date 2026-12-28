@@ -18,7 +18,7 @@ Expected output (wording and counts will vary)
   line 6  | Bugs     | high   | items can be None ...
   line 9  | Bugs     | medium | naive datetimes ignore time zones ...
   line 12 | Security | high   | SQL injection ...
-  line 14 | Bugs     | low    | send_email no longer sends ...
+  line 15 | Bugs     | low    | comment/name say it sends email; it only logs ...
 
 Cost: about a cent on Haiku 5.5.
 """
@@ -41,14 +41,14 @@ REPORT only these categories:
 - Data loss: writes that can overwrite or delete data unexpectedly
 
 DO NOT REPORT:
-- Style, formatting, naming
-- Patterns used consistently elsewhere in this codebase
+- Style, formatting, naming style (camelCase vs snake_case, short names)
+- Our accepted patterns: bare `print` for debug logging, single-letter loop variables
 - Comments, unless a comment claims behaviour the code does not have
 
 SEVERITY:
 - high: can crash or corrupt data. Example: `total = sum(x.price for x in items)` where items can be None
 - medium: wrong result in an edge case. Example: `days = (end - start).days` ignoring time zones
-- low: misleading but harmless. Example: a function name that no longer matches what it does
+- low: misleading but harmless. Example: a comment or docstring that describes behaviour the code no longer has
 
 For each finding give: file, line, category, severity, issue, suggested fix.
 """

@@ -49,7 +49,7 @@ class Invoice(BaseModel):
     @model_validator(mode="after")
     def totals_match(self):
         real_sum = round(sum(item.amount for item in self.line_items), 2)
-        # Extra check in this full version: Claude's "own sum" must really be the sum
+        # Claude's "own sum" must really be the sum, or a copied total slips through
         if abs(self.calculated_total - real_sum) > 0.01:
             raise ValueError(
                 f"calculated_total {self.calculated_total} is not the sum of the line items ({real_sum}); "
@@ -87,7 +87,7 @@ extraction_tool = {
 }
 
 
-def call_extraction_tool(messages: list) -> dict:
+def call_extraction_tool(messages: list) -> tuple[dict, str]:
     """One forced extraction call (Lesson 24). Keeps the conversation valid for retries:
     Claude's tool_use is appended, and the feedback goes in the matching tool_result."""
     r = client.messages.create(model=MODEL, max_tokens=1000, tools=[extraction_tool],
@@ -95,15 +95,14 @@ def call_extraction_tool(messages: list) -> dict:
                                messages=messages)
     block = next(b for b in r.content if b.type == "tool_use")
     messages.append({"role": "assistant", "content": r.content})
-    call_extraction_tool.last_id = block.id
-    return block.input
+    return block.input, block.id
 
 
 # ---- NEW IN THIS LESSON: retry with the exact error, and a cap ---------------------
 def extract_with_retry(document: str, max_attempts: int = 3) -> Invoice | None:
     messages = [{"role": "user", "content": f"Extract this invoice:\n\n{document}"}]
     for attempt in range(1, max_attempts + 1):
-        data = call_extraction_tool(messages)
+        data, tool_use_id = call_extraction_tool(messages)
         print(f"attempt {attempt}: {data}")
         try:
             return Invoice(**data)
@@ -112,7 +111,7 @@ def extract_with_retry(document: str, max_attempts: int = 3) -> Invoice | None:
             # Send back: the document (already in messages), the failed attempt, the exact errors
             messages.append({"role": "user", "content": [{
                 "type": "tool_result",
-                "tool_use_id": call_extraction_tool.last_id,
+                "tool_use_id": tool_use_id,
                 "is_error": True,
                 "content": (f"Your previous extraction:\n{json.dumps(data)}\n\n"
                             f"It failed validation:\n{err}\n\nCorrect it using the document above."),
