@@ -2,7 +2,7 @@
 
 | File | What it is |
 |---|---|
-| [.mcp.json](.mcp.json) | Project MCP config for Claude Code. Shared and safe to commit: it holds `${GITHUB_TOKEN}`, never the token itself. It registers the community GitHub server and your own `support` server. |
+| [.mcp.json](.mcp.json) | Project MCP config for Claude Code. Shared and safe to commit: it holds `${GITHUB_TOKEN}`, never the token itself. It registers GitHub's remote MCP server (over HTTP, with your token in a header) and your own `support` server. |
 | [support_server.py](support_server.py) | Your custom MCP server: one tool (`lookup_order`) and one resource (`catalog://refund-policies`). |
 | [use_server_sdk.py](use_server_sdk.py) | An Agent SDK program that starts `support_server.py` and lets Claude use its tool. |
 

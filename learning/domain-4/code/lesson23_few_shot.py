@@ -20,7 +20,7 @@ Expected output (wording will vary)
   ----- extraction -----
   inline citations   -> {"authors": ["Mehta"], "year": 2025}
   bibliography       -> {"authors": ["Mehta", "Iyer"], "year": 2023}
-  no author          -> {"authors": null, "year": 2026}
+  no author          -> {"authors": null, "year": 2025}
 
 Cost: about a cent on Haiku 5.5.
 """
@@ -65,7 +65,7 @@ EXTRACTION_PROMPT = """Extract the authors' surnames and the publication year as
 
 Example A: a paper with inline citations "(Rao, 2024)" -> {"authors": ["Rao"], "year": 2024}
 Example B: a paper with a numbered bibliography "[3] Rao, S. (2024)" -> same output
-Example C: a report with no author anywhere -> {"authors": null, "year": 2026}   (don't invent one)
+Example C: "Annual market review. Internal use only. Published 2024." -> {"authors": null, "year": 2024}   (no author: don't invent one)
 
 Document:
 """
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     docs = {
         "inline citations": "Studios adopted AI dubbing quickly (Mehta, 2025), mainly for regional languages.",
         "bibliography": "Results agree with earlier work [1].\nReferences\n[1] Mehta, A., Iyer, K. (2023).",
-        "no author": "Industry Outlook 2026. Prepared for internal circulation. Published March 2026.",
+        "no author": "Industry Outlook. Prepared for internal circulation. Published March 2025.",
     }
     for label, doc in docs.items():
         print(f"{label:18} -> {extract(doc)}")

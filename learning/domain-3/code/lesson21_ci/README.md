@@ -24,5 +24,5 @@ To run the real review locally (it uses your API key, at most $2 because of `--m
 - `--json-schema` makes the output machine-readable, so a script can post comments.
 - `--max-turns` and `--max-budget-usd` stop a runaway review.
 - `--tools "Read,Grep,Glob"`: the reviewer only has read tools; it can't write files or run commands. (`--allowedTools` would only *pre-approve* those tools without removing the others.)
-- The project's `CLAUDE.md` still loads in `-p` mode, which gives the CI run your testing standards and review criteria.
+- The project's `CLAUDE.md` still loads in `-p` mode, which gives the CI run your testing standards and review criteria. (If you add `--bare` for faster startup, it doesn't load: pass the context explicitly, e.g. with `--append-system-prompt-file`.)
 - Use a separate review run from the one that wrote the code: the writing session is less likely to question its own reasoning.

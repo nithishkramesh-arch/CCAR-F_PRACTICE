@@ -44,7 +44,7 @@ Run (needs: pip install claude-agent-sdk — it bundles Claude Code and uses ANT
 
 Expected output (wording will vary)
   [coordinator] starting helpers...
-  [tool] Task ...            (one line per helper the coordinator starts)
+  [tool] Agent ...           (one line per helper the coordinator starts; older SDKs: Task)
   ===== FINAL REPORT =====
   ... each point followed by its source ...
 

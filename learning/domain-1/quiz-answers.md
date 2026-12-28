@@ -8,7 +8,7 @@ Claude often writes text and requests a tool in the same turn, so text is not a 
 
 **Q2: A**
 
-Subagents start with isolated context and inherit nothing, so findings must be passed explicitly. B would make synthesis redo analysis and break separation of roles. C would truncate output, not drop one source. D: no prompt creates shared memory.
+Subagents start with isolated context and don't inherit the coordinator's conversation, so findings must be passed explicitly. B would make synthesis redo analysis and break separation of roles. C would truncate output, not drop one source. D: no prompt creates shared memory.
 
 **Q3: B**
 

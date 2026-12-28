@@ -27,7 +27,7 @@ Sending clothes to a laundry service. Drop off a big bag in the evening and it's
 | Overnight technical-debt report | No | **Batch API** |
 | Weekly compliance audit | No | **Batch API** |
 | Nightly test generation | No | **Batch API** |
-| Agent that needs tool calls mid-task | — | **Not batch**: a batch request can't run tools and continue |
+| Agent that needs tool calls mid-task | — | **Not batch**: a batch request can't run *your* tools and continue |
 
 ### 4. New words
 
@@ -87,7 +87,7 @@ print("resubmit:", failed)
 
 - Batches: about 50% cheaper, up to 24-hour processing, **no guaranteed latency**.
 - Good for non-blocking work (overnight reports, weekly audits, nightly test generation); bad for blocking work (pre-merge checks).
-- A batch request can't do multi-turn tool calling: it can't run a tool mid-request and continue.
+- A batch request can't do multi-turn tool calling: it can't run *your* (client-side) tools mid-request and continue. (Server tools such as web search run on Anthropic's side and are the exception.)
 - `custom_id` matches requests to results; results can come back in any order.
 - Resubmit only failures, with fixes (such as chunking oversized documents).
 - Refine the prompt on a sample before large volumes.

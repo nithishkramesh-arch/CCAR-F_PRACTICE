@@ -46,7 +46,8 @@ Expected output (wording will vary; IDs are random)
   --- branch: integration tests (session 2e1d...) ---
   I'd test the refund flow end to end: request -> approval -> payment API...
   --- back to the baseline (session 5b3f2c1a-...) ---
-  Two forks were explored in separate sessions; this one only knows the analysis.
+  We analysed calculate_refund: full refunds for damage, 90% within 30 days, otherwise 0.
+  (It knows nothing about the two branches: forks never change the original.)
 
 Cost: a few cents (4 short runs, no tools).
 """

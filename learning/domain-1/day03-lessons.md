@@ -105,7 +105,7 @@ asyncio.run(main())
 **The rules the exam checks:**
 
 - `allowedTools` must include `"Task"` for a coordinator to start helpers (the guide's wording; see the box in section 5 for the current SDK).
-- Helpers inherit **nothing**: not the coordinator’s history, not each other’s results, not their own earlier runs.
+- Helpers don't inherit the coordinator's conversation, its system prompt, or each other's results: whatever they need goes in the brief. (In the current SDK a helper does still get the project's CLAUDE.md and its tool definitions.)
 - Pass **complete** findings, as structured data with metadata (source, date, page) kept separate from content.
 - **Parallel** = several Task calls in **one** reply. Spread across several turns, they run one after another.
 - Brief with **goals and quality criteria**, not procedures, so helpers can adapt to what they find.

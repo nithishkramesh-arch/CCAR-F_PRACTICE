@@ -29,7 +29,7 @@ claude
 
 1. Run `/memory`. You should see the project `CLAUDE.md` and your own `~/.claude/CLAUDE.md` if you have one.
 2. Ask: "Which instructions apply when you edit packages/billing/refunds.py?" Claude should mention the money rules. Ask the same about `packages/web/views.py`: no money rules there. A subfolder's CLAUDE.md loads when Claude works on files in that folder.
-3. Ask Claude to read `.env`. The deny rule blocks it. That is the difference between an instruction ("please don't") and settings (it can't). To try it, first copy the sample: `cp .env.example .env`.
+3. Ask Claude to read `.env`. The deny rule blocks it. That is the difference between an instruction ("please don't") and settings (Claude Code blocks it). For real isolation of secrets, also use sandboxing: a deny rule for the Read tool doesn't stop every possible route, such as a Bash command. To try it, first copy the sample: `cp .env.example .env`.
 
 The `PostToolUse` hook runs `ruff check .` after every edit. Install ruff (`pip install ruff`) to see it, or remove the hook.
 

@@ -49,6 +49,7 @@ Every reply from Claude comes with a label, `stop_reason`, that tells your code 
 | **tool\_use** | A `stop_reason` value: “I need you to run a tool” |
 | **end\_turn** | A `stop_reason` value: “I’m finished, here is my answer” |
 | **max\_tokens** | A `stop_reason` value: “I ran out of space and was cut off” |
+| **Other values** | Rarer ones you'll meet later: `stop_sequence` (hit a stop string you set), `pause_turn` (a long server-side tool turn paused: send the reply back to continue it), `refusal` (Claude declined). Your loop should handle the ones it expects and stop loudly on any other |
 | **Messages (history)** | The list of everything said so far. Claude has no memory, so you send the whole list every time |
 
 ### 5. Tiny code

@@ -27,7 +27,7 @@ A hospital with a rule: "anyone handling **X-ray films** must wear a lead apron"
 | Everything inside **one folder** | A `CLAUDE.md` in that folder works too |
 | The whole project | Project `CLAUDE.md` |
 
-Path-scoped rules load **only** when Claude edits matching files, so they don't waste context on unrelated work.
+Path-scoped rules load **only** when Claude works with matching files (reads or edits them; the exam guide says "when editing"), so they don't waste context on unrelated work.
 
 ### 4. New words
 
@@ -112,8 +112,9 @@ These are Claude Code habits rather than Python code. Try them in your codespace
 # 2. Ask a big question:
 Plan how to move all API calls in exercise-1-support-agent into one
 client module. Don't change files yet; list the files affected and the steps.
-# 3. Read the plan, adjust it, approve it.
-# 4. Switch back to normal mode (Shift+Tab) and let Claude carry out the plan.
+# 3. Read the plan and ask for changes until you're happy with it.
+# 4. Approve the plan when Claude Code asks (you choose how edits are approved),
+#    and Claude then carries it out.
 ```
 
 **Explore subagent:** for a long discovery phase (e.g. "find every place we call the payments API"), let Claude delegate the searching to the Explore subagent. Your main conversation receives a short summary instead of hundreds of lines of search results, so it doesn't run out of context before the real work starts.

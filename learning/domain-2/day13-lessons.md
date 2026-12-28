@@ -64,7 +64,7 @@ You don't call these tools in Python yourself; Claude does. Here's what Claude's
 
 ```text
 Glob  pattern="**/*.test.tsx"             -> every test file, wherever it lives
-Grep  pattern="process_refund"            -> every file and line mentioning it
+Grep  pattern="process_refund"            -> every file mentioning it (add output_mode="content" for the lines)
 Read  file_path="billing/refunds.py"      -> the whole file
 Edit  file_path="billing/refunds.py"
       old_string="LIMIT = 500"            -> must appear exactly ONCE
