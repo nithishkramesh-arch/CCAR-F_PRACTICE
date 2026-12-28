@@ -26,7 +26,7 @@ Mark each question, then count your correct answers per domain in the score tabl
 | 18 | **B** | 2 | 2.5 |
 | 19 | **D** | 2 | 2.4 |
 | 20 | **A** | 2 | 2.4 |
-| 21 | **D** | 2 | 2.1 |
+| 21 | **D** | 2 | 2.4 |
 | 22 | **B** | 1 | 1.3 |
 | 23 | **D** | 1 | 1.6 |
 | 24 | **C** | 1 | 1.7 |
@@ -34,10 +34,10 @@ Mark each question, then count your correct answers per domain in the score tabl
 | 26 | **C** | 1 | 1.1 |
 | 27 | **B** | 3 | 3.1 |
 | 28 | **C** | 3 | 3.4 |
-| 29 | **B** | 5 | 5.4 |
+| 29 | **B** | 5 | 5.1 |
 | 30 | **A** | 5 | 5.4 |
 | 31 | **D** | 3 | 3.6 |
-| 32 | **C** | 3 | 3.6 |
+| 32 | **C** | 2 | 2.4 |
 | 33 | **A** | 3 | 3.6 |
 | 34 | **D** | 3 | 3.6 |
 | 35 | **B** | 3 | 3.6 |
@@ -48,19 +48,19 @@ Mark each question, then count your correct answers per domain in the score tabl
 | 40 | **B** | 3 | 3.2 |
 | 41 | **D** | 4 | 4.1 |
 | 42 | **A** | 4 | 4.1 |
-| 43 | **C** | 4 | 4.6 |
+| 43 | **C** | 4 | 4.4 |
 | 44 | **D** | 4 | 4.6 |
 | 45 | **A** | 4 | 4.5 |
 | 46 | **D** | 4 | 4.3 |
 | 47 | **C** | 4 | 4.3 |
 | 48 | **A** | 4 | 4.4 |
-| 49 | **D** | 4 | 4.4 |
+| 49 | **D** | 4 | 4.3 |
 | 50 | **C** | 4 | 4.5 |
 | 51 | **B** | 4 | 4.5 |
 | 52 | **D** | 4 | 4.2 |
 | 53 | **B** | 1 | 1.6 |
 | 54 | **B** | 1 | 1.2 |
-| 55 | **C** | 1 | 1.4 |
+| 55 | **C** | 5 | 5.5 |
 | 56 | **C** | 2 | 2.3 |
 | 57 | **A** | 2 | 2.2 |
 | 58 | **B** | 5 | 5.5 |
@@ -95,35 +95,35 @@ Subagents start with only their brief, so it must carry the facts and the questi
 
 **Q7: B** · Task 1.7
 
-When the earlier context is still valid, resuming the session is the simplest way to continue (B). C wastes the context and annoys the customer. D invents a restriction; forking is for branching, not for continuing. A rebuilds by hand what resuming gives you directly.
+When the earlier context is still valid, resuming the session is the simplest way to continue (B). C wastes the context and annoys the customer. D throws away detail for no reason: a stored session doesn't expire overnight, and a summary is the right move only when earlier facts have gone stale, which the stem rules out. A rebuilds by hand what resuming gives you directly.
 
 **Q8: C** · Task 2.1
 
-Vague, overlapping descriptions are the root cause; clear purposes and boundaries fix selection cheaply (C). A is a brittle keyword rule. B is a larger redesign than a first step warrants and hides two distinct jobs. D adds tokens without fixing the descriptions.
+Tool descriptions and parameter schemas should state the expected input format with an example; that's the cheap fix for malformed inputs (C). A burns calls guessing. B adds tokens without fixing the interface, and points at the wrong behaviour. D pushes the job onto customers.
 
 **Q9: D** · Task 2.2
 
-A permission failure won't succeed on retry; saying so, and pointing to the right path, lets the agent escalate or explain instead of looping (D). C invites pointless retries. A turns a refusal into false information. B still gives the agent nothing to decide with.
+A permission failure won't succeed on retry; saying so, and pointing to the right path, lets the agent escalate or explain instead of looping (D). C invites pointless retries. A turns a refusal into false information: the agent will tell the customer there are no bills. B says something failed but not why, so the agent retries a call that can never succeed.
 
 **Q10: B** · Task 2.3
 
-Scope each agent's tools to its role, so tools outside its job can't be misused (B). C keeps the risky tool and relies on the prompt. A stops the subagent from doing anything else at all. D removes a capability the triage agent legitimately needs.
+A narrowly scoped cross-role tool for a frequent, simple need removes the round trip without giving triage the whole billing toolset (B). C and D remove the role separation that keeps tool choice focused. A keeps the unnecessary delegation for a one-lookup question.
 
 **Q11: D** · Task 5.1
 
-Information buried in the middle of a long input is more easily missed; key facts belong at the start, and verbose context should be trimmed (D). C doubles the noise. A removes the reliable source of facts. B doesn't fix where they sit in the input.
+Information buried in the middle of a long input is more easily missed; key facts belong at the start, and verbose context should be trimmed (D). C: a bigger window holds more text but doesn't stop facts in the middle of a long input from being missed. A removes the reliable source of facts. B labels the facts but doesn't fix where they sit in the input.
 
 **Q12: A** · Task 5.2
 
-Frustration alone isn't an escalation criterion; resolve what's within the agent's ability, acknowledge the customer, and honour a request for a human if they make one (A). C escalates a straightforward case. B ignores the customer's experience. D is dismissive.
+Frustration alone isn't an escalation criterion; resolve what's within the agent's ability, acknowledge the customer, and honour a request for a human if they make one (A). C escalates a straightforward case. B ignores the customer's experience. D uses sentiment as the escalation trigger, which the guide calls unreliable: anger doesn't mean the agent can't solve the case.
 
 **Q13: C** · Task 5.2
 
-Inability to make progress is one of the standard escalation triggers, and the hand-off should carry what was tried (C). D wastes the customer's time. B abandons the customer. A blames the customer and repeats the loop.
+Inability to make progress is one of the standard escalation triggers, and the hand-off should carry what was tried (C). D gives the loop more room to repeat itself; more turns don't help when the agent isn't making progress. B abandons the customer. A blames the customer and repeats the loop.
 
 **Q14: C** · Task 5.3
 
-A failure disguised as an empty success leads to wrong conclusions; structured failure information lets the coordinator retry, use partial data or escalate (C). A is the bug. B turns a recoverable problem into a dead end. D invents data.
+Partial results should be used, with the gap stated plainly, rather than either discarded or silently presented as complete (C). A throws away valid work. B turns a coverage gap into a false all-clear. D invents data and hides that it did.
 
 **Q15: A** · Task 5.5
 
@@ -149,9 +149,9 @@ Project `.mcp.json` is shared through version control, and `${VAR}` expansion ke
 
 Personal or experimental servers belong in personal scope, which isn't shared with the team (A). D pushes a personal tool to everyone. B: CLAUDE.md holds instructions; it doesn't configure MCP connections. C commits personal tooling into the shared repo.
 
-**Q21: D** · Task 2.1
+**Q21: D** · Task 2.4
 
-Claude chooses tools from their descriptions; a minimal description loses to a familiar built-in tool. Explaining the tool's capabilities and when to use it fixes the root cause (D). A and C remove Grep's legitimate uses for code. B is a blanket rule that will misroute code searches.
+Claude chooses tools from their descriptions; a minimal description loses to a familiar built-in tool. Explaining the tool's capabilities and when to use it fixes the root cause (D). A removes Grep's legitimate uses for code. C adds a new tool and merges two kinds of results without fixing why the agent misjudges `search_docs`. B is a blanket rule that will misroute code searches.
 
 **Q22: B** · Task 1.3
 
@@ -163,7 +163,7 @@ Open-ended tasks benefit from understanding the system first and then prioritisi
 
 **Q24: C** · Task 1.7
 
-Sessions and forks capture conversation history; file edits are real and shared by anything working in that directory (C), so use separate worktrees or checkpoints for file-level isolation. A is the common misconception. B and D invent restrictions that don't exist.
+Sessions and forks capture conversation history; file edits are real and shared by anything working in that directory (C), so use separate worktrees or checkpoints for file-level isolation. A is the common misconception. B gets it backwards: a fork carries the conversation, not a separate copy of the disk. D invents a restriction: `fork_session` works with `query()` too, alongside `resume`.
 
 **Q25: D** · Task 1.5
 
@@ -175,27 +175,27 @@ Each `tool_result` must answer a `tool_use` in the preceding assistant message, 
 
 **Q27: B** · Task 3.1
 
-`/memory` shows which memory files are in use, which is the direct way to diagnose loading problems (B). C deletes her settings on a guess. A loads legacy-only rules into every session. D relies on the model's self-report instead of checking.
+`/memory` is the guide's answer for checking which memory files are in use (B). Note for real use: in current Claude Code, `/memory` lists file locations, `/context all` shows what loaded, and a subdirectory `CLAUDE.md` like this one loads on demand when Claude reads a file in that folder (a `Loaded` line appears), so it won't be listed before that. C builds a custom tool to answer a question a built-in command already answers, and lists files that exist rather than files that loaded. A loads legacy-only rules into every session. D: `/init` creates or updates a `CLAUDE.md`; it doesn't report what is loaded, and could overwrite the conventions she's relying on.
 
 **Q28: C** · Task 3.4
 
 Plan mode fits multi-file changes with unknowns: explore, surface the risky cases, agree an approach, then execute (C). A and B discover the unsupported cases mid-change. D: plan mode is for exploring and designing; implementation happens after the plan is approved.
 
-**Q29: B** · Task 5.4
+**Q29: B** · Task 5.1
 
-Persisting key findings outside the conversation lets you reset the context without losing what was learned (B). A keeps the overloaded context. C throws the findings away. D carries all the noise into a bigger window.
+A sliding window bounds the history, and a persistent facts block keeps what must survive (B). A keeps the cost and slowness and only delays overflow. C loses decisions the engineer is relying on. D still sends, and pays for, everything.
 
 **Q30: A** · Task 5.4
 
-Exported state plus a manifest lets a coordinator resume and inject each agent's saved progress after a crash (A). B depends on a session that may itself be lost or overloaded. D automates the waste. C makes a crash lose all of the work instead of some of it.
+Exported state plus a manifest lets a coordinator resume and inject each agent's saved progress after a crash (A). B depends on a session that may itself be lost or overloaded. D speeds the job up but still restarts from module 1 after a crash, so finished work is still redone. C makes a crash lose all of the work instead of some of it.
 
 **Q31: D** · Task 3.6
 
-`-p` runs Claude Code non-interactively: it processes the prompt, prints the result and exits, which is what a pipeline needs (D). B would produce an error, not an endless wait. A: the prompt is one sentence. C misdiagnoses an interactive-mode problem as a platform limitation.
+Automation must distinguish a completed review from one that stopped early; the JSON result says which (D). B removes a safety limit. A keeps rerunning until something turns up, which biases toward noise. C still reports an incomplete review as a pass.
 
-**Q32: C** · Task 3.6
+**Q32: C** · Task 2.4
 
-Structured, schema-validated output is the reliable way to feed automation (C). A relies on Claude following an ad-hoc text format, which breaks on colons in messages. B adds a call and still parses free text. D avoids the problem by giving up inline comments.
+For standard integrations, prefer an existing community MCP server and reserve custom servers for team-specific needs (C). A rebuilds what exists for a false reason. D hands broad shell and credential access to the reviewer. B works for one field but rebuilds an integration by hand and loses the tool interface.
 
 **Q33: A** · Task 3.6
 
@@ -207,7 +207,7 @@ The project `CLAUDE.md` is the shared, versioned place for team standards, and i
 
 **Q35: B** · Task 3.6
 
-Turn and budget limits bound a non-interactive run; a run that hits them should be flagged, not silently passed (B). A treats an incomplete review as approval. C is a soft request. D skips review on exactly the changes most likely to contain problems.
+Turn and budget limits bound a non-interactive run; a run that hits them should be flagged, not silently passed (B). A shortens each session but bounds neither the total time nor the total cost, and loses the cross-file view of the PR. C is a soft request. D skips review on exactly the changes most likely to contain problems.
 
 **Q36: B** · Task 3.6
 
@@ -215,7 +215,7 @@ Allow rules pre-approve tools; they don't remove others. Restricting availabilit
 
 **Q37: A** · Task 3.3
 
-A path-scoped rule loads for matching files wherever they are, so one file covers all 40 folders (A). C duplicates the rule 40 times. D loads it into every session regardless of relevance. B leaves local sessions without the conventions.
+The glob decides when a rule loads; a glob that's too broad loads the rule in the wrong places (A). C loads the conventions everywhere. D keeps loading the rule and relies on a soft exception. B restructures the codebase to fit a misconfigured rule.
 
 **Q38: A** · Task 3.5
 
@@ -237,13 +237,13 @@ High false-positive categories erode trust in the accurate ones; disabling them 
 
 Explicit criteria with examples per level make classification consistent (A). B keeps the scale undefined, just coarser. D adds reasoning on top of the same undefined scale. C adds cost and biases every rating upward.
 
-**Q43: C** · Task 4.6
+**Q43: C** · Task 4.4
 
-Per-file passes give each file attention; an integration pass catches issues between files (C). B pushes the problem onto developers. D: the issue is attention across a large input, not whether it fits. A repeats the same diluted pass, and majority voting suppresses real but subtle findings.
+A structured pattern field makes dismissals analysable, so you can fix the exact instructions that misfire (C). B is slow, unstructured and depends on developer effort. D suppresses real findings blindly. A filters on consistency, not correctness, and doubles cost.
 
 **Q44: D** · Task 4.6
 
-A session reviewing its own work keeps its earlier reasoning and tends to agree with itself; an independent instance catches more (D). B, A and C keep the review in the same context, and self-rated confidence isn't reliable.
+Per-finding confidence, calibrated against labelled data, lets you route only doubtful findings to people (D). B gives up on targeting human effort. A filters by severity, which isn't accuracy. C is too coarse: one doubtful finding holds back all the good ones.
 
 **Q45: A** · Task 4.5
 
@@ -259,15 +259,15 @@ Strict tool use guarantees schema-compliant input (required fields, types); it c
 
 **Q48: A** · Task 4.4
 
-Tracking where failures come from turns retries into systematic fixes, such as few-shot examples for the problem layout (A). D spends more on the same mistake. B isn't practical for a claims business. C accepts wrong numbers in a system that pays money.
+Tracking where failures come from turns retries into systematic fixes, such as few-shot examples for the problem layout (A). D spends more on the same mistake. B adds a schema to maintain per insurer without addressing why Claude misreads the footer layout; a few examples of that layout do. C accepts wrong numbers in a system that pays money.
 
-**Q49: D** · Task 4.4
+**Q49: D** · Task 4.3
 
-Normalisation rules belong in the prompt alongside the schema, with examples for the tricky cases, and validation still catches what slips through (D). C guesses at ambiguous formats like 03/04 with no check. A gives up automation. B retries without useful feedback.
+Normalisation rules belong in the prompt alongside the schema, with examples for the tricky cases, and validation still catches what slips through (D). C guesses at ambiguous formats like 03/04 with no check. A doubles the cost and still fails when both calls make the same mistake on an ambiguous date like 03/04. B retries without useful feedback.
 
 **Q50: C** · Task 4.5
 
-The SLA must cover the wait before submission plus up to 24 hours of processing, so submissions need to happen at least every 6 hours, and every 4 leaves a margin (C). D: a claim arriving just after midnight waits nearly 24 hours before submission. A breaks the SLA. B works but creates thousands of tiny batches for no benefit over regular windows.
+The SLA must cover the wait before submission plus up to 24 hours of processing, so submissions need to happen at least every 6 hours, and every 4 leaves a margin (C). D: a claim arriving just after midnight waits nearly 24 hours before submission. A breaks the SLA. B: a claim arriving just after a submission waits nearly 12 hours, plus up to 24 hours of processing, which can reach 36 hours and break the SLA.
 
 **Q51: B** · Task 4.5
 
@@ -283,11 +283,11 @@ Breaking a large document into focused passes plus an integration pass avoids at
 
 **Q54: B** · Task 1.2
 
-Checking coverage against the full set of inputs is the coordinator's job; subagents only see their own work (B). D leaves the gap. C: subagents can't know about documents they never received. A multiplies cost and creates conflicting results to reconcile.
+Checking coverage against the full set of inputs is the coordinator's job; subagents only see their own work (B). D collects whatever arrives but still never checks that every document has a result. C: subagents can't know about documents they never received. A multiplies cost and creates conflicting results to reconcile.
 
-**Q55: C** · Task 1.4
+**Q55: C** · Task 5.5
 
-A useful hand-off points the human straight at what needs checking, with the evidence, so they don't redo the whole extraction (C). B buries the key facts. D gives them nothing to start from. A is unstructured and may smooth over the uncertain values.
+A useful hand-off points the human straight at what needs checking, with the evidence, so they don't redo the whole extraction (C). B buries the key facts. D says how worried to be but not which fields to check or where to look, so the adjuster still re-reads everything. A is unstructured and may smooth over the uncertain values.
 
 **Q56: C** · Task 2.3
 
@@ -299,7 +299,7 @@ Saying it's a validation problem, and what valid input looks like, lets the agen
 
 **Q58: B** · Task 5.5
 
-Sampling auto-accepted output by segment is how you detect new error patterns and drift (B). D relies on self-assessment. A already happens through routing and says nothing about the auto-accepted fields. C: documents, layouts and sources change even when the model doesn't.
+Sampling auto-accepted output by segment is how you detect new error patterns and drift (B). D relies on self-assessment. A already happens through routing and says nothing about the auto-accepted fields. C changes routing on a schedule without measuring anything, so it can't tell whether accuracy has actually drifted.
 
 **Q59: A** · Task 5.6
 
@@ -307,17 +307,17 @@ Field-level provenance and explicit conflict flags make every value traceable an
 
 **Q60: C** · Task 1.1
 
-The model's `stop_reason` is the reliable completion signal; assuming a fixed last step breaks as soon as anything goes differently (C). A hard-codes an assumption. D makes a safety cap the main exit. B: text can appear alongside tool calls.
+The model's `stop_reason` is the reliable completion signal; assuming a fixed last step breaks as soon as anything goes differently (C). A: tool order in the array doesn't control when Claude calls a tool, and the last-tool assumption still breaks on errors or extra lookups. D is a prompt instruction, so it can't make a fixed last step a reliable exit. B: text can appear alongside tool calls.
 
 ## Score by domain
 
 | Domain | Questions | Your correct | Target (80%) |
 | --- | --- | --- | --- |
-| 1 · Agentic Architecture | 16 | | 13 |
-| 2 · Tools & MCP | 11 | | 9 |
-| 3 · Claude Code | 12 | | 10 |
+| 1 · Agentic Architecture | 15 | | 12 |
+| 2 · Tools & MCP | 12 | | 10 |
+| 3 · Claude Code | 11 | | 9 |
 | 4 · Prompts & Structured Output | 12 | | 10 |
-| 5 · Context & Reliability | 9 | | 7 |
+| 5 · Context & Reliability | 10 | | 8 |
 | **Total** | **60** | | **48** |
 
 A domain below its target is your revision priority: reread its revision notes and redo its quiz.

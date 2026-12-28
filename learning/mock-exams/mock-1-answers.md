@@ -30,7 +30,7 @@ Mark each question, then count your correct answers per domain in the score tabl
 | 22 | **C** | 1 | 1.6 |
 | 23 | **D** | 1 | 1.6 |
 | 24 | **D** | 1 | 1.1 |
-| 25 | **B** | 2 | 2.3 |
+| 25 | **B** | 5 | 5.3 |
 | 26 | **B** | 2 | 2.1 |
 | 27 | **C** | 2 | 2.4 |
 | 28 | **A** | 5 | 5.6 |
@@ -61,7 +61,7 @@ Mark each question, then count your correct answers per domain in the score tabl
 | 53 | **A** | 4 | 4.5 |
 | 54 | **C** | 4 | 4.1 |
 | 55 | **B** | 4 | 4.2 |
-| 56 | **D** | 2 | 2.2 |
+| 56 | **D** | 2 | 2.5 |
 | 57 | **D** | 2 | 2.1 |
 | 58 | **A** | 2 | 2.3 |
 | 59 | **C** | 2 | 2.3 |
@@ -75,7 +75,7 @@ The loop's control signal is `stop_reason`, not the presence of text: Claude oft
 
 **Q2: D** · Task 1.4
 
-A required ordering for an irreversible financial action needs a programmatic prerequisite (D); the error tells Claude what to do next. A and B are still prompt-based, so they reduce but don't eliminate misses. C: temperature doesn't turn a soft instruction into a guarantee, and weekly monitoring finds mistakes after the money has gone.
+A required ordering for an irreversible financial action needs a programmatic prerequisite (D); the error tells Claude what to do next. A and B are still prompt-based, so they reduce but don't eliminate misses. C: temperature doesn't turn a soft instruction into a guarantee.
 
 **Q3: B** · Task 1.5
 
@@ -95,7 +95,7 @@ When earlier tool results are stale, a fresh session with an injected summary ke
 
 **Q7: C** · Task 2.1
 
-Tool descriptions are the main thing Claude uses to choose between tools, so differentiating them fixes the root cause cheaply (C). D adds tokens without fixing the overlapping descriptions. A is a bigger redesign than a first step needs, and it doubles backend calls. B bypasses Claude's understanding and breaks on phrasing it didn't anticipate.
+An ambiguous tool name plus a vague description is the root cause; a precise name and a description with a clear boundary fix selection (C). D is a brittle rule that breaks real account-status questions. A hides the ambiguity by making one tool do two jobs. B rewrites customer messages instead of fixing the tool interface.
 
 **Q8: D** · Task 2.2
 
@@ -165,9 +165,9 @@ Splitting large reviews into focused passes plus an integration pass avoids atte
 
 `stop_reason` is the reliable completion signal; text patterns are not, and the iteration cap is a backstop for bugs (D). A assumes the model always phrases things the same way. C makes the cap the main exit and can cut real work short. B ignores follow-up tasks and the coordinator's own synthesis step.
 
-**Q25: B** · Task 2.3
+**Q25: B** · Task 5.3
 
-Too many tools degrade selection, and tools outside an agent's role get misused; scope tools by role (B). C keeps the long list and relies on instructions. A forces tool calls, which makes misuse more likely, not less. D hides distinct jobs behind vague multi-purpose tools.
+Recover locally from what can be fixed locally, and propagate only unresolved failures, with context the coordinator can act on (B). C turns cheap local retries into expensive re-plans. A hides failures as empty successes. D throws away all the work over a recoverable problem.
 
 **Q26: B** · Task 2.1
 
@@ -203,7 +203,7 @@ Files in subdirectories load on demand, when Claude reads or edits files there (
 
 **Q34: D** · Task 3.2
 
-Personal variants belong in `~/.claude/skills/` under a different name, so the team's skill is untouched and there's no ambiguity about which one runs (D). C changes it for everyone. A: a skill folder has one `SKILL.md`. B relies on a name clash between personal and project skills, which makes it unclear which version anyone is getting.
+Personal variants belong in `~/.claude/skills/` under a different name, so the team's skill is untouched and there's no ambiguity about which one runs (D). C changes it for everyone. A: a skill folder has one `SKILL.md`. B: `paths:` limits when a skill loads by which files Claude is working on, not by whose machine it is, so it can't target one person.
 
 **Q35: B** · Task 3.2
 
@@ -211,7 +211,7 @@ Personal variants belong in `~/.claude/skills/` under a different name, so the t
 
 **Q36: B** · Task 3.3
 
-A path-scoped rule matches by glob, so one file covers test files in every folder and loads only when relevant (B). D duplicates the rule in many places and still misses new folders. A loads the conventions into every session and relies on Claude applying a soft condition. C depends on people remembering.
+Rules in `.claude/rules/` without a `paths` field load unconditionally; adding a glob scopes them to matching files (B). D gets the mechanism backwards: `paths` is exactly how rules are scoped, and a root `CLAUDE.md` section loads everywhere too. A and C invent behaviours.
 
 **Q37: A** · Task 3.3
 
@@ -251,7 +251,7 @@ A subagent can explore verbosely in its own context and return a concise summary
 
 **Q46: D** · Task 4.3
 
-A required-but-nullable field forces Claude to address the field while giving it an honest way to say "not present" (D). C lets Claude drop the field silently, so you can't tell "absent" from "forgotten". A is a soft instruction against the pressure the schema itself creates. B catches one pattern of invention and rejects genuine 30-day terms.
+A required-but-nullable field forces Claude to address the field while giving it an honest way to say "not present" (D). The guide calls this making fields "optional (nullable)"; in JSON Schema terms that means a type that allows `null`. C lets Claude drop the field silently, so you can't tell "absent" from "forgotten". A is a soft instruction against the pressure the schema itself creates. B catches one pattern of invention and rejects genuine 30-day terms.
 
 **Q47: B** · Task 4.3
 
@@ -289,9 +289,9 @@ Explicit criteria about what to report, and what not to, reduce false positives 
 
 Few-shot examples of the varied and edge-case phrasings generalise better than longer prose (B). D is more of what already fails. C gives up on the structured field downstream systems need. A rewrites the source text and breaks on cross-references.
 
-**Q56: D** · Task 2.2
+**Q56: D** · Task 2.5
 
-An outage is an access failure and should be reported as a structured error saying it's worth retrying; a real no-match is a valid empty result (D). A keeps the failure looking like a success. B treats genuine new vendors as failures. C halts all work over a recoverable problem.
+Glob matches paths by pattern; Grep searches contents (D). A searches contents to find names, then reads everything in full. B: Read reads files, not directory listings, and Glob doesn't search contents. C floods the context and misuses Edit, which changes files.
 
 **Q57: D** · Task 2.1
 
@@ -314,10 +314,10 @@ Aggregate accuracy can hide a weak segment; validate by document type and field 
 | Domain | Questions | Your correct | Target (80%) |
 | --- | --- | --- | --- |
 | 1 · Agentic Architecture | 16 | | 13 |
-| 2 · Tools & MCP | 11 | | 9 |
+| 2 · Tools & MCP | 10 | | 8 |
 | 3 · Claude Code | 12 | | 10 |
 | 4 · Prompts & Structured Output | 12 | | 10 |
-| 5 · Context & Reliability | 9 | | 7 |
+| 5 · Context & Reliability | 10 | | 8 |
 | **Total** | **60** | | **48** |
 
 A domain below its target is your revision priority: reread its revision notes and redo its quiz.
