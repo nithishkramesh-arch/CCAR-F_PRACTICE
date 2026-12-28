@@ -112,6 +112,8 @@ strong_tools = [
 
 **Check the system prompt too.** A line like "For any analysis, use analyze_content" can override a well-written description, because Claude follows the keyword. Remove or reword such lines.
 
+**Full runnable file:** [lesson11_tool_descriptions.py](code/lesson11_tool_descriptions.py) sends the same questions to the weak and the strong tool sets and prints which tool Claude picks for each.
+
 ### 6. Exam tips
 
 - Tool descriptions are the **main** way Claude chooses tools. Minimal descriptions cause unreliable selection between similar tools.

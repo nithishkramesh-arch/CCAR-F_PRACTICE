@@ -87,6 +87,8 @@ def load_document(url: str) -> dict:
     return {"text": download(url)}
 ```
 
+**Full runnable file:** [lesson13_tool_choice.py](code/lesson13_tool_choice.py) compares auto, any and forced on one document, then forces the first step and lets go.
+
 ### 6. Exam tips
 
 - **Fewer tools, better choices.** An agent with 18 tools chooses worse than one with 4–5.

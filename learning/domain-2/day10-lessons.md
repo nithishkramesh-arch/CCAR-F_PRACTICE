@@ -98,6 +98,8 @@ results.append({
 
 **Subagents: recover locally, report the rest.** A search subagent that hits a timeout should retry it itself first. Only if it still can't succeed does it report to the coordinator, saying what failed, what it tried, and any partial results it did get. Lesson 30 goes deeper into this.
 
+**Full runnable file:** [lesson12_structured_errors.py](code/lesson12_structured_errors.py) runs three scenarios: a timeout Claude retries, a business rule it must not retry, and an empty search that isn't an error.
+
 ### 6. Exam tips
 
 - Return **structured** errors: `errorCategory` (transient, validation, business, permission), `isRetryable`, and a readable message.

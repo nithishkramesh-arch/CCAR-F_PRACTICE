@@ -68,12 +68,12 @@ What happens at start-up:
 
 The file contains `${GITHUB_TOKEN}`, not the token itself. Each developer sets `GITHUB_TOKEN` in their own environment, such as a Codespaces secret, as you did for your API key.
 
-**A small custom MCP server with a tool and a resource.** Install with `pip install mcp`, and save as `exercise-1-support-agent/support_server.py`.
+**A small custom MCP server with a tool and a resource.** Install with `pip install "mcp>=2"`, and save as `exercise-1-support-agent/support_server.py`.
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("support")
+mcp = MCPServer("support")
 
 @mcp.tool()
 def lookup_order(order_id: str) -> dict:
@@ -96,6 +96,8 @@ if __name__ == "__main__":
 
 - **Use a community server for standard systems** (Jira, GitHub). Build a custom server only for your team's own workflows.
 - **If Claude keeps using `Grep` instead of your better MCP tool**, improve the MCP tool's description so it clearly explains what it can do and what it returns.
+
+**Full runnable file:** [](code/lesson14_mcp/) the .mcp.json, the custom server, and an Agent SDK program that uses it, with a README on how to try both.
 
 ### 6. Exam tips
 

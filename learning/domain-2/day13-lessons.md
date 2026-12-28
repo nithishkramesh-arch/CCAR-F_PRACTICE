@@ -90,6 +90,8 @@ Searching only for `process_refund` misses code that calls `refund_order` or `is
 
 **Try it in Claude Code (5 minutes):** in your codespace, run `claude` and ask "Find every place that calls stop_reason in this repo and explain each". Watch which tools it chooses, and in what order.
 
+**Full runnable file:** [trace_aliases.py](code/lesson15_wrapper_demo/trace_aliases.py) a small codebase with a wrapper module, showing how a plain Grep misses two of three callers.
+
 ### 6. Exam tips
 
 - **Grep** = search file **contents**. **Glob** = match file **names and paths**.
