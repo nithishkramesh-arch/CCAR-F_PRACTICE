@@ -27,7 +27,7 @@ A classic mistake: a team rule written only in your personal notebook. You follo
 
 ### 3. The picture
 
-The three levels, all loaded together:
+The three levels and when each one loads:
 
 ```mermaid
 flowchart TB
@@ -35,6 +35,10 @@ flowchart TB
     P["Project level<br/>CLAUDE.md or .claude/CLAUDE.md<br/>whole team, via Git"] --> S
     D["Directory level<br/>src/api/CLAUDE.md<br/>only for that folder"] --> S
 ```
+
+- **User and project** files load when the session starts.
+- A **directory-level** file loads only once Claude reads or edits a file in that folder. That's why per-package files keep unrelated rules out of other sessions, and why `/memory` may not list a package's file until you've worked there.
+- **`@imports`** load together with the file that imports them. They organise a long file but don't save context; directory-level files and path-scoped rules (Lesson 18) do.
 
 **Preference, prohibition, or must-run? Choose the right mechanism:**
 

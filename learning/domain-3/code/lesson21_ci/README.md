@@ -23,6 +23,6 @@ To run the real review locally (it uses your API key, at most $2 because of `--m
 - `-p` runs Claude Code non-interactively, which CI needs.
 - `--json-schema` makes the output machine-readable, so a script can post comments.
 - `--max-turns` and `--max-budget-usd` stop a runaway review.
-- `--allowedTools "Read,Grep,Glob"`: a reviewer never needs to write or run commands.
+- `--tools "Read,Grep,Glob"`: the reviewer only has read tools; it can't write files or run commands. (`--allowedTools` would only *pre-approve* those tools without removing the others.)
 - The project's `CLAUDE.md` still loads in `-p` mode, which gives the CI run your testing standards and review criteria.
 - Use a separate review run from the one that wrote the code: the writing session is less likely to question its own reasoning.

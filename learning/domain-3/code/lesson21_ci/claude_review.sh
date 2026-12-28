@@ -11,7 +11,7 @@ claude -p "Review the changes in this pull request (the diff is on stdin) for bu
 Report only new or still-unaddressed issues; previous findings are in prior_findings.json." \
   --output-format json \
   --json-schema "$(cat review_schema.json)" \
-  --allowedTools "Read,Grep,Glob" \
+  --tools "Read,Grep,Glob" \
   --max-turns 15 \
   --max-budget-usd 2 \
   --append-system-prompt "Follow REVIEW.md. Skip pure style issues." \
