@@ -85,9 +85,9 @@ results.append({
 })
 ```
 
-**Full runnable version:** [lesson6-full-code.py](lesson6-full-code.py) puts all of this together with a chat you can type into.
-
 **Try it:** ask “Refund order 77120” **without** giving an email. Watch the gate refuse, and watch Claude ask the customer for their email instead of refunding blindly. Then give an email and watch it pass.
+
+**Full runnable file:** [lesson06_gate.py](code/lesson06_gate.py) puts all of this together with a chat you can type into.
 
 ### 6. Exam tips
 
@@ -185,6 +185,8 @@ SYSTEM = (
 ```
 
 **Try it:** send “I’m priya@example.com. Order 77120 is late AND I was charged twice.” Check that the reply handles **both**. Then make your refund tool fail and confirm the escalation summary lists both issues.
+
+**Full runnable file:** [lesson07_escalation.py](code/lesson07_escalation.py) adds the escalation tool and multi-issue prompt to the Lesson 6 gate, with a $500 refund limit.
 
 ### 6. Exam tips
 

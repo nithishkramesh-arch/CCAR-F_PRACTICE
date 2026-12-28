@@ -104,6 +104,11 @@ output = normalise(TOOL_FUNCTIONS[block.name](**block.input))
 
 The Agent SDK also has a `PostToolUse` hook for this. Check the [Agent SDK docs](https://docs.claude.com/en/docs/agent-sdk/overview) for how it returns a changed result; the exam tests the pattern, not the field names.
 
+**Full runnable files:**
+
+- [lesson08_hooks_sdk.py](code/lesson08_hooks_sdk.py) the PreToolUse hook in a complete Agent SDK program, with your tools as an in-process MCP server.
+- [lesson08_normalise_loop.py](code/lesson08_normalise_loop.py) normalise() inside the full Messages API loop.
+
 ### 6. Exam tips
 
 - **Guaranteed rule → hook. Preference → prompt.** Same principle as Lesson 6.

@@ -95,6 +95,8 @@ The exam guide calls the spawning tool `Task`, so use that name in the exam. New
 }
 ```
 
+**Full runnable file:** [lesson05_briefing_sdk.py](code/lesson05_briefing_sdk.py) shows the coordinator and both helpers as one Agent SDK program.
+
 ### 6. Exam tips
 
 **The rules the exam checks:**

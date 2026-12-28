@@ -78,6 +78,8 @@ ask("Who are you? Answer in 3 sentences.", max_tokens=300)  # enough room
 
 **Try it:** save this as `exercise-1-support-agent/lesson1.py` and run it.
 
+**Full runnable file:** [lesson01_stop_reason.py](code/lesson01_stop_reason.py) shows the whole program, ready to run, with the expected output at the top.
+
 ### 6. Exam tips
 
 **Who decides the next step?** This is the main idea the exam tests in task 1.1.
@@ -209,6 +211,8 @@ print("".join(b.text for b in final.content if b.type == "text"))
 
 **Try breaking it (5 minutes):** change `slip.id` to `"abc"` and run it. Read the error. Then put it back. Seeing the error once makes the rule stick.
 
+**Full runnable file:** [lesson02_tool_call.py](code/lesson02_tool_call.py) shows one complete tool call, start to finish.
+
 ### 6. Exam tips
 
 **The description is the menu.** The exam’s Domain 2 (18%) builds on this: Claude picks tools by reading their descriptions. A minimal description like “Retrieves order details” leads to wrong choices between similar tools.
@@ -334,6 +338,8 @@ print(run_agent("I'm priya@example.com. Is my order 77120 late? Today is 2026-12
 **What you should see:** turn 1 is `tool_use`, perhaps running both tools at once. Turn 2 may be another `tool_use` or the `end_turn`. The last line is Claude’s answer. **You didn’t write any “call get\_customer, then lookup\_order” logic.** Claude decided the order itself; that’s what makes it an agent.
 
 **Note the two endings:** `end_turn` returns an answer (normal). The safety cap *raises an error* (abnormal). That difference is the point of the cap.
+
+**Full runnable file:** [lesson03_full_loop.py](code/lesson03_full_loop.py) shows the whole loop with both tools and the fake backend.
 
 ### 6. Exam tips
 

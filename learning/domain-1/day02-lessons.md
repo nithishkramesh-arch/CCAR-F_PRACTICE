@@ -100,6 +100,8 @@ print(report)
 
 This is a simplified, hand-written coordinator. In Lesson 5 you’ll see the Agent SDK version, where Claude itself is the coordinator and decides the split.
 
+**Full runnable file:** [lesson04_coordinator.py](code/lesson04_coordinator.py) shows all four coordinator jobs, including the gap check that sends helpers back.
+
 ### 6. Exam tips
 
 **What the exam expects you to know about coordinators:**

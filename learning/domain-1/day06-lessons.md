@@ -84,6 +84,8 @@ def review_pull_request(files: dict[str, str]) -> str:
 
 **Why this beats one big review:** in one pass over 14 files, some files get deep comments, some get none, and the same pattern can be flagged in one file but approved in another. Focused passes give each file the same depth.
 
+**Full runnable file:** [lesson09_prompt_chaining.py](code/lesson09_prompt_chaining.py) the two-step review with three sample files that contain planted bugs.
+
 ### 6. Exam tips
 
 - **Predictable, multi-part work** (reviews, checklists) → prompt chaining.
@@ -169,6 +171,8 @@ Key findings from the earlier investigation (as of Dec 22):
 - Tests exist only for full refunds: tests/test_refunds.py
 Open question: does the nightly job also call process_refund()?
 ```
+
+**Full runnable file:** [lesson10_sessions_sdk.py](code/lesson10_sessions_sdk.py) capturing a session ID, forking it twice, then resuming the original.
 
 ### 6. Exam tips
 

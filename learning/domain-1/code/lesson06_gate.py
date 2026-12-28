@@ -1,14 +1,28 @@
 """
-Lesson 6, full version: a support agent with a GATE in code.
+Lesson 6 (full file): Rules that must never break — a GATE in code
 
-The rule: nobody may look up an order or get a refund until the customer is verified.
-A prompt can only ASK Claude to follow that rule. The gate below ENFORCES it:
-the protected tools simply don't run until verification has happened.
+What it shows
+  The rule: nobody may look up an order or get a refund until the customer is verified.
+  A prompt can only ASK Claude to follow that rule. The gate ENFORCES it: the protected
+  tools simply don't run until verification has happened, and the refusal goes back to
+  Claude as a tool_result with "is_error": True so it can recover (ask for the email).
 
-Run:  python lesson6-full-code.py
-Try:  "Refund order 77120"           -> the gate refuses; Claude asks for your email
-      "priya@example.com"            -> verified; the refund goes through
-      "quit"                         -> exit
+Run
+  python lesson06_gate.py
+
+Try
+  You: Refund order 77120        -> GATE: blocked process_refund; Claude asks for your email
+  You: priya@example.com         -> GATE: opened for C-10482; the refund goes through
+  You: quit                      -> exit
+
+Expected output (wording will vary)
+     turn 1: stop_reason = tool_use
+     Claude asks for process_refund({'order_id': '77120'})
+     GATE: blocked process_refund, customer not verified
+     turn 2: stop_reason = end_turn
+  Agent: I'd be happy to help. Could you share the email on your account first?
+
+Cost: about a cent per message on Haiku 5.5.
 """
 
 import json
@@ -83,7 +97,7 @@ TOOL_FUNCTIONS = {
 
 
 # ---------------------------------------------------------------------------
-# 3. The session + THE GATE
+# 3. ---- NEW IN THIS LESSON: the session + THE GATE ----
 #    One SupportSession per customer conversation. It remembers whether this
 #    customer has been verified, and refuses protected tools until they are.
 # ---------------------------------------------------------------------------
@@ -116,6 +130,7 @@ class SupportSession:
         # Any other tool: run it normally
         result = TOOL_FUNCTIONS[name](**args)
         return result, "error" in result
+# ---- END NEW (one more new line below: "is_error" in the tool_result) ----
 
 
 # ---------------------------------------------------------------------------
@@ -151,7 +166,7 @@ def handle_message(session: SupportSession, messages: list, user_text: str) -> s
                         "type": "tool_result",
                         "tool_use_id": block.id,
                         "content": json.dumps(output),
-                        "is_error": is_error,  # tells Claude this call failed or was refused
+                        "is_error": is_error,  # NEW IN THIS LESSON: tells Claude this call failed or was refused
                     })
             messages.append({"role": "user", "content": results})
             continue
