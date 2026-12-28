@@ -97,7 +97,7 @@ if __name__ == "__main__":
 - **Use a community server for standard systems** (Jira, GitHub). Build a custom server only for your team's own workflows.
 - **If Claude keeps using `Grep` instead of your better MCP tool**, improve the MCP tool's description so it clearly explains what it can do and what it returns.
 
-**Full runnable file:** [](code/lesson14_mcp/) the .mcp.json, the custom server, and an Agent SDK program that uses it, with a README on how to try both.
+**Full runnable example folder:** [lesson14_mcp/](code/lesson14_mcp/) holds the .mcp.json, the custom server, and an Agent SDK program that uses it, with a README on how to try both.
 
 ### 6. Exam tips
 
